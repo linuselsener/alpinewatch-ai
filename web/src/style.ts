@@ -1,0 +1,114 @@
+import type { StyleSpecification, ExpressionSpecification } from 'maplibre-gl';
+
+export type Epoch = 'pre' | 'post';
+
+const dataUrl = (file: string) => 'pmtiles://' + new URL(`data/${file}`, document.baseURI).href;
+export const geojsonUrl = (file: string) => new URL(`data/${file}`, document.baseURI).href;
+
+// Extent of both orthophotos (LV95 2627000/1137000 – 2632000/1142000)
+export const DATA_BOUNDS: [number, number, number, number] = [7.7896, 46.3838, 7.855, 46.4286];
+
+export const ORTHO = {
+  pre: { file: 'ortho_2025-05-19.pmtiles', label: '19.05.2025', note: 'Quick-Orthofoto, vor dem Ereignis' },
+  post: { file: 'ortho_2025-05-30.pmtiles', label: '30.05.2025', note: 'Orthofoto, nach dem Ereignis' },
+} as const;
+
+const SWISSTOPO = '© <a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener">swisstopo</a>';
+
+/** Colour ramp for dh in metres. |dh| < threshold is transparent. */
+export function dhColorRamp(threshold: number): ExpressionSpecification {
+  const t = Math.max(0, threshold);
+  const clear = 'rgba(0,0,0,0)';
+  const neg: [number, string][] = [
+    [-250, clear],
+    [-249.9, '#67001f'],
+    [-30, '#b2182b'],
+    [-10, '#ef8a62'],
+    [-2, '#fddbc7'],
+  ];
+  const pos: [number, string][] = [
+    [2, '#d1e5f0'],
+    [10, '#67a9cf'],
+    [30, '#2166ac'],
+    [249.9, '#053061'],
+    [250, clear],
+  ];
+  const stops: [number, string][] = [[-32768, clear]];
+  for (const [v, c] of neg) if (v < -t) stops.push([v, c]);
+  if (t > 0) {
+    stops.push([-t, '#fddbc7'], [-t + 0.001, clear], [t - 0.001, clear], [t, '#d1e5f0']);
+  }
+  for (const [v, c] of pos) if (v > t) stops.push([v, c]);
+  // ensure strictly ascending inputs
+  const out: (number | string)[] = [];
+  let last = -Infinity;
+  for (const [v, c] of stops) {
+    if (v <= last) continue;
+    out.push(v, c);
+    last = v;
+  }
+  return ['interpolate', ['linear'], ['elevation'], ...out] as unknown as ExpressionSpecification;
+}
+
+export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification {
+  return {
+    version: 8,
+    sources: {
+      basemap: {
+        type: 'raster',
+        tiles: ['https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg'],
+        tileSize: 256,
+        maxzoom: 18,
+        attribution: SWISSTOPO,
+      },
+      ortho: {
+        type: 'raster',
+        url: dataUrl(ORTHO[epoch].file),
+        tileSize: 256,
+        attribution: `Orthofoto ${ORTHO[epoch].label}: ${SWISSTOPO} Rapid Mapping`,
+      },
+      dh: {
+        type: 'raster-dem',
+        url: dataUrl('dh.pmtiles'),
+        tileSize: 256,
+        encoding: 'terrarium',
+        attribution: `DSM: ${SWISSTOPO} Rapid Mapping, swissSURFACE3D`,
+      },
+      aoi: { type: 'geojson', data: geojsonUrl('aoi.geojson') },
+      dhsrc: { type: 'geojson', data: geojsonUrl('dh_source.geojson') },
+    },
+    layers: [
+      { id: 'basemap', type: 'raster', source: 'basemap', paint: { 'raster-opacity': 0.9 } },
+      { id: 'ortho', type: 'raster', source: 'ortho', paint: { 'raster-fade-duration': 0 } },
+      {
+        id: 'dh',
+        type: 'color-relief',
+        source: 'dh',
+        layout: { visibility: 'none' },
+        paint: { 'color-relief-color': dhColorRamp(threshold), 'color-relief-opacity': 0.75 },
+      },
+      {
+        id: 'dhsrc-2021',
+        type: 'fill',
+        source: 'dhsrc',
+        filter: ['==', ['get', 'source'], 'swisssurface3d_2021'],
+        layout: { visibility: 'none' },
+        paint: { 'fill-color': '#000', 'fill-opacity': 0.12 },
+      },
+      {
+        id: 'dhsrc-line',
+        type: 'line',
+        source: 'dhsrc',
+        filter: ['==', ['get', 'source'], 'dsm_2025_05_19'],
+        layout: { visibility: 'none' },
+        paint: { 'line-color': '#111', 'line-width': 2, 'line-dasharray': [3, 2] },
+      },
+      {
+        id: 'aoi',
+        type: 'line',
+        source: 'aoi',
+        paint: { 'line-color': '#ffd400', 'line-width': 2.5 },
+      },
+    ],
+  };
+}

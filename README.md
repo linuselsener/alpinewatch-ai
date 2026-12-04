@@ -1,3 +1,64 @@
 # AlpineWatch AI
 
-Webkarte: Landschaftsveränderung nach alpinen Naturereignissen (Fall 1: Blatten 2025).
+Webkarte zu Landschaftsveränderungen nach alpinen Naturereignissen.
+**Fall 1: Blatten (VS), Gletscherabbruch und Felssturz vom 28. Mai 2025.**
+
+Der Viewer vergleicht die swisstopo-Befliegungen vom 19.05.2025 (vorher) und 30.05.2025 (nachher):
+
+- Orthofotos vorher / nachher, mit Swipe-Regler
+- Höhendifferenz der Oberflächenmodelle (DSM) mit einstellbarer Rauschschwelle (Standard ±2 m)
+- Abdeckung der Vorher-Modelle: Wo das DSM vom 19.05. fehlt (Nordhälfte), wird mit swissSURFACE3D 2021 verglichen
+- Untersuchungsgebiet Talboden und 5 Beobachtungen
+
+## Aufbau
+
+```
+pipeline/   Python: liest die swisstopo-COGs direkt per HTTP und erzeugt die Kartendaten
+web/        React + TypeScript + MapLibre GL JS (Vite), rein statisch
+web/public/data/   erzeugte Daten (PMTiles + GeoJSON), werden mit eingecheckt
+```
+
+Die Kacheln liegen als [PMTiles](https://docs.protomaps.com/pmtiles/) vor: je eine Datei pro Ebene,
+die der Browser per HTTP-Range-Request ausliest. Dafür braucht es keinen Kachelserver, jeder statische
+Hoster reicht (GitHub Pages, Cloudflare Pages, Netlify).
+
+Die Höhendifferenz ist als Terrarium-RGB kodiert (0.25-m-Stufen) und wird im Browser mit dem
+MapLibre-Layer `color-relief` eingefärbt. Deshalb lässt sich die Schwelle live verschieben.
+
+## Lokal starten
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:5173
+```
+
+## Daten neu erzeugen
+
+```bash
+cd pipeline
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python build_viewer_data.py --aoi ../path/to/aoi_talboden.gpkg
+```
+
+Das dauert je nach Leitung 10 bis 30 Minuten (es werden nur die benötigten Ausschnitte geladen).
+
+## Veröffentlichen
+
+Bei jedem Push auf `main` baut `.github/workflows/deploy.yml` die Seite und stellt sie auf GitHub Pages.
+Einmalig nötig: im Repo unter *Settings → Pages → Source* „GitHub Actions“ wählen.
+
+## Grenzen der Methode
+
+- Ein DSM ist eine **Oberfläche** mit Gebäuden und Bäumen, kein Gelände. Weggerissener Wald erscheint als
+  starke Abnahme, verschüttete Häuser heben die Ablagerung teilweise auf.
+- Änderungen unter etwa **2 m** sind Rauschen (stabile Flächen: Median 0.1 m, NMAD 1.0 m).
+- Das Orthofoto vom 19.05. ist ein Quick-Orthofoto (geringere Lagegenauigkeit an steilen Hängen).
+- Auf Schnee und in schattigen Waldhängen liefert die Bildkorrelation unzuverlässige Höhen.
+
+## Daten und Lizenz
+
+Daten: © swisstopo (Rapid Mapping Blatten 2025, swissSURFACE3D), STAC-Sammlung
+`ch.swisstopo.spezialbefliegungen`. Es gelten die [OGD-Bedingungen von swisstopo](https://www.swisstopo.admin.ch/ogd-conditions);
+die Quellenangabe ist Pflicht und steht in der Karte.
