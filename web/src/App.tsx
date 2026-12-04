@@ -7,6 +7,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { buildStyle, dhColorRamp, DATA_BOUNDS, ORTHO, type Epoch } from './style';
 import { OBSERVATIONS, type Observation } from './observations';
 import ReferencePanel from './ReferencePanel';
+import MethodsPanel, { type Method } from './MethodsPanel';
 import {
   draftGeoJSON,
   loadStored,
@@ -59,6 +60,7 @@ export default function App() {
   const [draft, setDraft] = useState<LngLat[]>([]);
   const [cursor, setCursor] = useState<LngLat | null>(null);
   const [showRef, setShowRef] = useState(true);
+  const [method, setMethod] = useState<Method>('none');
   const live = useRef({ drawing, draft, drawKlasse });
   live.current = { drawing, draft, drawKlasse };
   const suppressClick = useRef(false);
@@ -219,6 +221,18 @@ export default function App() {
       }),
     [drawing, showRef, apply],
   );
+  // method comparison layer (hidden while drawing, so it cannot steer the reference)
+  useEffect(
+    () =>
+      apply((m) => {
+        const on = method !== 'none' && !drawing;
+        m.setLayoutProperty('meth-fill', 'visibility', on ? 'visible' : 'none');
+        m.setLayoutProperty('referenz-line', 'visibility', on ? 'visible' : 'none');
+        if (on) m.setFilter('meth-fill', ['==', ['get', 'methode'], method]);
+      }),
+    [method, drawing, apply],
+  );
+
   // entering draw mode: hide the DSM difference (keeps the reference independent of the DSM method)
   useEffect(() => {
     if (drawing) {
@@ -376,6 +390,8 @@ export default function App() {
             </span>
           </label>
         </section>
+
+        <MethodsPanel method={method} setMethod={setMethod} disabled={drawing} />
 
         <ReferencePanel
           polys={refPolys}
