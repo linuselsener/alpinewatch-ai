@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "referenz": "referenz/blatten_referenz.geojson",
+    "referenz_info": "erstellt: 2026-12-04 21:29:22+00:00",
+    "gebiet": "Talboden-AOI",
+    "hinweis": null,
+    "ref_in_aoi_ha": 137.70076742913125,
+    "ref_outside_aoi_ha": 79.4384562452098,
+    "unsicher_ha": 0.0,
+    "raster_m": 1.0,
+    "bewertete_flaeche_km2": 1.824883
+  },
+  "methoden": {
+    "dsm_diff": {
+      "label": "DSM-Differenz ≥ +2 m",
+      "parameter": {
+        "schwelle_m": 2.0
+      },
+      "scores": {
+        "tp_m2": 669199.0,
+        "fp_m2": 49494.0,
+        "fn_m2": 707482.0,
+        "tn_m2": 398708.0,
+        "iou": 0.4692,
+        "precision": 0.9311,
+        "recall": 0.4861,
+        "f1": 0.6387,
+        "area_ref_m2": 1376681.0,
+        "area_det_m2": 718693.0
+      }
+    },
+    "ortho_change": {
+      "label": "Orthofoto-Farbänderung (Otsu)",
+      "parameter": {
+        "otsu_schwelle": 1.58,
+        "normierung": "ausserhalb Talboden-AOI"
+      },
+      "scores": {
+        "tp_m2": 785060.0,
+        "fp_m2": 118564.0,
+        "fn_m2": 591621.0,
+        "tn_m2": 329638.0,
+        "iou": 0.525,
+        "precision": 0.8688,
+        "recall": 0.5703,
+        "f1": 0.6886,
+        "area_ref_m2": 1376681.0,
+        "area_det_m2": 903624.0
+      }
+    },
+    "ml": {
+      "label": "ML (Gradient Boosting, räumliche CV)",
+      "parameter": {
+        "modell": "HistGradientBoostingClassifier",
+        "merkmale": [
+          "L19",
+          "a19",
+          "b19",
+          "L30",
+          "a30",
+          "b30",
+          "dL",
+          "da",
+          "db",
+          "farbaenderung",
+          "textur30",
+          "neigung",
+          "dh"
+        ],
+        "block_m": 250,
+        "folds": 5,
+        "schwelle": 0.5
+      },
+      "scores": {
+        "tp_m2": 1335900.0,
+        "fp_m2": 25677.0,
+        "fn_m2": 40781.0,
+        "tn_m2": 422525.0,
+        "iou": 0.9526,
+        "precision": 0.9811,
+        "recall": 0.9704,
+        "f1": 0.9757,
+        "area_ref_m2": 1376681.0,
+        "area_det_m2": 1361577.0
+      }
+    }
+  },
+  "dsm_schwelle_sensitivitaet": [
+    {
+      "schwelle_m": 0.5,
+      "iou": 0.5399232688427489,
+      "precision": 0.8605801281543346,
+      "recall": 0.5916781011723122
+    },
+    {
+      "schwelle_m": 1,
+      "iou": 0.518653133391518,
+      "precision": 0.8977015437392796,
+      "recall": 0.5512330016902972
+    },
+    {
+      "schwelle_m": 1.5,
+      "iou": 0.49227749719045877,
+      "precision": 0.9193150226223201,
+      "recall": 0.5145069918158237
+    },
+    {
+      "schwelle_m": 2,
+      "iou": 0.46922642733184916,
+      "precision": 0.931133321181645,
+      "recall": 0.4860959074760239
+    },
+    {
+      "schwelle_m": 3,
+      "iou": 0.4304795985841534,
+      "precision": 0.9422392842216065,
+      "recall": 0.4421474546390921
+    },
+    {
+      "schwelle_m": 4,
+      "iou": 0.396982406743785,
+      "precision": 0.951637642313736,
+      "recall": 0.40515631435314353
+    },
+    {
+      "schwelle_m": 5,
+      "iou": 0.36534447062183195,
+      "precision": 0.9551681079295278,
+      "recall": 0.37171864796565074
+    },
+    {
+      "schwelle_m": 6,
+      "iou": 0.3324388742556115,
+      "precision": 0.9578486933280539,
+      "recall": 0.3373744534863196
+    },
+    {
+      "schwelle_m": 8,
+      "iou": 0.27390471730098437,
+      "precision": 0.9610094055263768,
+      "recall": 0.27698283044510674
+    },
+    {
+      "schwelle_m": 10,
+      "iou": 0.21115705188473644,
+      "precision": 0.9627563824615344,
+      "recall": 0.21289608849108835
+    }
+  ],
+  "aenderungen": [
+    "2026-12-04, nach dem ersten Lauf: Die Farbmethode normiert jedes Bild jetzt an den Flächen *ausserhalb* des Talbodens (überwiegend unveränderte Hänge). Vorher wurde im Talboden normiert; weil dieser nach dem Ereignis fast ganz aus Schutt besteht, wurde der Schutt selbst zur „Normalfarbe“ (IoU 0.06). Diese Änderung erfolgte nach Kenntnis der Referenz."
+  ]
+}

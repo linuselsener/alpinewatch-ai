@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "referenz": "referenz/blatten_referenz.geojson",
+    "referenz_info": "erstellt: 2026-12-04 21:29:22+00:00",
+    "gebiet": "ganzes Bildgebiet 5 × 5 km",
+    "hinweis": "Im Norden fehlt das DSM vom 19.05.; dort wird gegen swissSURFACE3D 2021 verglichen (6% der Referenzfläche). Veränderungen zwischen 2021 und Mai 2025 mischen sich dort ein.",
+    "ref_in_aoi_ha": 217.13922367434432,
+    "ref_outside_aoi_ha": 0.0,
+    "unsicher_ha": 0.0,
+    "raster_m": 2.0,
+    "bewertete_flaeche_km2": 12.29408
+  },
+  "methoden": {
+    "dsm_diff": {
+      "label": "DSM-Differenz ≥ +2 m",
+      "parameter": {
+        "schwelle_m": 2.0
+      },
+      "scores": {
+        "tp_m2": 843256.0,
+        "fp_m2": 1742956.0,
+        "fn_m2": 1328096.0,
+        "tn_m2": 8379772.0,
+        "iou": 0.2154,
+        "precision": 0.3261,
+        "recall": 0.3884,
+        "f1": 0.3545,
+        "area_ref_m2": 2171352.0,
+        "area_det_m2": 2586212.0
+      }
+    },
+    "ortho_change": {
+      "label": "Orthofoto-Farbänderung (Otsu)",
+      "parameter": {
+        "otsu_schwelle": 2.24,
+        "normierung": "ausserhalb Talboden-AOI"
+      },
+      "scores": {
+        "tp_m2": 1501688.0,
+        "fp_m2": 2276836.0,
+        "fn_m2": 669664.0,
+        "tn_m2": 7845892.0,
+        "iou": 0.3376,
+        "precision": 0.3974,
+        "recall": 0.6916,
+        "f1": 0.5048,
+        "area_ref_m2": 2171352.0,
+        "area_det_m2": 3778524.0
+      }
+    },
+    "ml": {
+      "label": "ML (Gradient Boosting, räumliche CV)",
+      "parameter": {
+        "modell": "HistGradientBoostingClassifier",
+        "merkmale": [
+          "L19",
+          "a19",
+          "b19",
+          "L30",
+          "a30",
+          "b30",
+          "dL",
+          "da",
+          "db",
+          "farbaenderung",
+          "textur30",
+          "neigung",
+          "dh"
+        ],
+        "block_m": 250,
+        "folds": 5,
+        "schwelle": 0.5
+      },
+      "scores": {
+        "tp_m2": 1919208.0,
+        "fp_m2": 53228.0,
+        "fn_m2": 252144.0,
+        "tn_m2": 10069500.0,
+        "iou": 0.8627,
+        "precision": 0.973,
+        "recall": 0.8839,
+        "f1": 0.9263,
+        "area_ref_m2": 2171352.0,
+        "area_det_m2": 1972436.0
+      }
+    }
+  },
+  "dsm_schwelle_sensitivitaet": [
+    {
+      "schwelle_m": 0.5,
+      "iou": 0.19862962154677424,
+      "precision": 0.2513912739526276,
+      "recall": 0.48623161974659107
+    },
+    {
+      "schwelle_m": 1,
+      "iou": 0.209369775756839,
+      "precision": 0.2824175619695345,
+      "recall": 0.44735077500101317
+    },
+    {
+      "schwelle_m": 1.5,
+      "iou": 0.21380077284024013,
+      "precision": 0.3061799853935778,
+      "recall": 0.4147314668464625
+    },
+    {
+      "schwelle_m": 2,
+      "iou": 0.2154291384326425,
+      "precision": 0.3260583432448693,
+      "recall": 0.38835527358069993
+    },
+    {
+      "schwelle_m": 3,
+      "iou": 0.21584965208578483,
+      "precision": 0.35946986859990937,
+      "recall": 0.35075657931095466
+    },
+    {
+      "schwelle_m": 4,
+      "iou": 0.2095400030362836,
+      "precision": 0.380804605058413,
+      "recall": 0.3178296287290131
+    },
+    {
+      "schwelle_m": 5,
+      "iou": 0.20051149785408273,
+      "precision": 0.3949052430503192,
+      "recall": 0.2894362590680829
+    },
+    {
+      "schwelle_m": 6,
+      "iou": 0.18837267265197033,
+      "precision": 0.40189850145102984,
+      "recall": 0.2617502827731294
+    },
+    {
+      "schwelle_m": 8,
+      "iou": 0.16313768807878545,
+      "precision": 0.4115886145194456,
+      "recall": 0.21275776566857885
+    },
+    {
+      "schwelle_m": 10,
+      "iou": 0.13250713269407383,
+      "precision": 0.4050716158235139,
+      "recall": 0.16452606486649793
+    }
+  ],
+  "aenderungen": [
+    "2026-12-04, nach dem ersten Lauf: Die Farbmethode normiert jedes Bild jetzt an den Flächen *ausserhalb* des Talbodens (überwiegend unveränderte Hänge). Vorher wurde im Talboden normiert; weil dieser nach dem Ereignis fast ganz aus Schutt besteht, wurde der Schutt selbst zur „Normalfarbe“ (IoU 0.06). Diese Änderung erfolgte nach Kenntnis der Referenz."
+  ]
+}
