@@ -46,13 +46,14 @@ os.environ.setdefault('VSI_CACHE', 'TRUE')
 
 def log(*a): print(*a, flush=True)
 
-def read_window(key, res, bands=None, resampling=Resampling.average):
-    """Read BOUNDS from a remote COG at resolution `res`.
+def read_window(key, res, bands=None, resampling=Resampling.average, bounds=None):
+    """Read `bounds` (default: BOUNDS) from a remote COG at resolution `res`.
 
     Uses the best matching overview level explicitly. (A boundless read would go
     through a VRT that ignores overviews and pulls the full-resolution data.)
     """
-    minx, miny, maxx, maxy = BOUNDS
+    bounds = bounds or BOUNDS
+    minx, miny, maxx, maxy = bounds
     w, h = int(round((maxx - minx) / res)), int(round((maxy - miny) / res))
     with rasterio.open(BASE + SRC[key]) as s:
         factors = [1] + s.overviews(1)
@@ -62,7 +63,7 @@ def read_window(key, res, bands=None, resampling=Resampling.average):
     inside = sb.left <= minx and sb.bottom <= miny and sb.right >= maxx and sb.top >= maxy
     opts = {'OVERVIEW_LEVEL': level - 1} if level > 0 else {}
     with rasterio.open(BASE + SRC[key], **opts) as s:
-        win = from_bounds(*BOUNDS, transform=s.transform)
+        win = from_bounds(*bounds, transform=s.transform)
         shape = (len(bands), h, w) if bands else (h, w)
         fill = 0 if nodata is None else nodata
         if inside:

@@ -3,3 +3,4 @@ web/dist/
 __pycache__/
 *.npy
 .venv/
+pipeline/.cache/

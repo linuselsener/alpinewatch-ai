@@ -13,6 +13,9 @@ export const ORTHO = {
   post: { file: 'ortho_2025-05-30.pmtiles', label: '30.05.2025', note: 'Orthofoto, nach dem Ereignis' },
 } as const;
 
+const EMPTY = { type: 'FeatureCollection' as const, features: [] };
+const REF_COLOR: ExpressionSpecification = ['match', ['get', 'klasse'], 'unsicher', '#ff4fd8', '#00e5ff'];
+
 const SWISSTOPO = '© <a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener">swisstopo</a>';
 
 /** Colour ramp for dh in metres. |dh| < threshold is transparent. */
@@ -76,6 +79,9 @@ export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification 
       },
       aoi: { type: 'geojson', data: geojsonUrl('aoi.geojson') },
       dhsrc: { type: 'geojson', data: geojsonUrl('dh_source.geojson') },
+      ref: { type: 'geojson', data: EMPTY },
+      'ref-vertices': { type: 'geojson', data: EMPTY },
+      'ref-draft': { type: 'geojson', data: EMPTY },
     },
     layers: [
       { id: 'basemap', type: 'raster', source: 'basemap', paint: { 'raster-opacity': 0.9 } },
@@ -108,6 +114,40 @@ export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification 
         type: 'line',
         source: 'aoi',
         paint: { 'line-color': '#ffd400', 'line-width': 2.5 },
+      },
+      // hand-drawn reference outline
+      {
+        id: 'ref-fill',
+        type: 'fill',
+        source: 'ref',
+        paint: { 'fill-color': REF_COLOR, 'fill-opacity': 0.18 },
+      },
+      { id: 'ref-line', type: 'line', source: 'ref', paint: { 'line-color': REF_COLOR, 'line-width': 2 } },
+      {
+        id: 'ref-draft-line',
+        type: 'line',
+        source: 'ref-draft',
+        filter: ['==', ['geometry-type'], 'LineString'],
+        paint: { 'line-color': '#fff', 'line-width': 2, 'line-dasharray': [2, 1.5] },
+      },
+      {
+        id: 'ref-draft-pts',
+        type: 'circle',
+        source: 'ref-draft',
+        filter: ['==', ['geometry-type'], 'Point'],
+        paint: {
+          'circle-radius': ['case', ['get', 'first'], 7, 4],
+          'circle-color': ['case', ['get', 'first'], '#ffd400', '#fff'],
+          'circle-stroke-color': '#000',
+          'circle-stroke-width': 1,
+        },
+      },
+      {
+        id: 'ref-vertices',
+        type: 'circle',
+        source: 'ref-vertices',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 4.5, 'circle-color': '#fff', 'circle-stroke-color': REF_COLOR, 'circle-stroke-width': 2 },
       },
     ],
   };
