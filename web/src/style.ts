@@ -13,6 +13,7 @@ export const ORTHO = {
   post: { file: 'ortho_2025-05-30.pmtiles', label: '30.05.2025', note: 'Orthofoto, nach dem Ereignis' },
 } as const;
 
+export const METH_COLORS = { richtig: '#1db34d', fehlalarm: '#ff8c00', verpasst: '#d81aa6' } as const;
 const EMPTY = { type: 'FeatureCollection' as const, features: [] };
 const REF_COLOR: ExpressionSpecification = ['match', ['get', 'klasse'], 'unsicher', '#ff4fd8', '#00e5ff'];
 
@@ -79,6 +80,8 @@ export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification 
       },
       aoi: { type: 'geojson', data: geojsonUrl('aoi.geojson') },
       dhsrc: { type: 'geojson', data: geojsonUrl('dh_source.geojson') },
+      methoden: { type: 'geojson', data: geojsonUrl('methoden.geojson') },
+      referenz: { type: 'geojson', data: geojsonUrl('referenz.geojson') },
       ref: { type: 'geojson', data: EMPTY },
       'ref-vertices': { type: 'geojson', data: EMPTY },
       'ref-draft': { type: 'geojson', data: EMPTY },
@@ -115,7 +118,26 @@ export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification 
         source: 'aoi',
         paint: { 'line-color': '#ffd400', 'line-width': 2.5 },
       },
-      // hand-drawn reference outline
+      // method comparison: correct / false alarm / missed, per method
+      {
+        id: 'meth-fill',
+        type: 'fill',
+        source: 'methoden',
+        layout: { visibility: 'none' },
+        filter: ['==', ['get', 'methode'], 'ml'],
+        paint: {
+          'fill-color': ['match', ['get', 'typ'], 'richtig', METH_COLORS.richtig, 'fehlalarm', METH_COLORS.fehlalarm, METH_COLORS.verpasst],
+          'fill-opacity': 0.6,
+        },
+      },
+      {
+        id: 'referenz-line',
+        type: 'line',
+        source: 'referenz',
+        layout: { visibility: 'none' },
+        paint: { 'line-color': '#fff', 'line-width': 2, 'line-dasharray': [2, 1] },
+      },
+      // hand-drawn reference outline (drawing tool)
       {
         id: 'ref-fill',
         type: 'fill',

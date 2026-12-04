@@ -11,6 +11,7 @@ Der Viewer vergleicht die swisstopo-Befliegungen vom 19.05.2025 (vorher) und 30.
 - Untersuchungsgebiet Talboden und 5 Beobachtungen
 - **Referenz zeichnen:** Werkzeug, um den Umriss der Ablagerung von Hand einzuzeichnen und als GeoJSON
   herunterzuladen (Anleitung: [referenz/README.md](referenz/README.md))
+- **Methodenvergleich:** Ergebnisse der drei Methoden als Ebene (richtig / Fehlalarm / verpasst) mit Kennzahlen
 
 ## Methodenvergleich
 
@@ -36,6 +37,7 @@ auf ein zweites Ereignis.
 cd pipeline
 python compare_methods.py                    # Talboden, 1 m -> results/blatten/talboden/
 python compare_methods.py --gebiet gesamt    # ganzes Bildgebiet, 2 m -> results/blatten/gesamt/
+python export_viewer_results.py              # Ergebnisse als Kartenebenen nach web/public/data/
 python -m pytest test_metrics.py                                             # Tests der Metriken
 ```
 
