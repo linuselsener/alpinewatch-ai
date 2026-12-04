@@ -20,14 +20,15 @@ Der Viewer vergleicht die swisstopo-Befliegungen vom 19.05.2025 (vorher) und 30.
 | Methode | Idee | Parameter |
 |---|---|---|
 | `dsm_diff` | Oberfläche ist um mindestens 2 m höher geworden | 2 m = rund 2× Rauschen in stabilen Flächen, vorab festgelegt |
-| `ortho_change` | Farbe hat sich stark verändert (Lab-Farbraum, je Datum normiert) | Schwelle automatisch (Otsu), ohne Referenz |
+| `ortho_change` | Farbe hat sich stark verändert (Lab-Farbraum, je Datum an den Hängen ausserhalb des Talbodens normiert) | Schwelle automatisch (Otsu), ohne Referenz |
 
 Beide Masken werden gleich bereinigt (Öffnung r = 2 m, Flecken und Löcher unter 500 m² entfernt).
 Später kommt ein kleiner ML-Klassifikator dazu.
 
 ```bash
 cd pipeline
-python compare_methods.py --referenz ../referenz/blatten_referenz.geojson   # schreibt nach results/blatten/
+python compare_methods.py                    # Talboden, 1 m -> results/blatten/talboden/
+python compare_methods.py --gebiet gesamt    # ganzes Bildgebiet, 2 m -> results/blatten/gesamt/
 python -m pytest test_metrics.py                                             # Tests der Metriken
 ```
 

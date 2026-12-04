@@ -2,7 +2,8 @@
   "meta": {
     "referenz": "referenz/blatten_referenz.geojson",
     "referenz_info": "erstellt: 2026-12-04 21:29:22+00:00",
-    "aoi_km2": 1.8257608314539175,
+    "gebiet": "Talboden-AOI",
+    "hinweis": null,
     "ref_in_aoi_ha": 137.70076742913125,
     "ref_outside_aoi_ha": 157.36362879904416,
     "unsicher_ha": 0.0,
@@ -31,19 +32,20 @@
     "ortho_change": {
       "label": "Orthofoto-Farbänderung (Otsu)",
       "parameter": {
-        "otsu_schwelle": 3.839
+        "otsu_schwelle": 1.58,
+        "normierung": "ausserhalb Talboden-AOI"
       },
       "scores": {
-        "tp_m2": 91551.0,
-        "fp_m2": 287141.0,
-        "fn_m2": 1285130.0,
-        "tn_m2": 161061.0,
-        "iou": 0.055,
-        "precision": 0.2418,
-        "recall": 0.0665,
-        "f1": 0.1043,
+        "tp_m2": 785060.0,
+        "fp_m2": 118564.0,
+        "fn_m2": 591621.0,
+        "tn_m2": 329638.0,
+        "iou": 0.525,
+        "precision": 0.8688,
+        "recall": 0.5703,
+        "f1": 0.6886,
         "area_ref_m2": 1376681.0,
-        "area_det_m2": 378692.0
+        "area_det_m2": 903624.0
       }
     }
   },
@@ -108,5 +110,8 @@
       "precision": 0.9627563824615344,
       "recall": 0.21289608849108835
     }
+  ],
+  "aenderungen": [
+    "2026-12-04, nach dem ersten Lauf: Die Farbmethode normiert jedes Bild jetzt an den Flächen *ausserhalb* des Talbodens (überwiegend unveränderte Hänge). Vorher wurde im Talboden normiert; weil dieser nach dem Ereignis fast ganz aus Schutt besteht, wurde der Schutt selbst zur „Normalfarbe“ (IoU 0.06). Diese Änderung erfolgte nach Kenntnis der Referenz."
   ]
 }

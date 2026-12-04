@@ -67,9 +67,10 @@ Referenz liegt wie deine zweite Zeichnung, ist praktisch perfekt.
 ```bash
 cd pipeline
 pip install -r requirements.txt
-python compare_methods.py --referenz ../referenz/blatten_referenz.geojson
+python compare_methods.py                    # Talboden-AOI, 1 m
+python compare_methods.py --gebiet gesamt    # ganzes Bildgebiet, 2 m
 ```
 
 Das lädt beim ersten Mal die nötigen Ausschnitte bei swisstopo (rund 1 Minute) und schreibt nach
-`results/blatten/`: `RESULTATE.md` (Tabelle), `vergleich.png` (Karte: richtig / Fehlalarm / verpasst),
+`results/blatten/talboden/` (mit `--gebiet gesamt`: ganzes Bildgebiet nach `results/blatten/gesamt/`): `RESULTATE.md` (Tabelle), `vergleich.png` (Karte: richtig / Fehlalarm / verpasst),
 `metrics.json`, die erkannten Flächen als GeoJSON und GeoTIFF und eine Tabelle zur DSM-Schwelle.

@@ -6,8 +6,9 @@ Methods (all on a common 1 m grid in LV95, evaluated inside the valley-floor AOI
                 (DSM 30.05. minus DSM 19.05.). The 2 m threshold comes from the
                 noise in stable areas (NMAD 1.0 m), not from the reference.
   ortho_change  Unsupervised colour change between the two orthophotos
-                (change vector in Lab colour space, each date normalised on its
-                own, Otsu threshold). Finds *any* change, not only deposit.
+                (change vector in Lab colour space, each date normalised on the
+                area outside the valley floor, Otsu threshold). Finds *any*
+                change, not only deposit.
 
 Both masks get the same clean-up: morphological opening (r = 2 m), then
 patches and holes smaller than 500 m2 are removed.
@@ -16,9 +17,10 @@ The reference comes from the "Referenz zeichnen" tool in the viewer (GeoJSON,
 WGS84). Features with property klasse = "unsicher" are left out of the scoring.
 
 Usage:
-  python compare_methods.py --referenz ../referenz/blatten_referenz.geojson
+  python compare_methods.py                     # valley-floor AOI, 1 m
+  python compare_methods.py --gebiet gesamt     # whole image extent, 2 m
 
-Writes into ../results/blatten/: metrics.json, RESULTATE.md, vergleich.png,
+Writes into ../results/blatten/<gebiet>/: metrics.json, RESULTATE.md, vergleich.png,
 dsm_schwelle_sensitivitaet.csv, detektion_<methode>.geojson / .tif
 Data: (c) swisstopo, OGD terms (attribution required).
 """
@@ -41,7 +43,20 @@ REF_DEFAULT = os.path.join(ROOT, 'referenz', 'blatten_referenz.geojson')
 OUT_DEFAULT = os.path.join(ROOT, 'results', 'blatten')
 CACHE = os.path.join(HERE, '.cache')
 
-RES = 1.0              # m
+RES = 1.0              # m (set per area in main)
+GEBIETE = {
+    # valley floor from the data check: both DSMs from 2025 available
+    'talboden': {'res': 1.0, 'label': 'Talboden-AOI'},
+    # whole common orthophoto extent; where the 19.05. DSM is missing, swisstopo's
+    # difference to swissSURFACE3D 2021 is used (as in the viewer)
+    'gesamt': {'res': 2.0, 'label': 'ganzes Bildgebiet 5 × 5 km', 'bounds': (2627000, 1137000, 2632000, 1142000)},
+}
+CHANGES = [
+    '2026-12-04, nach dem ersten Lauf: Die Farbmethode normiert jedes Bild jetzt an den Flächen *ausserhalb* '
+    'des Talbodens (überwiegend unveränderte Hänge). Vorher wurde im Talboden normiert; weil dieser nach dem '
+    'Ereignis fast ganz aus Schutt besteht, wurde der Schutt selbst zur „Normalfarbe“ (IoU 0.06). '
+    'Diese Änderung erfolgte nach Kenntnis der Referenz.',
+]
 DSM_THRESHOLD = 2.0    # m, ~2 x NMAD of stable areas (data check, step 1)
 OPEN_RADIUS = 2        # px
 MIN_AREA = 500         # m2, smaller patches / holes are removed
@@ -111,7 +126,7 @@ def read_reference(path):
 
 def cleanup(mask):
     st = ndimage.generate_binary_structure(2, 1)
-    m = ndimage.binary_opening(mask, structure=st, iterations=OPEN_RADIUS)
+    m = ndimage.binary_opening(mask, structure=st, iterations=max(1, round(OPEN_RADIUS / RES)))
     min_px = int(MIN_AREA / RES ** 2)
     lab, n = ndimage.label(m)
     if n:
@@ -125,10 +140,9 @@ def cleanup(mask):
     return m
 
 
-def method_dsm_diff(d19, d30, threshold=DSM_THRESHOLD):
-    dh = d30 - d19
+def method_dsm_diff(dh, threshold=DSM_THRESHOLD):
     valid = np.isfinite(dh)
-    return cleanup(valid & (np.nan_to_num(dh, nan=-999) >= threshold)), valid, dh
+    return cleanup(valid & (np.nan_to_num(dh, nan=-999) >= threshold)), valid
 
 
 def otsu(values, bins=256):
@@ -140,13 +154,13 @@ def otsu(values, bins=256):
     return mids[np.argmax(w0 * w1 * (m0 - m1) ** 2)]
 
 
-def method_ortho_change(o19, o30, region):
+def method_ortho_change(o19, o30, stats_region, eval_region):
     from skimage.color import rgb2lab
     valid = (o19.max(axis=0) > 0) & (o30.max(axis=0) > 0)
     norm = []
     for o in (o19, o30):
         lab = rgb2lab(np.moveaxis(o, 0, -1).astype(np.float32) / 255)
-        sel = valid & region
+        sel = valid & stats_region   # outside the valley floor: mostly unchanged slopes
         n = np.empty_like(lab)
         for c in range(3):   # robust per-date normalisation: evens out light and exposure
             ch = lab[..., c]
@@ -154,7 +168,7 @@ def method_ortho_change(o19, o30, region):
             n[..., c] = ndimage.gaussian_filter((ch - med) / max(nmad, 1e-6), 2)
         norm.append(n)
     mag = np.sqrt(((norm[1] - norm[0]) ** 2).sum(-1))
-    t = otsu(mag[valid & region])
+    t = otsu(mag[valid & eval_region])
     log(f'  ortho_change: Otsu-Schwelle {t:.2f} (Änderungsbetrag, normiert)')
     return cleanup(valid & (mag >= t)), valid, mag, float(t)
 
@@ -174,7 +188,7 @@ def write_tif(mask, transform, path):
         d.write(mask.astype(np.uint8), 1)
 
 
-def figure(o30, ref_mask, results, evalmask, path):
+def figure(o30, ref_mask, results, evalmask, path, gebiet_label):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -201,7 +215,7 @@ def figure(o30, ref_mask, results, evalmask, path):
                         Patch(color=(0.85, 0.10, 0.65), label='verpasst'),
                         Patch(facecolor='none', edgecolor='k', label='weiss: Referenz-Umriss')],
                loc='lower center', ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.06))
-    fig.suptitle('Blatten 2025: Methoden gegen Referenz (Talboden-AOI). Daten © swisstopo', fontsize=12, y=1.06)
+    fig.suptitle(f'Blatten 2025: Methoden gegen Referenz ({gebiet_label}). Daten © swisstopo', fontsize=12, y=1.06)
     fig.savefig(path, dpi=130, bbox_inches='tight')
     plt.close(fig)
 
@@ -209,11 +223,13 @@ def figure(o30, ref_mask, results, evalmask, path):
 def write_markdown(path, meta, results, sweep):
     L = []
     L.append('# Methodenvergleich Blatten 2025\n')
-    L.append(f"Referenz: `{meta['referenz']}` ({meta['referenz_info']}). Ausgewertet im Talboden-AOI "
-             f"({meta['aoi_km2']:.2f} km²) auf einem 1-m-Raster.\n")
-    L.append(f"- Referenzfläche (Ablagerung) im AOI: **{meta['ref_in_aoi_ha']:.1f} ha**")
+    L.append(f"Referenz: `{meta['referenz']}` ({meta['referenz_info']}). Gebiet: **{meta['gebiet']}** "
+             f"({meta['bewertete_flaeche_km2']:.2f} km² bewertet) auf einem {meta['raster_m']:g}-m-Raster.\n")
+    if meta.get('hinweis'):
+        L.append(meta['hinweis'] + '\n')
+    L.append(f"- Referenzfläche (Ablagerung) im Gebiet: **{meta['ref_in_aoi_ha']:.1f} ha**")
     if meta['ref_outside_aoi_ha'] > 0.05:
-        L.append(f"- Referenzfläche ausserhalb des AOI (nicht bewertet): {meta['ref_outside_aoi_ha']:.1f} ha")
+        L.append(f"- Referenzfläche ausserhalb (nicht bewertet): {meta['ref_outside_aoi_ha']:.1f} ha")
     if meta['unsicher_ha'] > 0:
         L.append(f"- Als „unsicher“ markiert und ausgelassen: {meta['unsicher_ha']:.1f} ha")
     L.append('\n| Methode | IoU | Precision | Recall | F1 | erkannt (ha) | Referenz (ha) |')
@@ -232,6 +248,10 @@ def write_markdown(path, meta, results, sweep):
     for row in sweep:
         L.append(f"| {row['schwelle_m']:g} | {row['iou']:.2f} | {row['precision']:.2f} | {row['recall']:.2f} |")
     L.append('\n![Vergleich](vergleich.png)\n')
+    L.append('## Änderungen an den Methoden\n')
+    for c in CHANGES:
+        L.append(f'- {c}')
+    L.append('')
     L.append('Daten: © swisstopo (Rapid Mapping Blatten 2025), OGD-Bedingungen.')
     open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
@@ -239,20 +259,31 @@ def write_markdown(path, meta, results, sweep):
 # ----------------------------------------------------------------------- main
 
 def main():
+    global RES
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--referenz', default=REF_DEFAULT, help='GeoJSON/GPKG aus dem Viewer (Standard: referenz/blatten_referenz.geojson)')
+    ap.add_argument('--gebiet', choices=list(GEBIETE), default='talboden',
+                    help='talboden: Talboden-AOI, 1 m (Standard). gesamt: ganzes Bildgebiet, 2 m, im Norden gegen 2021')
     ap.add_argument('--aoi', default=AOI_DEFAULT)
-    ap.add_argument('--out', default=OUT_DEFAULT)
+    ap.add_argument('--out', default=None, help='Standard: results/blatten/<gebiet>')
     a = ap.parse_args()
+    G = GEBIETE[a.gebiet]
+    RES = G['res']
+    out = a.out or os.path.join(OUT_DEFAULT, a.gebiet)
 
     if not os.path.exists(a.referenz):
         sys.exit(f'Keine Referenz gefunden: {a.referenz}\n'
                  'Zeichne sie im Viewer unter "Referenz zeichnen", lade sie herunter und lege sie dort ab '
                  '(Anleitung: referenz/README.md).')
-    os.makedirs(a.out, exist_ok=True)
+    os.makedirs(out, exist_ok=True)
 
     aoi = gpd.read_file(a.aoi).to_crs(2056)
-    bounds, tf, shp = grid_for(aoi)
+    if 'bounds' in G:
+        bounds = G['bounds']
+        shp = (int((bounds[3] - bounds[1]) / RES), int((bounds[2] - bounds[0]) / RES))
+        tf = from_origin(bounds[0], bounds[3], RES, RES)
+    else:
+        bounds, tf, shp = grid_for(aoi)
     aoi_mask = rasterize(aoi, tf, shp)
 
     ref = read_reference(a.referenz)
@@ -261,38 +292,55 @@ def main():
     ref_mask = rasterize(dep, tf, shp)
     unsure = rasterize(uns, tf, shp)
     dep_union = unary_union(list(dep.geometry)) if len(dep) else None
-    aoi_union = unary_union(list(aoi.geometry))
     if dep_union is None or dep_union.is_empty:
         sys.exit('Die Referenz enthält keine Fläche der Klasse "ablagerung".')
 
     d19, d30 = load('dsm19', bounds), load('dsm30', bounds)
     o19, o30 = load('ortho19', bounds, bands=[1, 2, 3]), load('ortho30', bounds, bands=[1, 2, 3])
+    dh = d30 - d19
+    hinweis = None
+    if a.gebiet == 'talboden':
+        region = aoi_mask
+        region_geom = unary_union(list(aoi.geometry))
+    else:
+        # 19.05. DSM without a 5 m rim (edge artefacts), elsewhere swisstopo's diff to swissSURFACE3D 2021
+        df = load('diff21', bounds).astype(np.float32)
+        df[~np.isfinite(df) | (np.abs(df) > 200)] = np.nan
+        v19 = ndimage.binary_erosion(np.isfinite(dh), iterations=max(1, round(5 / RES)))
+        dh = np.where(v19, dh, np.where(np.isfinite(d30), df, np.nan))
+        region = np.ones(shp, bool)
+        from shapely.geometry import box
+        region_geom = box(*bounds)
+        share21 = 1 - (v19 & ref_mask).sum() / max(ref_mask.sum(), 1)
+        hinweis = (f'Im Norden fehlt das DSM vom 19.05.; dort wird gegen swissSURFACE3D 2021 verglichen '
+                   f'({share21:.0%} der Referenzfläche). Veränderungen zwischen 2021 und Mai 2025 mischen sich dort ein.')
+    dh[np.abs(dh) > 200] = np.nan
 
-    if not (ref_mask & aoi_mask).any():
-        sys.exit('Die Referenz liegt ganz ausserhalb des Untersuchungsgebiets (gelbe Linie im Viewer). '
-                 'Bewertet wird nur innerhalb davon.')
+    if not (ref_mask & region).any():
+        sys.exit('Die Referenz liegt ganz ausserhalb des Bewertungsgebiets.')
 
     results = {}
-    m_dsm, v_dsm, dh = method_dsm_diff(d19, d30)
-    m_ort, v_ort, mag, t_ort = method_ortho_change(o19, o30, aoi_mask)
+    m_dsm, v_dsm = method_dsm_diff(dh)
+    m_ort, v_ort, mag, t_ort = method_ortho_change(o19, o30, ~aoi_mask, region & np.isfinite(dh))
     # one common evaluation area so all methods are scored on the same pixels
-    evalmask = aoi_mask & v_dsm & v_ort & ~unsure
-    params = {'dsm_diff': {'schwelle_m': DSM_THRESHOLD}, 'ortho_change': {'otsu_schwelle': round(t_ort, 3)}}
+    evalmask = region & v_dsm & v_ort & ~unsure
+    params = {'dsm_diff': {'schwelle_m': DSM_THRESHOLD},
+              'ortho_change': {'otsu_schwelle': round(t_ort, 3), 'normierung': 'ausserhalb Talboden-AOI'}}
     for name, m in [('dsm_diff', m_dsm), ('ortho_change', m_ort)]:
         s = score(m, ref_mask, evalmask, RES ** 2)
         results[name] = {'mask': m, 'scores': s.as_dict(), 'parameter': params[name]}
         log(f"{name:13s} IoU {s.iou:.3f}  P {s.precision:.3f}  R {s.recall:.3f}  "
             f"erkannt {s.area_det_m2/1e4:.1f} ha  Referenz {s.area_ref_m2/1e4:.1f} ha")
-        write_tif(m & aoi_mask, tf, os.path.join(a.out, f'detektion_{name}.tif'))
-        to_geojson(m & aoi_mask, tf, os.path.join(a.out, f'detektion_{name}.geojson'),
+        write_tif(m & evalmask, tf, os.path.join(out, f'detektion_{name}.tif'))
+        to_geojson(m & evalmask, tf, os.path.join(out, f'detektion_{name}.geojson'),
                    {'methode': name, 'label': METHOD_LABELS[name]})
 
     sweep = []
     for t in SWEEP:
-        m, _, _ = method_dsm_diff(d19, d30, t)
+        m, _ = method_dsm_diff(dh, t)
         s = score(m, ref_mask, evalmask, RES ** 2)
         sweep.append({'schwelle_m': t, 'iou': s.iou, 'precision': s.precision, 'recall': s.recall})
-    with open(os.path.join(a.out, 'dsm_schwelle_sensitivitaet.csv'), 'w', newline='') as f:
+    with open(os.path.join(out, 'dsm_schwelle_sensitivitaet.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(sweep[0]))
         w.writeheader()
         for row in sweep: w.writerow({k: round(v, 4) for k, v in row.items()})
@@ -302,22 +350,22 @@ def main():
         if k in ref.columns and ref[k].notna().any():
             info.append(f"{k}: {ref[k].dropna().iloc[0]}")
     meta = {
-        'referenz': os.path.relpath(a.referenz, ROOT) if a.referenz.startswith(ROOT) else os.path.basename(a.referenz),
+        'referenz': os.path.relpath(a.referenz, ROOT) if os.path.abspath(a.referenz).startswith(ROOT) else os.path.basename(a.referenz),
         'referenz_info': ', '.join(info) or f'{len(ref)} Flächen',
-        'aoi_km2': aoi.area.sum() / 1e6,
-        'ref_in_aoi_ha': dep_union.intersection(aoi_union).area / 1e4,
-        'ref_outside_aoi_ha': dep_union.difference(aoi_union).area / 1e4,
-        'unsicher_ha': unary_union(list(uns.geometry)).intersection(aoi_union).area / 1e4 if len(uns) else 0.0,
+        'gebiet': G['label'], 'hinweis': hinweis,
+        'ref_in_aoi_ha': dep_union.intersection(region_geom).area / 1e4,
+        'ref_outside_aoi_ha': dep_union.difference(region_geom).area / 1e4,
+        'unsicher_ha': unary_union(list(uns.geometry)).intersection(region_geom).area / 1e4 if len(uns) else 0.0,
         'raster_m': RES, 'bewertete_flaeche_km2': evalmask.sum() * RES ** 2 / 1e6,
     }
     json.dump({'meta': meta,
                'methoden': {k: {'label': METHOD_LABELS[k], 'parameter': v['parameter'], 'scores': v['scores']}
                             for k, v in results.items()},
-               'dsm_schwelle_sensitivitaet': sweep},
-              open(os.path.join(a.out, 'metrics.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
-    write_markdown(os.path.join(a.out, 'RESULTATE.md'), meta, results, sweep)
-    figure(o30, ref_mask, results, evalmask, os.path.join(a.out, 'vergleich.png'))
-    log(f'fertig: {a.out}')
+               'dsm_schwelle_sensitivitaet': sweep, 'aenderungen': CHANGES},
+              open(os.path.join(out, 'metrics.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+    write_markdown(os.path.join(out, 'RESULTATE.md'), meta, results, sweep)
+    figure(o30, ref_mask, results, evalmask, os.path.join(out, 'vergleich.png'), G['label'])
+    log(f'fertig: {out}')
 
 
 if __name__ == '__main__':
