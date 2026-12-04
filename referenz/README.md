@@ -1,0 +1,75 @@
+# Referenz-Umriss Blatten: Kartieranleitung
+
+Die Referenz ist die „Wahrheit“, an der alle Erkennungsmethoden gemessen werden. Sie wird **von Hand** gezeichnet,
+und zwar **bevor** man sich die Ergebnisse der Methoden anschaut. Sonst passt man die Referenz unbewusst an eine
+Methode an, und der Vergleich ist geschönt.
+
+## Regeln (vor dem Zeichnen festlegen, danach nicht mehr ändern)
+
+**Ablagerung** ist, was am 30.05.2025 von frischem Material des Ereignisses bedeckt ist und am 19.05. noch nicht:
+Fels- und Eisschutt, Schlamm, verschüttete Häuser und Bäume.
+
+- Die Grenze liegt an der **äusseren Kante des Schutts**, so wie sie im Orthofoto vom 30.05. zu sehen ist.
+- Ganz verschüttete Gebäude und Waldstücke gehören zur Ablagerung.
+- **Nicht** dazu gehören:
+  - der aufgestaute See (Wasserfläche). Er ist eine Folge, aber keine Ablagerung;
+  - umgeknickter oder weggerissener Wald **ohne** Schuttdecke;
+  - Schnee, Schatten, Baustellen und Strassen, die nur anders aussehen.
+- **Unsicher** markierst du Stellen, die du nicht klar zuordnen kannst, zum Beispiel einen dünnen Staubbelag, nasse
+  Ränder am See oder Schatten. Diese Flächen werden bei der Auswertung ausgelassen, für alle Methoden gleich.
+  Nimm „unsicher“ sparsam: Je mehr ausgelassen wird, desto weniger sagt der Vergleich.
+- Stehengebliebene Inseln (Häuser, Waldstücke) unter etwa 500 m² musst du nicht aussparen. Grössere Inseln
+  schneidest du mit einer Einbuchtung aus dem Umriss aus.
+
+Bewertet wird nur **innerhalb des Untersuchungsgebiets** (gelbe Linie, Talboden, 1.83 km²), weil nur dort beide
+Befliegungen vollständige Daten haben. Du darfst darüber hinaus zeichnen, das wird aber nicht mitgezählt.
+
+## Im Viewer zeichnen (empfohlen)
+
+1. https://linuselsener.github.io/alpinewatch-ai/ öffnen.
+2. Im Panel unter **Referenz-Umriss** auf **Referenz zeichnen** klicken. Die Höhendifferenz wird dabei ausgeblendet,
+   damit die DSM-Methode deine Referenz nicht beeinflusst.
+3. Oben **Nachher** wählen. Mit **Vergleich** und dem Regler kannst du jederzeit gegen den 19.05. prüfen.
+4. Auf Zoomstufe 16 bis 18 arbeiten (etwa 1 cm Bildschirm = 10 bis 40 m). Alle 10 bis 30 m einen Punkt setzen.
+   - Klick: Punkt setzen
+   - Doppelklick, Enter oder Klick auf den gelben Startpunkt: Fläche schliessen
+   - Rücktaste: letzten Punkt zurücknehmen, Esc: Fläche abbrechen
+   - Punkte fertiger Flächen kann man ziehen, Rechtsklick löscht einen Punkt
+5. Lieber mehrere kleinere Flächen als eine riesige. In der Liste kannst du eine Fläche anklicken (Zoom),
+   ihre Klasse wechseln oder sie löschen.
+6. Deinen Namen bei **Gezeichnet von** eintragen und **GeoJSON herunterladen**.
+7. Die Datei `blatten_referenz.geojson` in diesen Ordner legen (`referenz/blatten_referenz.geojson`) oder im
+   Projekt-Chat hochladen.
+
+Alles wird laufend im Browser gespeichert. Du kannst also aufhören und später weiterzeichnen
+(gleicher Browser, gleiche Adresse). Mit **Datei laden** holst du eine gespeicherte Datei wieder hinein.
+
+**Tipp:** Zeichne nach ein paar Tagen ein zweites Mal, ohne die erste Version anzuschauen. Der Unterschied zwischen
+deinen beiden Umrissen zeigt, wie genau eine Referenz überhaupt sein kann. Eine Methode, die so nah an deiner
+Referenz liegt wie deine zweite Zeichnung, ist praktisch perfekt.
+
+## Alternative: QGIS
+
+1. Neues Projekt, KBS **EPSG:2056** (LV95).
+2. Hintergrund: Orthofoto 30.05. als Rasterlayer per URL laden (*Layer → Layer hinzufügen → Rasterlayer*,
+   Quelle „HTTP(S)“):
+   `https://data.geo.admin.ch/ch.swisstopo.spezialbefliegungen/ram-2025-05-30t08090000/ram-2025-05-30t08090000-rgb-mosaic.tif`
+   (für den 19.05.: `ram-2025-05-19t12570000/ram-2025-05-19t12570000-qdop-rgb-mosaic.tif`)
+3. `aoi_talboden.gpkg` aus dem Projektordner als Orientierung laden.
+4. *Layer → Layer erstellen → Neuer GeoPackage-Layer*, Geometrie **Polygon**, KBS EPSG:2056,
+   ein Textfeld `klasse` anlegen. Werte: `ablagerung` oder `unsicher`.
+5. Bearbeitungsmodus (Stift), *Polygonobjekt hinzufügen*, zeichnen, mit Rechtsklick abschliessen.
+6. Speichern. Das Skript liest GeoPackage und GeoJSON direkt, in jedem Koordinatensystem.
+   (Zum Laden in den Viewer: als GeoJSON in **EPSG:4326** exportieren.)
+
+## Auswerten
+
+```bash
+cd pipeline
+pip install -r requirements.txt
+python compare_methods.py --referenz ../referenz/blatten_referenz.geojson
+```
+
+Das lädt beim ersten Mal die nötigen Ausschnitte bei swisstopo (rund 1 Minute) und schreibt nach
+`results/blatten/`: `RESULTATE.md` (Tabelle), `vergleich.png` (Karte: richtig / Fehlalarm / verpasst),
+`metrics.json`, die erkannten Flächen als GeoJSON und GeoTIFF und eine Tabelle zur DSM-Schwelle.

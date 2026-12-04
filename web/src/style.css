@@ -124,3 +124,28 @@ footer p { margin: 0; }
 .obs-card .nav button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 6px; padding: 4px 10px; font: inherit; cursor: pointer; }
 .obs-card .nav button:disabled { opacity: 0.4; cursor: default; }
 @media (max-width: 760px) { .obs-card { bottom: 8px; left: 8px; width: calc(100% - 16px); } }
+
+/* reference drawing */
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 6px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--chip); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+.btn.danger { border-color: var(--accent); color: var(--accent); }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--muted); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; margin-top: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.seg.two { grid-template-columns: repeat(2, 1fr); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.35); vertical-align: -1px; margin-right: 2px; }
+.drawbox { background: var(--chip); border-radius: 10px; padding: 10px; }
+.drawbox .seg { background: var(--bg); }
+.steps { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; }
+.steps kbd { font: inherit; font-size: 11.5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--panel); }
+.hint.note { border-left: 3px solid var(--accent); padding-left: 8px; }
+.reflist { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.reflist li { display: flex; gap: 4px; align-items: center; }
+.reflist .name { flex: 1; text-align: left; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13.5px; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.reflist .name:hover { background: var(--chip); }
+.mini { border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 12px; border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+.mini:hover { color: var(--ink); background: var(--chip); }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+.field input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }

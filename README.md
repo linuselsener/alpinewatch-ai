@@ -9,11 +9,34 @@ Der Viewer vergleicht die swisstopo-Befliegungen vom 19.05.2025 (vorher) und 30.
 - Höhendifferenz der Oberflächenmodelle (DSM) mit einstellbarer Rauschschwelle (Standard ±2 m)
 - Abdeckung der Vorher-Modelle: Wo das DSM vom 19.05. fehlt (Nordhälfte), wird mit swissSURFACE3D 2021 verglichen
 - Untersuchungsgebiet Talboden und 5 Beobachtungen
+- **Referenz zeichnen:** Werkzeug, um den Umriss der Ablagerung von Hand einzuzeichnen und als GeoJSON
+  herunterzuladen (Anleitung: [referenz/README.md](referenz/README.md))
+
+## Methodenvergleich
+
+`pipeline/compare_methods.py` misst Erkennungsmethoden an der handgezeichneten Referenz
+(Talboden-AOI, 1-m-Raster): IoU, Precision, Recall, F1 und Flächen.
+
+| Methode | Idee | Parameter |
+|---|---|---|
+| `dsm_diff` | Oberfläche ist um mindestens 2 m höher geworden | 2 m = rund 2× Rauschen in stabilen Flächen, vorab festgelegt |
+| `ortho_change` | Farbe hat sich stark verändert (Lab-Farbraum, je Datum normiert) | Schwelle automatisch (Otsu), ohne Referenz |
+
+Beide Masken werden gleich bereinigt (Öffnung r = 2 m, Flecken und Löcher unter 500 m² entfernt).
+Später kommt ein kleiner ML-Klassifikator dazu.
+
+```bash
+cd pipeline
+python compare_methods.py --referenz ../referenz/blatten_referenz.geojson   # schreibt nach results/blatten/
+python -m pytest test_metrics.py                                             # Tests der Metriken
+```
 
 ## Aufbau
 
 ```
-pipeline/   Python: liest die swisstopo-COGs direkt per HTTP und erzeugt die Kartendaten
+pipeline/   Python: liest die swisstopo-COGs direkt per HTTP, erzeugt die Kartendaten und vergleicht die Methoden
+referenz/   handgezeichnete Referenz (blatten_referenz.geojson) und Kartieranleitung
+results/    Ergebnisse des Methodenvergleichs
 web/        React + TypeScript + MapLibre GL JS (Vite), rein statisch
 web/public/data/   erzeugte Daten (PMTiles + GeoJSON), werden mit eingecheckt
 ```

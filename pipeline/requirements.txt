@@ -7,3 +7,6 @@ geopandas
 mercantile
 pillow
 pmtiles>=3.4
+scikit-image
+matplotlib
+pytest

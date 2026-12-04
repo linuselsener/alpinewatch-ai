@@ -1,15 +1,28 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import * as maplibregl from 'maplibre-gl';
-import type { Map as MlMap, Marker } from 'maplibre-gl';
+import type { Map as MlMap, Marker, GeoJSONSource, MapMouseEvent } from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 // MapLibre 6 loads its worker next to its own module file; after bundling we point it to Vite's copy
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { buildStyle, dhColorRamp, DATA_BOUNDS, ORTHO, type Epoch } from './style';
 import { OBSERVATIONS, type Observation } from './observations';
+import ReferencePanel from './ReferencePanel';
+import {
+  draftGeoJSON,
+  loadStored,
+  newId,
+  polysToGeoJSON,
+  store,
+  verticesGeoJSON,
+  type Klasse,
+  type LngLat,
+  type RefPolygon,
+} from './reference';
 
 maplibregl.setWorkerUrl(workerUrl);
 const protocol = new Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
+const loadedMaps = new WeakSet<MlMap>();
 
 type Mode = 'pre' | 'swipe' | 'post';
 
@@ -38,6 +51,27 @@ export default function App() {
   const [active, setActive] = useState<number | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
 
+  // reference outline (drawn by hand)
+  const [refPolys, setRefPolys] = useState<RefPolygon[]>(() => loadStored().polys);
+  const [autor, setAutor] = useState(() => loadStored().autor);
+  const [drawing, setDrawing] = useState(false);
+  const [drawKlasse, setDrawKlasse] = useState<Klasse>('ablagerung');
+  const [draft, setDraft] = useState<LngLat[]>([]);
+  const [cursor, setCursor] = useState<LngLat | null>(null);
+  const [showRef, setShowRef] = useState(true);
+  const live = useRef({ drawing, draft, drawKlasse });
+  live.current = { drawing, draft, drawKlasse };
+  const suppressClick = useRef(false);
+
+  const finishDraft = useCallback(() => {
+    const { draft: d, drawKlasse: k } = live.current;
+    // a double click also fires two clicks: drop vertices that sit on top of each other
+    const ring = d.filter((c, i) => i === 0 || Math.hypot(c[0] - d[i - 1][0], c[1] - d[i - 1][1]) > 2e-6);
+    if (ring.length >= 3) setRefPolys((ps) => [...ps, { id: newId(), klasse: k, ring }]);
+    setDraft([]);
+    setCursor(null);
+  }, []);
+
   // create both maps once
   useEffect(() => {
     const opts = (container: HTMLDivElement, epoch: Epoch) =>
@@ -56,6 +90,7 @@ export default function App() {
     post.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'top-right');
     post.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
     maps.current = { pre, post };
+    for (const m of [pre, post]) m.once('load', () => loadedMaps.add(m));
 
     // keep cameras in sync
     let syncing = false;
@@ -80,18 +115,70 @@ export default function App() {
         markers.push(new maplibregl.Marker({ element: el }).setLngLat(o.lngLat).addTo(m));
       }
     }
+    // drawing the reference outline (both maps: in swipe mode each one gets the clicks on its side)
+    const ll = (e: MapMouseEvent): LngLat => [e.lngLat.lng, e.lngLat.lat];
+    for (const m of [pre, post]) {
+      m.on('click', (e) => {
+        const s = live.current;
+        if (!s.drawing || suppressClick.current) return;
+        if (s.draft.length >= 3) {
+          const p0 = m.project(s.draft[0] as [number, number]);
+          if (Math.hypot(p0.x - e.point.x, p0.y - e.point.y) < 10) return finishDraft();
+        }
+        setDraft((d) => [...d, ll(e)]);
+      });
+      m.on('dblclick', (e) => {
+        if (!live.current.drawing) return;
+        e.preventDefault();
+        finishDraft();
+      });
+      m.on('mousemove', (e) => {
+        if (live.current.drawing && live.current.draft.length) setCursor(ll(e));
+      });
+      // drag vertices of finished polygons
+      m.on('mousedown', 'ref-vertices', (e) => {
+        if (!live.current.drawing || live.current.draft.length) return;
+        const f = e.features?.[0];
+        if (!f) return;
+        e.preventDefault();
+        const { id, idx } = f.properties as { id: string; idx: number };
+        m.getCanvas().style.cursor = 'grabbing';
+        const move = (ev: MapMouseEvent) =>
+          setRefPolys((ps) => ps.map((p) => (p.id === id ? { ...p, ring: p.ring.map((c, i) => (i === idx ? ll(ev) : c)) } : p)));
+        m.on('mousemove', move);
+        m.once('mouseup', () => {
+          m.off('mousemove', move);
+          m.getCanvas().style.cursor = 'crosshair';
+          suppressClick.current = true;
+          setTimeout(() => (suppressClick.current = false), 0);
+        });
+      });
+      m.on('contextmenu', 'ref-vertices', (e) => {
+        if (!live.current.drawing) return;
+        const f = e.features?.[0];
+        if (!f) return;
+        e.preventDefault();
+        const { id, idx } = f.properties as { id: string; idx: number };
+        setRefPolys((ps) => ps.map((p) => (p.id === id && p.ring.length > 3 ? { ...p, ring: p.ring.filter((_, i) => i !== idx) } : p)));
+      });
+      m.on('mouseenter', 'ref-vertices', () => live.current.drawing && (m.getCanvas().style.cursor = 'grab'));
+      m.on('mouseleave', 'ref-vertices', () => live.current.drawing && (m.getCanvas().style.cursor = 'crosshair'));
+    }
+
     return () => {
       markers.forEach((mk) => mk.remove());
       pre.remove();
       post.remove();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // apply layer state to both maps
   const apply = useCallback((fn: (m: MlMap) => void) => {
     for (const m of [maps.current.pre, maps.current.post]) {
       if (!m) continue;
-      if (m.isStyleLoaded()) fn(m);
+      // isStyleLoaded() is also false while tiles are loading, and 'load' fires only once: track it ourselves
+      if (loadedMaps.has(m)) fn(m);
       else m.once('load', () => fn(m));
     }
   }, []);
@@ -107,6 +194,63 @@ export default function App() {
     [showSrc, apply],
   );
   useEffect(() => apply((m) => m.setLayoutProperty('aoi', 'visibility', showAoi ? 'visible' : 'none')), [showAoi, apply]);
+
+  // reference outline -> map sources
+  const setData = useCallback(
+    (src: string, data: GeoJSON.FeatureCollection) => apply((m) => (m.getSource(src) as GeoJSONSource | undefined)?.setData(data)),
+    [apply],
+  );
+  useEffect(() => {
+    setData('ref', polysToGeoJSON(refPolys));
+    setData('ref-vertices', verticesGeoJSON(refPolys));
+    store(refPolys, autor);
+  }, [refPolys, autor, setData]);
+  useEffect(() => setData('ref-draft', draftGeoJSON(draft, cursor)), [draft, cursor, setData]);
+  useEffect(
+    () =>
+      apply((m) => {
+        const vis = showRef || drawing ? 'visible' : 'none';
+        m.setLayoutProperty('ref-fill', 'visibility', vis);
+        m.setLayoutProperty('ref-line', 'visibility', vis);
+        m.setLayoutProperty('ref-vertices', 'visibility', drawing ? 'visible' : 'none');
+        m.getCanvas().style.cursor = drawing ? 'crosshair' : '';
+        if (drawing) m.doubleClickZoom.disable();
+        else m.doubleClickZoom.enable();
+      }),
+    [drawing, showRef, apply],
+  );
+  // entering draw mode: hide the DSM difference (keeps the reference independent of the DSM method)
+  useEffect(() => {
+    if (drawing) {
+      setShowDh(false);
+      setActive(null);
+    } else {
+      setDraft([]);
+      setCursor(null);
+    }
+  }, [drawing]);
+  useEffect(() => {
+    if (!drawing) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest('input, textarea')) return;
+      if (e.key === 'Enter') finishDraft();
+      else if (e.key === 'Escape') {
+        setDraft([]);
+        setCursor(null);
+      } else if (e.key === 'Backspace' || (e.key === 'z' && (e.ctrlKey || e.metaKey))) {
+        e.preventDefault();
+        setDraft((d) => d.slice(0, -1));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawing, finishDraft]);
+
+  const zoomTo = (p: RefPolygon) => {
+    const xs = p.ring.map((c) => c[0]);
+    const ys = p.ring.map((c) => c[1]);
+    maps.current.post?.fitBounds([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], { padding: 60, maxZoom: 18 });
+  };
 
   // fly to active observation (its text is shown in a card that is not clipped by the swipe)
   useEffect(() => {
@@ -179,7 +323,7 @@ export default function App() {
 
         <section>
           <label className="check">
-            <input type="checkbox" checked={showDh} onChange={(e) => setShowDh(e.target.checked)} />
+            <input type="checkbox" checked={showDh} disabled={drawing} onChange={(e) => setShowDh(e.target.checked)} />
             <span>
               <strong>Höhendifferenz (DSM)</strong>
               <br />
@@ -232,6 +376,22 @@ export default function App() {
             </span>
           </label>
         </section>
+
+        <ReferencePanel
+          polys={refPolys}
+          setPolys={setRefPolys}
+          drawing={drawing}
+          setDrawing={setDrawing}
+          klasse={drawKlasse}
+          setKlasse={setDrawKlasse}
+          draftLen={draft.length}
+          onFinish={finishDraft}
+          autor={autor}
+          setAutor={setAutor}
+          showRef={showRef}
+          setShowRef={setShowRef}
+          onZoom={zoomTo}
+        />
 
         <section>
           <h2>Beobachtungen</h2>
