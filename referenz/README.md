@@ -74,3 +74,9 @@ python compare_methods.py --gebiet gesamt    # ganzes Bildgebiet, 2 m
 Das lädt beim ersten Mal die nötigen Ausschnitte bei swisstopo (rund 1 Minute) und schreibt nach
 `results/blatten/talboden/` (mit `--gebiet gesamt`: ganzes Bildgebiet nach `results/blatten/gesamt/`): `RESULTATE.md` (Tabelle), `vergleich.png` (Karte: richtig / Fehlalarm / verpasst),
 `metrics.json`, die erkannten Flächen als GeoJSON und GeoTIFF und eine Tabelle zur DSM-Schwelle.
+
+## Versionen der Referenz
+
+- **v1** (04.12.2026, Linus): 293 ha, mit der Sturzbahn am Hang.
+- **v2** (04.12.2026): Die Sturzbahn ist auf Linus' Entscheid entfernt, weil sie eher Abtrag als Ablagerung ist.
+  Geschnitten wurde gerade am Rand des Talbodens. Es bleiben 217 ha. Der Talboden selbst ist unverändert.

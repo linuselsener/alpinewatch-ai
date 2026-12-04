@@ -3,7 +3,7 @@
 Referenz: `referenz/blatten_referenz.geojson` (erstellt: 2026-12-04 21:29:22+00:00). Gebiet: **Talboden-AOI** (1.82 km² bewertet) auf einem 1-m-Raster.
 
 - Referenzfläche (Ablagerung) im Gebiet: **137.7 ha**
-- Referenzfläche ausserhalb (nicht bewertet): 157.4 ha
+- Referenzfläche ausserhalb (nicht bewertet): 79.4 ha
 
 | Methode | IoU | Precision | Recall | F1 | erkannt (ha) | Referenz (ha) |
 |---|---|---|---|---|---|---|
