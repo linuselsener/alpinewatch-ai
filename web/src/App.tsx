@@ -5,11 +5,14 @@ import { Protocol } from 'pmtiles';
 // MapLibre 6 loads its worker next to its own module file; after bundling we point it to Vite's copy
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { buildStyle, dhColorRamp, DATA_BOUNDS, ORTHO, type Epoch } from './style';
-import { OBSERVATIONS, type Observation } from './observations';
+import type { Observation } from './observations';
+import { CASE, CASES } from './cases';
 import ReferencePanel from './ReferencePanel';
 import MethodsPanel, { type Method } from './MethodsPanel';
 import {
   draftGeoJSON,
+  hasStored,
+  importFile,
   loadStored,
   newId,
   polysToGeoJSON,
@@ -24,6 +27,15 @@ maplibregl.setWorkerUrl(workerUrl);
 const protocol = new Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
 const loadedMaps = new WeakSet<MlMap>();
+const OBSERVATIONS = CASE.observations;
+const PRE_TAG = `${CASE.ortho.pre.label} · vorher`;
+document.title = `AlpineWatch AI – ${CASE.nav}`;
+const POST_TAG = `${CASE.ortho.post.label} · nachher`;
+
+/** show/hide a layer if this case has it */
+function setVis(m: MlMap, id: string, on: boolean) {
+  if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+}
 
 type Mode = 'pre' | 'swipe' | 'post';
 
@@ -65,6 +77,18 @@ export default function App() {
   live.current = { drawing, draft, drawKlasse };
   const suppressClick = useRef(false);
 
+  // a case may ship a draft outline: load it once, as long as nothing was stored for this case
+  useEffect(() => {
+    if (!CASE.ref.draft || hasStored()) return;
+    fetch(new URL(`data/${CASE.ref.draft}`, document.baseURI).href)
+      .then((r) => r.text())
+      .then((t) => {
+        const polys = importFile(t);
+        if (polys.length) setRefPolys((old) => (old.length ? old : polys));
+      })
+      .catch(() => undefined);
+  }, []);
+
   const finishDraft = useCallback(() => {
     const { draft: d, drawKlasse: k } = live.current;
     // a double click also fires two clicks: drop vertices that sit on top of each other
@@ -82,7 +106,7 @@ export default function App() {
         style: buildStyle(epoch, 2),
         bounds: DATA_BOUNDS,
         fitBoundsOptions: { padding: 20 },
-        maxBounds: [7.70, 46.34, 7.95, 46.48],
+        maxBounds: CASE.maxBounds,
         minZoom: 11,
         maxZoom: 20,
         attributionControl: epoch === 'post' ? { compact: true } : false,
@@ -185,17 +209,20 @@ export default function App() {
     }
   }, []);
 
-  useEffect(() => apply((m) => m.setLayoutProperty('dh', 'visibility', showDh ? 'visible' : 'none')), [showDh, apply]);
-  useEffect(() => apply((m) => m.setPaintProperty('dh', 'color-relief-opacity', dhOpacity)), [dhOpacity, apply]);
-  useEffect(() => apply((m) => m.setPaintProperty('dh', 'color-relief-color', dhColorRamp(threshold))), [threshold, apply]);
+  useEffect(() => apply((m) => setVis(m, 'dh', showDh)), [showDh, apply]);
+  useEffect(() => apply((m) => m.getLayer('dh') && m.setPaintProperty('dh', 'color-relief-opacity', dhOpacity)), [dhOpacity, apply]);
+  useEffect(
+    () => apply((m) => m.getLayer('dh') && m.setPaintProperty('dh', 'color-relief-color', dhColorRamp(threshold))),
+    [threshold, apply],
+  );
   useEffect(
     () =>
       apply((m) => {
-        for (const id of ['dhsrc-2021', 'dhsrc-line']) m.setLayoutProperty(id, 'visibility', showSrc ? 'visible' : 'none');
+        for (const id of ['dhsrc-2021', 'dhsrc-line']) setVis(m, id, showSrc);
       }),
     [showSrc, apply],
   );
-  useEffect(() => apply((m) => m.setLayoutProperty('aoi', 'visibility', showAoi ? 'visible' : 'none')), [showAoi, apply]);
+  useEffect(() => apply((m) => setVis(m, 'aoi', showAoi)), [showAoi, apply]);
 
   // reference outline -> map sources
   const setData = useCallback(
@@ -226,9 +253,9 @@ export default function App() {
     () =>
       apply((m) => {
         const on = method !== 'none' && !drawing;
-        m.setLayoutProperty('meth-fill', 'visibility', on ? 'visible' : 'none');
-        m.setLayoutProperty('referenz-line', 'visibility', on ? 'visible' : 'none');
-        if (on) m.setFilter('meth-fill', ['==', ['get', 'methode'], method]);
+        setVis(m, 'meth-fill', on);
+        setVis(m, 'referenz-line', on);
+        if (on && m.getLayer('meth-fill')) m.setFilter('meth-fill', ['==', ['get', 'methode'], method]);
       }),
     [method, drawing, apply],
   );
@@ -303,12 +330,16 @@ export default function App() {
     <div className={`app ${panelOpen ? '' : 'panel-closed'}`}>
       <aside className="panel" aria-label="Steuerung">
         <header>
-          <p className="eyebrow">AlpineWatch AI · Fall 1</p>
-          <h1>Blatten, 28. Mai 2025</h1>
-          <p className="lead">
-            Der Abbruch des Birchgletschers hat das Dorf Blatten im Lötschental verschüttet. Die Karte vergleicht die
-            swisstopo-Befliegungen vom 19. Mai (vorher) und 30. Mai 2025 (nachher).
-          </p>
+          <nav className="cases" aria-label="Fall wählen">
+            {Object.values(CASES).map((c) => (
+              <a key={c.id} href={`?fall=${c.id}`} aria-current={c.id === CASE.id ? 'page' : undefined} className={c.id === CASE.id ? 'on' : ''}>
+                {c.nav}
+              </a>
+            ))}
+          </nav>
+          <p className="eyebrow">{CASE.eyebrow}</p>
+          <h1>{CASE.title}</h1>
+          <p className="lead">{CASE.lead}</p>
         </header>
 
         <section>
@@ -328,7 +359,7 @@ export default function App() {
           </div>
           <p className="hint">
             {mode === 'swipe'
-              ? 'Links 19.05., rechts 30.05. Den Regler in der Karte ziehen.'
+              ? `Links ${ORTHO.pre.label}, rechts ${ORTHO.post.label}. Den Regler in der Karte ziehen.`
               : mode === 'pre'
                 ? `${ORTHO.pre.label}: ${ORTHO.pre.note}`
                 : `${ORTHO.post.label}: ${ORTHO.post.note}`}
@@ -336,6 +367,8 @@ export default function App() {
         </section>
 
         <section>
+          {CASE.hasDh && (
+          <>
           <label className="check">
             <input type="checkbox" checked={showDh} disabled={drawing} onChange={(e) => setShowDh(e.target.checked)} />
             <span>
@@ -381,17 +414,19 @@ export default function App() {
               <small>Gestrichelt: DSM 19.05.; grau: nur swissSURFACE3D 2021</small>
             </span>
           </label>
+          </>
+          )}
           <label className="check">
             <input type="checkbox" checked={showAoi} onChange={(e) => setShowAoi(e.target.checked)} />
             <span>
-              <strong>Untersuchungsgebiet Talboden</strong>
+              <strong>{CASE.aoi.label}</strong>
               <br />
-              <small>1.83 km², gelb</small>
+              <small>{CASE.aoi.note}</small>
             </span>
           </label>
         </section>
 
-        <MethodsPanel method={method} setMethod={setMethod} disabled={drawing} />
+        {CASE.hasMethods && <MethodsPanel method={method} setMethod={setMethod} disabled={drawing} />}
 
         <ReferencePanel
           polys={refPolys}
@@ -409,6 +444,7 @@ export default function App() {
           onZoom={zoomTo}
         />
 
+        {OBSERVATIONS.length > 0 && (
         <section>
           <h2>Beobachtungen</h2>
           <ol className="obs">
@@ -422,12 +458,13 @@ export default function App() {
             ))}
           </ol>
         </section>
+        )}
 
         <footer>
           <p>
-            Daten: © <a href="https://www.swisstopo.admin.ch/de/dienstleistung-rapid-mapping">swisstopo</a> Rapid Mapping
-            Blatten 2025 und swissSURFACE3D, <a href="https://www.swisstopo.admin.ch/ogd-conditions">OGD-Bedingungen</a>.
-            Ein DSM zeigt die Oberfläche mit Gebäuden und Bäumen, nicht das Gelände.
+            Daten: © <a href="https://www.swisstopo.admin.ch/">swisstopo</a> {CASE.footer},{' '}
+            <a href="https://www.swisstopo.admin.ch/ogd-conditions">OGD-Bedingungen</a>.
+            {CASE.hasDh && ' Ein DSM zeigt die Oberfläche mit Gebäuden und Bäumen, nicht das Gelände.'}
           </p>
         </footer>
       </aside>
@@ -469,8 +506,8 @@ export default function App() {
             >
               <div className="knob">⇔</div>
             </div>
-            <div className="tag left">19.05.2025 · vorher</div>
-            <div className="tag right">30.05.2025 · nachher</div>
+            <div className="tag left">{PRE_TAG}</div>
+            <div className="tag right">{POST_TAG}</div>
           </>
         )}
         {activeObs && (
@@ -491,7 +528,7 @@ export default function App() {
             </div>
           </div>
         )}
-        {mode !== 'swipe' && <div className="tag single">{mode === 'pre' ? '19.05.2025 · vorher' : '30.05.2025 · nachher'}</div>}
+        {mode !== 'swipe' && <div className="tag single">{mode === 'pre' ? PRE_TAG : POST_TAG}</div>}
       </main>
     </div>
   );

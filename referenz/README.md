@@ -80,3 +80,23 @@ Das lädt beim ersten Mal die nötigen Ausschnitte bei swisstopo (rund 1 Minute)
 - **v1** (04.12.2026, Linus): 293 ha, mit der Sturzbahn am Hang.
 - **v2** (04.12.2026): Die Sturzbahn ist auf Linus' Entscheid entfernt, weil sie eher Abtrag als Ablagerung ist.
   Geschnitten wurde gerade am Rand des Talbodens. Es bleiben 217 ha. Der Talboden selbst ist unverändert.
+
+# Fall 2: Fontana (Val Bavona TI), Murgang vom 30.06.2024
+
+Gleiche Regeln wie oben, mit diesen Angaben:
+
+- **Vorher / nachher:** SWISSIMAGE 2021 / SWISSIMAGE 2024. Das Bild 2024 entstand einige Wochen nach dem Murgang
+  (die neue Piste über den Kegel ist schon gebaut). Ein Höhenmodell nach dem Ereignis gibt es nicht.
+- **Ablagerung** ist frischer Schutt des Murgangs: der Kegel bei Fontana, die Seitenrinne entlang der Strasse und das
+  aufgefüllte Bachbett der Bavona unterhalb. Das alte Bachbett zählt dazu, wo es vom Schutt bedeckt ist.
+- **Nicht** dazu: das unveränderte Bachbett oberhalb des Kegels, Felsplatten am Talrand, Waldinseln über 500 m².
+- **Unsicher:** die enge Rinne oberhalb des Kegelhalses (Erosion und Schutt gemischt, wie die Sturzbahn in Blatten).
+- **Untersuchungsgebiet:** Rechteck LV95 2687500/1134350 bis 2688500/1135200 (0.85 km²), festgelegt bevor eine Methode
+  auf diesen Fall angewendet wurde.
+
+Datei: `fontana_referenz.geojson`. Im Viewer (`?fall=fontana`) ist sie als Entwurf geladen und kann dort korrigiert werden.
+
+## Versionen der Referenz Fontana
+
+- **Entwurf** (04.12.2026): von Claude (KI-Assistent) aus dem Orthofoto 2024 digitalisiert, ohne Methodenergebnisse,
+  von Linus zu prüfen. 15.3 ha Ablagerung, 0.5 ha unsicher.

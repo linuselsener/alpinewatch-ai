@@ -2,16 +2,16 @@ import type { StyleSpecification, ExpressionSpecification } from 'maplibre-gl';
 
 export type Epoch = 'pre' | 'post';
 
-const dataUrl = (file: string) => 'pmtiles://' + new URL(`data/${file}`, document.baseURI).href;
+import { CASE } from './cases';
+
+/** URL of a file in public/data/ (shared files) */
 export const geojsonUrl = (file: string) => new URL(`data/${file}`, document.baseURI).href;
+/** URL of a file of the current case */
+export const caseUrl = (file: string) => geojsonUrl(CASE.dir + file);
+const dataUrl = (file: string) => 'pmtiles://' + caseUrl(file);
 
-// Extent of both orthophotos (LV95 2627000/1137000 – 2632000/1142000)
-export const DATA_BOUNDS: [number, number, number, number] = [7.7896, 46.3838, 7.855, 46.4286];
-
-export const ORTHO = {
-  pre: { file: 'ortho_2025-05-19.pmtiles', label: '19.05.2025', note: 'Quick-Orthofoto, vor dem Ereignis' },
-  post: { file: 'ortho_2025-05-30.pmtiles', label: '30.05.2025', note: 'Orthofoto, nach dem Ereignis' },
-} as const;
+export const DATA_BOUNDS = CASE.bounds;
+export const ORTHO = CASE.ortho;
 
 export const METH_COLORS = { richtig: '#1db34d', fehlalarm: '#ff8c00', verpasst: '#d81aa6' } as const;
 const EMPTY = { type: 'FeatureCollection' as const, features: [] };
@@ -55,7 +55,7 @@ export function dhColorRamp(threshold: number): ExpressionSpecification {
 }
 
 export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification {
-  return {
+  const st: StyleSpecification = {
     version: 8,
     sources: {
       basemap: {
@@ -69,7 +69,7 @@ export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification 
         type: 'raster',
         url: dataUrl(ORTHO[epoch].file),
         tileSize: 256,
-        attribution: `Orthofoto ${ORTHO[epoch].label}: ${SWISSTOPO} Rapid Mapping`,
+        attribution: `Orthofoto ${ORTHO[epoch].label}: ${SWISSTOPO} ${ORTHO[epoch].source}`,
       },
       dh: {
         type: 'raster-dem',
@@ -78,7 +78,7 @@ export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification 
         encoding: 'terrarium',
         attribution: `DSM: ${SWISSTOPO} Rapid Mapping, swissSURFACE3D`,
       },
-      aoi: { type: 'geojson', data: geojsonUrl('aoi.geojson') },
+      aoi: { type: 'geojson', data: caseUrl('aoi.geojson') },
       dhsrc: { type: 'geojson', data: geojsonUrl('dh_source.geojson') },
       methoden: { type: 'geojson', data: geojsonUrl('methoden.geojson') },
       referenz: { type: 'geojson', data: geojsonUrl('referenz.geojson') },
@@ -173,4 +173,12 @@ export function buildStyle(epoch: Epoch, threshold: number): StyleSpecification 
       },
     ],
   };
+  // drop what the current case does not have
+  const drop = [
+    ...(CASE.hasDh ? [] : ['dh', 'dhsrc', 'dhsrc-2021', 'dhsrc-line']),
+    ...(CASE.hasMethods ? [] : ['methoden', 'referenz', 'meth-fill', 'referenz-line']),
+  ];
+  for (const id of drop) delete (st.sources as Record<string, unknown>)[id];
+  st.layers = st.layers.filter((l) => !drop.includes(l.id));
+  return st;
 }
