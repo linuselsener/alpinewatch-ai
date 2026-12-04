@@ -10,8 +10,11 @@ Im Norden fehlt das DSM vom 19.05.; dort wird gegen swissSURFACE3D 2021 verglich
 |---|---|---|---|---|---|---|
 | DSM-Differenz ≥ +2 m | 0.22 | 0.33 | 0.39 | 0.35 | 258.6 | 217.1 |
 | Orthofoto-Farbänderung (Otsu) | 0.34 | 0.40 | 0.69 | 0.50 | 377.9 | 217.1 |
+| ML (Gradient Boosting, räumliche CV) | 0.86 | 0.97 | 0.88 | 0.93 | 197.2 | 217.1 |
 
 **Lesehilfe:** Precision = welcher Anteil der erkannten Fläche wirklich Ablagerung ist. Recall = welcher Anteil der Ablagerung gefunden wurde. IoU = Überlappung geteilt durch Vereinigung.
+
+**ML:** Jedes Pixel wird von einem Modell vorhergesagt, das seinen 250-m-Block nie gesehen hat (räumliche Kreuzvalidierung, 5 Folds). Merkmale: Farbe beider Daten, Farbänderung, Textur, Neigung, Höhendifferenz; bewusst keine absolute Höhe oder Lage. Benachbarte Blöcke sind sich ähnlich, deshalb ist der Wert eher etwas optimistisch.
 
 ## Empfindlichkeit der DSM-Schwelle
 

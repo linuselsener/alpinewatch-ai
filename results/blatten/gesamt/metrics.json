@@ -47,6 +47,42 @@
         "area_ref_m2": 2171352.0,
         "area_det_m2": 3778524.0
       }
+    },
+    "ml": {
+      "label": "ML (Gradient Boosting, räumliche CV)",
+      "parameter": {
+        "modell": "HistGradientBoostingClassifier",
+        "merkmale": [
+          "L19",
+          "a19",
+          "b19",
+          "L30",
+          "a30",
+          "b30",
+          "dL",
+          "da",
+          "db",
+          "farbaenderung",
+          "textur30",
+          "neigung",
+          "dh"
+        ],
+        "block_m": 250,
+        "folds": 5,
+        "schwelle": 0.5
+      },
+      "scores": {
+        "tp_m2": 1919208.0,
+        "fp_m2": 53228.0,
+        "fn_m2": 252144.0,
+        "tn_m2": 10069500.0,
+        "iou": 0.8627,
+        "precision": 0.973,
+        "recall": 0.8839,
+        "f1": 0.9263,
+        "area_ref_m2": 2171352.0,
+        "area_det_m2": 1972436.0
+      }
     }
   },
   "dsm_schwelle_sensitivitaet": [

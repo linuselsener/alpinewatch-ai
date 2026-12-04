@@ -65,6 +65,7 @@ SWEEP = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10]
 METHOD_LABELS = {
     'dsm_diff': 'DSM-Differenz ≥ +2 m',
     'ortho_change': 'Orthofoto-Farbänderung (Otsu)',
+    'ml': 'ML (Gradient Boosting, räumliche CV)',
 }
 
 
@@ -170,7 +171,51 @@ def method_ortho_change(o19, o30, stats_region, eval_region):
     mag = np.sqrt(((norm[1] - norm[0]) ** 2).sum(-1))
     t = otsu(mag[valid & eval_region])
     log(f'  ortho_change: Otsu-Schwelle {t:.2f} (Änderungsbetrag, normiert)')
-    return cleanup(valid & (mag >= t)), valid, mag, float(t)
+    return cleanup(valid & (mag >= t)), valid, mag, float(t), norm
+
+
+ML_BLOCK = 250      # m, side of the square blocks for the spatial cross-validation
+ML_FOLDS = 5
+ML_TRAIN_PX = 300_000
+
+
+def ml_features(norm, mag, dh, d30):
+    """Per-pixel features. Deliberately no absolute height or position, so the model
+    cannot simply learn "valley floor = deposit" (that would not carry over to another event)."""
+    n19, n30 = norm
+    L30 = n30[..., 0]
+    tex = np.sqrt(np.maximum(ndimage.uniform_filter(L30 ** 2, 5) - ndimage.uniform_filter(L30, 5) ** 2, 0))
+    gy, gx = np.gradient(np.where(np.isfinite(d30), d30, np.nanmedian(d30)), RES)
+    slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+    feats = [n19[..., c] for c in range(3)] + [n30[..., c] for c in range(3)]
+    feats += [n30[..., c] - n19[..., c] for c in range(3)] + [mag, tex, slope, dh]
+    names = ['L19', 'a19', 'b19', 'L30', 'a30', 'b30', 'dL', 'da', 'db', 'farbaenderung', 'textur30', 'neigung', 'dh']
+    return np.stack(feats, -1).astype(np.float32), names
+
+
+def method_ml(X, ref_mask, evalmask, seed=0):
+    """Gradient-boosted trees, scored with spatial block cross-validation:
+    every pixel is predicted by a model that never saw its 250 m block."""
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    h, w = ref_mask.shape
+    bpx = int(ML_BLOCK / RES)
+    by, bx = np.indices((h, w)) // bpx
+    block = by * (w // bpx + 1) + bx
+    rng = np.random.default_rng(seed)
+    nblocks = block.max() + 1
+    fold_of_block = rng.permutation(nblocks) % ML_FOLDS
+    fold = fold_of_block[block]
+    prob = np.zeros((h, w), np.float32)
+    for k in range(ML_FOLDS):
+        tr = np.flatnonzero((evalmask & (fold != k)).ravel())
+        te = evalmask & (fold == k)
+        if len(tr) > ML_TRAIN_PX:
+            tr = rng.choice(tr, ML_TRAIN_PX, replace=False)
+        clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, max_leaf_nodes=31, random_state=seed)
+        clf.fit(X.reshape(-1, X.shape[-1])[tr], ref_mask.ravel()[tr])
+        prob[te] = clf.predict_proba(X[te])[:, 1]
+        log(f'  ml: Fold {k + 1}/{ML_FOLDS} fertig')
+    return cleanup(evalmask & (prob >= 0.5)), prob
 
 
 # -------------------------------------------------------------------- outputs
@@ -194,7 +239,7 @@ def figure(o30, ref_mask, results, evalmask, path, gebiet_label):
     import matplotlib.pyplot as plt
     grey = np.moveaxis(o30, 0, -1).mean(-1) / 255
     n = len(results)
-    fig, axes = plt.subplots(1, n, figsize=(7 * n, 6.2), constrained_layout=True)
+    fig, axes = plt.subplots(1, n, figsize=(6 * n, 5.6), constrained_layout=True)
     axes = np.atleast_1d(axes)
     for ax, (name, r) in zip(axes, results.items()):
         d = r['mask'] & evalmask; rf = ref_mask & evalmask
@@ -240,6 +285,10 @@ def write_markdown(path, meta, results, sweep):
                  f"{s['area_det_m2']/1e4:.1f} | {s['area_ref_m2']/1e4:.1f} |")
     L.append('\n**Lesehilfe:** Precision = welcher Anteil der erkannten Fläche wirklich Ablagerung ist. '
              'Recall = welcher Anteil der Ablagerung gefunden wurde. IoU = Überlappung geteilt durch Vereinigung.\n')
+    L.append('**ML:** Jedes Pixel wird von einem Modell vorhergesagt, das seinen 250-m-Block nie gesehen hat '
+             '(räumliche Kreuzvalidierung, 5 Folds). Merkmale: Farbe beider Daten, Farbänderung, Textur, Neigung, '
+             'Höhendifferenz; bewusst keine absolute Höhe oder Lage. Benachbarte Blöcke sind sich ähnlich, '
+             'deshalb ist der Wert eher etwas optimistisch.\n')
     L.append('## Empfindlichkeit der DSM-Schwelle\n')
     L.append('Nur zur Einordnung. Die Schwelle von 2 m ist vorab aus dem Rauschen festgelegt und wird '
              '**nicht** an der Referenz optimiert, sonst wäre der Vergleich geschönt.\n')
@@ -321,12 +370,18 @@ def main():
 
     results = {}
     m_dsm, v_dsm = method_dsm_diff(dh)
-    m_ort, v_ort, mag, t_ort = method_ortho_change(o19, o30, ~aoi_mask, region & np.isfinite(dh))
+    m_ort, v_ort, mag, t_ort, norm = method_ortho_change(o19, o30, ~aoi_mask, region & np.isfinite(dh))
     # one common evaluation area so all methods are scored on the same pixels
     evalmask = region & v_dsm & v_ort & ~unsure
+    log('ML-Klassifikator (räumliche Kreuzvalidierung) ...')
+    X, feat_names = ml_features(norm, mag, np.nan_to_num(dh, nan=0.0), d30)
+    m_ml, prob = method_ml(X, ref_mask, evalmask)
+    del X
     params = {'dsm_diff': {'schwelle_m': DSM_THRESHOLD},
-              'ortho_change': {'otsu_schwelle': round(t_ort, 3), 'normierung': 'ausserhalb Talboden-AOI'}}
-    for name, m in [('dsm_diff', m_dsm), ('ortho_change', m_ort)]:
+              'ortho_change': {'otsu_schwelle': round(t_ort, 3), 'normierung': 'ausserhalb Talboden-AOI'},
+              'ml': {'modell': 'HistGradientBoostingClassifier', 'merkmale': feat_names, 'block_m': ML_BLOCK,
+                     'folds': ML_FOLDS, 'schwelle': 0.5}}
+    for name, m in [('dsm_diff', m_dsm), ('ortho_change', m_ort), ('ml', m_ml)]:
         s = score(m, ref_mask, evalmask, RES ** 2)
         results[name] = {'mask': m, 'scores': s.as_dict(), 'parameter': params[name]}
         log(f"{name:13s} IoU {s.iou:.3f}  P {s.precision:.3f}  R {s.recall:.3f}  "

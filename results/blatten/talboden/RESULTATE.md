@@ -9,8 +9,11 @@ Referenz: `referenz/blatten_referenz.geojson` (erstellt: 2026-12-04 21:29:22+00:
 |---|---|---|---|---|---|---|
 | DSM-Differenz ≥ +2 m | 0.47 | 0.93 | 0.49 | 0.64 | 71.9 | 137.7 |
 | Orthofoto-Farbänderung (Otsu) | 0.53 | 0.87 | 0.57 | 0.69 | 90.4 | 137.7 |
+| ML (Gradient Boosting, räumliche CV) | 0.95 | 0.98 | 0.97 | 0.98 | 136.2 | 137.7 |
 
 **Lesehilfe:** Precision = welcher Anteil der erkannten Fläche wirklich Ablagerung ist. Recall = welcher Anteil der Ablagerung gefunden wurde. IoU = Überlappung geteilt durch Vereinigung.
+
+**ML:** Jedes Pixel wird von einem Modell vorhergesagt, das seinen 250-m-Block nie gesehen hat (räumliche Kreuzvalidierung, 5 Folds). Merkmale: Farbe beider Daten, Farbänderung, Textur, Neigung, Höhendifferenz; bewusst keine absolute Höhe oder Lage. Benachbarte Blöcke sind sich ähnlich, deshalb ist der Wert eher etwas optimistisch.
 
 ## Empfindlichkeit der DSM-Schwelle
 
