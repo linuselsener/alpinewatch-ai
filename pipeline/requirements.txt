@@ -1,0 +1,9 @@
+rasterio>=1.4
+numpy
+scipy
+shapely>=2
+pyproj
+geopandas
+mercantile
+pillow
+pmtiles>=3.4
