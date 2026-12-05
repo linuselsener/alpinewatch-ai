@@ -2,6 +2,8 @@
 
 Webkarte zu Landschaftsveränderungen nach alpinen Naturereignissen.
 **Fall 1: Blatten (VS), Gletscherabbruch und Felssturz vom 28. Mai 2025.**
+**Fall 2: Fontana (Val Bavona TI), Murgang vom 30. Juni 2024** (Viewer: `?fall=fontana`). Hier wird getestet, ob
+das ML-Modell aus Blatten auch an einem Ereignis funktioniert, das es nie gesehen hat.
 
 Der Viewer vergleicht die swisstopo-Befliegungen vom 19.05.2025 (vorher) und 30.05.2025 (nachher):
 
@@ -35,6 +37,7 @@ auf ein zweites Ereignis.
 
 ```bash
 cd pipeline
+python build_fontana_data.py                # Fall 2: Orthofotos 2021/2024 als Kartenkacheln
 python compare_methods.py                    # Talboden, 1 m -> results/blatten/talboden/
 python compare_methods.py --gebiet gesamt    # ganzes Bildgebiet, 2 m -> results/blatten/gesamt/
 python export_viewer_results.py              # Ergebnisse als Kartenebenen nach web/public/data/

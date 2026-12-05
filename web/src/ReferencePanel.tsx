@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { CASE } from './cases';
 import { KLASSEN, areaM2, exportFile, importFile, type Klasse, type RefPolygon } from './reference';
 
 interface Props {
@@ -31,7 +32,7 @@ export default function ReferencePanel(p: Props) {
     const blob = new Blob([exportFile(p.polys, p.autor)], { type: 'application/geo+json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'blatten_referenz.geojson';
+    a.download = CASE.ref.file;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
@@ -53,8 +54,14 @@ export default function ReferencePanel(p: Props) {
       {!p.drawing ? (
         <>
           <p className="hint" style={{ marginTop: 0 }}>
-            Zeichne selbst ein, wo am 30.05. Ablagerung liegt. An dieser Referenz werden danach die Erkennungsmethoden
-            gemessen. <a href={ANLEITUNG} target="_blank" rel="noopener">Kartieranleitung</a>
+            Zeichne ein, wo nach dem Ereignis ({CASE.ortho.post.label}) Ablagerung liegt. An dieser Referenz werden danach
+            die Erkennungsmethoden gemessen. <a href={ANLEITUNG} target="_blank" rel="noopener">Kartieranleitung</a>
+            {CASE.ref.draftNote && p.polys.length > 0 && (
+              <>
+                <br />
+                {CASE.ref.draftNote}
+              </>
+            )}
           </p>
           <button className="btn primary" onClick={() => p.setDrawing(true)}>
             {p.polys.length ? 'Weiter zeichnen' : 'Referenz zeichnen'}

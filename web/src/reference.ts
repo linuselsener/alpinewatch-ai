@@ -1,5 +1,6 @@
 // Reference outline drawn by hand in the viewer: data model, storage, GeoJSON export/import.
 import type { FeatureCollection, Feature, Polygon } from 'geojson';
+import { CASE } from './cases';
 
 export type Klasse = 'ablagerung' | 'unsicher';
 export type LngLat = [number, number];
@@ -11,13 +12,22 @@ export interface RefPolygon {
 }
 
 export const KLASSEN: Record<Klasse, { label: string; color: string; hint: string }> = {
-  ablagerung: { label: 'Ablagerung', color: '#00e5ff', hint: 'frischer Schutt, Eis, Schlamm vom 28.05.' },
+  ablagerung: { label: 'Ablagerung', color: '#00e5ff', hint: CASE.ref.eventHint },
   unsicher: { label: 'Unsicher', color: '#ff4fd8', hint: 'nicht eindeutig, wird nicht bewertet' },
 };
 
-const STORE = 'alpinewatch.referenz.v1';
+const STORE = CASE.ref.store;
 
 export const newId = () => Math.random().toString(36).slice(2, 10);
+
+/** Whether anything was ever stored for this case (an empty list counts: the user cleared it). */
+export function hasStored(): boolean {
+  try {
+    return localStorage.getItem(STORE) != null;
+  } catch {
+    return false;
+  }
+}
 
 export function loadStored(): { polys: RefPolygon[]; autor: string } {
   try {
@@ -100,7 +110,7 @@ export function exportFile(polys: RefPolygon[], autor: string): string {
   const erstellt = new Date().toISOString().slice(0, 19) + 'Z';
   const fc = {
     type: 'FeatureCollection',
-    name: 'blatten_referenz',
+    name: CASE.ref.file.replace('.geojson', ''),
     features: polys
       .filter((p) => p.ring.length >= 3)
       .map((p) => ({
@@ -110,7 +120,7 @@ export function exportFile(polys: RefPolygon[], autor: string): string {
           autor: autor || null,
           erstellt,
           flaeche_m2: Math.round(areaM2(p.ring)),
-          quelle: 'Orthofotos 19.05./30.05.2025 © swisstopo, gezeichnet im AlpineWatch-Viewer',
+          quelle: CASE.ref.quelle,
         },
         geometry: { type: 'Polygon', coordinates: [closed(p.ring.map(([x, y]) => [+x.toFixed(7), +y.toFixed(7)] as LngLat))] },
       })),
