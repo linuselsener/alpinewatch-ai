@@ -99,4 +99,4 @@ Datei: `fontana_referenz.geojson`. Im Viewer (`?fall=fontana`) ist sie als Entwu
 ## Versionen der Referenz Fontana
 
 - **Entwurf** (04.12.2026): von Claude (KI-Assistent) aus dem Orthofoto 2024 digitalisiert, ohne Methodenergebnisse,
-  von Linus zu prüfen. 15.3 ha Ablagerung, 0.5 ha unsicher.
+  15.3 ha Ablagerung, 0.5 ha unsicher. Von Linus am 08.12.2026 geprüft und unverändert übernommen.

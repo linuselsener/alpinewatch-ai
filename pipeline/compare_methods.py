@@ -233,7 +233,7 @@ def write_tif(mask, transform, path):
         d.write(mask.astype(np.uint8), 1)
 
 
-def figure(o30, ref_mask, results, evalmask, path, gebiet_label):
+def figure(o30, ref_mask, results, evalmask, path, gebiet_label, titel='Blatten 2025'):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -260,7 +260,7 @@ def figure(o30, ref_mask, results, evalmask, path, gebiet_label):
                         Patch(color=(0.85, 0.10, 0.65), label='verpasst'),
                         Patch(facecolor='none', edgecolor='k', label='weiss: Referenz-Umriss')],
                loc='lower center', ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.06))
-    fig.suptitle(f'Blatten 2025: Methoden gegen Referenz ({gebiet_label}). Daten © swisstopo', fontsize=12, y=1.06)
+    fig.suptitle(f'{titel}: Methoden gegen Referenz ({gebiet_label}). Daten © swisstopo', fontsize=12, y=1.06)
     fig.savefig(path, dpi=130, bbox_inches='tight')
     plt.close(fig)
 
