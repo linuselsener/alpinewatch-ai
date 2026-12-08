@@ -78,7 +78,7 @@ python transfer_fontana.py      # -> results/fontana/
 | nur an Fontana gelernt, Kreuzvalidierung: Fontana | 0.68 |
 
 Ein Ereignis allein reicht in keiner Richtung. Ein Modell, das beide Arten von Schutt gesehen hat, kommt mit beiden
-zurecht, ohne dass Blatten schlechter wird. Ob es damit auch ein *drittes*, unbekanntes Ereignis erkennt, ist
+zurecht. Blatten wird dabei kaum schlechter (0.85 allein, 0.83 gemeinsam). Ob es damit auch ein *drittes*, unbekanntes Ereignis erkennt, ist
 offen: Dafür braucht es ein weiteres Ereignis als Test.
 
 ## Aufbau
