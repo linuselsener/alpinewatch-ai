@@ -65,6 +65,22 @@ python build_fontana_data.py    # einmal: Orthofotos und Oberflächenmodell in d
 python transfer_fontana.py      # -> results/fontana/
 ```
 
+## Zwei Ereignisse
+
+`pipeline/zwei_ereignisse.py` prüft, ob es hilft, an beiden Ereignissen zu lernen
+([results/zwei_ereignisse/RESULTATE.md](results/zwei_ereignisse/RESULTATE.md)):
+
+| Versuch | IoU |
+|---|---|
+| an Blatten gelernt, an Fontana getestet | 0.00 |
+| an Fontana gelernt, an Blatten getestet | 0.04 |
+| an beiden gelernt, Kreuzvalidierung: Blatten / Fontana | 0.83 / 0.70 |
+| nur an Fontana gelernt, Kreuzvalidierung: Fontana | 0.68 |
+
+Ein Ereignis allein reicht in keiner Richtung. Ein Modell, das beide Arten von Schutt gesehen hat, kommt mit beiden
+zurecht. Blatten wird dabei kaum schlechter (0.85 allein, 0.83 gemeinsam). Ob es damit auch ein *drittes*, unbekanntes Ereignis erkennt, ist
+offen: Dafür braucht es ein weiteres Ereignis als Test.
+
 ## Aufbau
 
 ```

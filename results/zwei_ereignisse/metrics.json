@@ -1,0 +1,93 @@
+{
+  "einstellungen": {
+    "merkmale": [
+      "L_vorher",
+      "a_vorher",
+      "b_vorher",
+      "L_nachher",
+      "a_nachher",
+      "b_nachher",
+      "dL",
+      "da",
+      "db",
+      "farbaenderung",
+      "textur_nachher",
+      "neigung_vorher"
+    ],
+    "schwelle": 0.5,
+    "raster_m": 2.0,
+    "pixel_pro_ereignis": 150000,
+    "block_m": 250,
+    "folds": 5
+  },
+  "ergebnisse": {
+    "blatten_zu_fontana": {
+      "fontana": {
+        "tp_m2": 0.0,
+        "fp_m2": 4300.0,
+        "fn_m2": 154044.0,
+        "tn_m2": 686476.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "area_ref_m2": 154044.0,
+        "area_det_m2": 4300.0
+      }
+    },
+    "fontana_zu_blatten": {
+      "blatten": {
+        "tp_m2": 111516.0,
+        "fp_m2": 561888.0,
+        "fn_m2": 2059836.0,
+        "tn_m2": 9560840.0,
+        "iou": 0.0408,
+        "precision": 0.1656,
+        "recall": 0.0514,
+        "f1": 0.0784,
+        "area_ref_m2": 2171352.0,
+        "area_det_m2": 673404.0
+      }
+    },
+    "beide_kv": {
+      "blatten": {
+        "tp_m2": 1847088.0,
+        "fp_m2": 57824.0,
+        "fn_m2": 324264.0,
+        "tn_m2": 10064904.0,
+        "iou": 0.8286,
+        "precision": 0.9696,
+        "recall": 0.8507,
+        "f1": 0.9063,
+        "area_ref_m2": 2171352.0,
+        "area_det_m2": 1904912.0
+      },
+      "fontana": {
+        "tp_m2": 122808.0,
+        "fp_m2": 20268.0,
+        "fn_m2": 31236.0,
+        "tn_m2": 670508.0,
+        "iou": 0.7045,
+        "precision": 0.8583,
+        "recall": 0.7972,
+        "f1": 0.8267,
+        "area_ref_m2": 154044.0,
+        "area_det_m2": 143076.0
+      }
+    },
+    "nur_fontana_kv": {
+      "fontana": {
+        "tp_m2": 121412.0,
+        "fp_m2": 23920.0,
+        "fn_m2": 32632.0,
+        "tn_m2": 666856.0,
+        "iou": 0.6822,
+        "precision": 0.8354,
+        "recall": 0.7882,
+        "f1": 0.8111,
+        "area_ref_m2": 154044.0,
+        "area_det_m2": 145332.0
+      }
+    }
+  }
+}
