@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "raster_m": 2.0,
+    "bewertete_flaeche_km2": 0.84482,
+    "referenz_ha": 15.4044,
+    "merkmale": [
+      "L_vorher",
+      "a_vorher",
+      "b_vorher",
+      "L_nachher",
+      "a_nachher",
+      "b_nachher",
+      "dL",
+      "da",
+      "db",
+      "farbaenderung",
+      "textur_nachher",
+      "neigung_vorher"
+    ],
+    "schwelle": 0.5,
+    "otsu_schwelle_fontana": 1.658,
+    "training": "Blatten 2025, ganzes Bildgebiet 5 x 5 km, Referenz v2, 300 000 Pixel",
+    "blatten_cv_nur_bild": {
+      "tp_m2": 1893212.0,
+      "fp_m2": 58440.0,
+      "fn_m2": 278140.0,
+      "tn_m2": 10064288.0,
+      "iou": 0.8491,
+      "precision": 0.9701,
+      "recall": 0.8719,
+      "f1": 0.9184,
+      "area_ref_m2": 2171352.0,
+      "area_det_m2": 1951652.0
+    },
+    "wahrscheinlichkeit_mittel_in_referenz": 0.009313344024121761,
+    "wahrscheinlichkeit_mittel_ausserhalb": 0.07106571644544601,
+    "median_merkmale": {
+      "L_vorher": {
+        "blatten_ablagerung": -0.62,
+        "blatten_rest": 0.03,
+        "fontana_ablagerung": 0.13,
+        "fontana_rest": 0.47
+      },
+      "a_vorher": {
+        "blatten_ablagerung": -2.36,
+        "blatten_rest": -0.02,
+        "fontana_ablagerung": 0.35,
+        "fontana_rest": -0.3
+      },
+      "b_vorher": {
+        "blatten_ablagerung": 1.63,
+        "blatten_rest": 0.09,
+        "fontana_ablagerung": -0.55,
+        "fontana_rest": 0.11
+      },
+      "L_nachher": {
+        "blatten_ablagerung": 0.47,
+        "blatten_rest": -0.05,
+        "fontana_ablagerung": 2.13,
+        "fontana_rest": 0.08
+      },
+      "a_nachher": {
+        "blatten_ablagerung": -0.43,
+        "blatten_rest": 0.0,
+        "fontana_ablagerung": 0.63,
+        "fontana_rest": -0.07
+      },
+      "b_nachher": {
+        "blatten_ablagerung": 0.82,
+        "blatten_rest": -0.07,
+        "fontana_ablagerung": -0.48,
+        "fontana_rest": -0.13
+      },
+      "dL": {
+        "blatten_ablagerung": 1.0,
+        "blatten_rest": -0.01,
+        "fontana_ablagerung": 1.79,
+        "fontana_rest": -0.37
+      },
+      "da": {
+        "blatten_ablagerung": 2.09,
+        "blatten_rest": -0.25,
+        "fontana_ablagerung": 0.19,
+        "fontana_rest": 0.27
+      },
+      "db": {
+        "blatten_ablagerung": -0.92,
+        "blatten_rest": -0.09,
+        "fontana_ablagerung": 0.11,
+        "fontana_rest": -0.16
+      },
+      "farbaenderung": {
+        "blatten_ablagerung": 2.8,
+        "blatten_rest": 1.33,
+        "fontana_ablagerung": 2.29,
+        "fontana_rest": 1.39
+      },
+      "textur_nachher": {
+        "blatten_ablagerung": 0.03,
+        "blatten_rest": 0.05,
+        "fontana_ablagerung": 0.1,
+        "fontana_rest": 0.11
+      },
+      "neigung_vorher": {
+        "blatten_ablagerung": 27.7,
+        "blatten_rest": 37.44,
+        "fontana_ablagerung": 37.52,
+        "fontana_rest": 47.42
+      }
+    }
+  },
+  "methoden": {
+    "ml_transfer": {
+      "label": "ML aus Blatten (nur Bildmerkmale), auf Fontana angewendet",
+      "scores": {
+        "tp_m2": 0.0,
+        "fp_m2": 8536.0,
+        "fn_m2": 154044.0,
+        "tn_m2": 682240.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "area_ref_m2": 154044.0,
+        "area_det_m2": 8536.0
+      }
+    },
+    "ortho_change": {
+      "label": "Farbänderung (Otsu), direkt auf Fontana",
+      "scores": {
+        "tp_m2": 124472.0,
+        "fp_m2": 236988.0,
+        "fn_m2": 29572.0,
+        "tn_m2": 453788.0,
+        "iou": 0.3183,
+        "precision": 0.3444,
+        "recall": 0.808,
+        "f1": 0.4829,
+        "area_ref_m2": 154044.0,
+        "area_det_m2": 361460.0
+      }
+    }
+  }
+}

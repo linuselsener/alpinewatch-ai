@@ -2,8 +2,8 @@
 
 Before / after are the regular swisstopo SWISSIMAGE orthophotos (10 cm tiles of 1 x 1 km,
 found via the STAC API). There is no surface model after the event, so this case has
-no DSM difference. The pre-event surface model swissSURFACE3D 2019 is cached for the
-methods (slope), but not shown in the viewer.
+no DSM difference. The pre-event surface model swissSURFACE3D 2019/2020 is cached for the
+methods (slope; tiles from 2019 or 2020), but not shown in the viewer.
 
   SWISSIMAGE 2021 -> web/public/data/fontana/ortho_vorher.pmtiles
   SWISSIMAGE 2024 -> web/public/data/fontana/ortho_nachher.pmtiles   (flown after the event:
@@ -35,7 +35,8 @@ AOI = (2687500, 1134350, 2688500, 1135200)
 LAYERS = {
     'ortho_vorher': ('ch.swisstopo.swissimage-dop10', '2021', '_0.1_', 0.4, 'SWISSIMAGE 2021, vor dem Murgang'),
     'ortho_nachher': ('ch.swisstopo.swissimage-dop10', '2024', '_0.1_', 0.4, 'SWISSIMAGE 2024, nach dem Murgang vom 30.06.2024'),
-    'dsm_vorher': ('ch.swisstopo.swisssurface3d-raster', '2019', '_0.5_', 1.0, 'swissSURFACE3D Raster 2019'),
+    # one version per tile, flown 2019 or 2020 depending on the tile (both before the event)
+    'dsm_vorher': ('ch.swisstopo.swisssurface3d-raster', ('2019', '2020'), '_0.5_', 1.0, 'swissSURFACE3D Raster 2019/2020'),
 }
 os.environ.setdefault('GDAL_DISABLE_READDIR_ON_OPEN', 'EMPTY_DIR')
 os.environ.setdefault('CPL_VSIL_CURL_ALLOWED_EXTENSIONS', '.tif')
@@ -48,7 +49,7 @@ def stac_urls(coll, year, tag):
         d = json.load(r)
     out = []
     for f in d['features']:
-        if f['id'].split('_')[1] != year:
+        if f['id'].split('_')[1] not in ((year,) if isinstance(year, str) else year):
             continue
         out += [a['href'] for k, a in f['assets'].items() if k.endswith('.tif') and tag in k]
     return sorted(out)

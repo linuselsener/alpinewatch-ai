@@ -44,6 +44,27 @@ python export_viewer_results.py              # Ergebnisse als Kartenebenen nach 
 python -m pytest test_metrics.py                                             # Tests der Metriken
 ```
 
+## Übertragungstest Fontana
+
+`pipeline/transfer_fontana.py` trainiert das ML-Modell an Blatten und wendet es ohne Anpassung auf Fontana an.
+Weil es für Fontana nach dem Ereignis kein Höhenmodell gibt, nutzt es nur Bildmerkmale (Farbe, Farbänderung,
+Textur, Neigung vorher). Ergebnis ([results/fontana/RESULTATE.md](results/fontana/RESULTATE.md)):
+
+| Methode | IoU Fontana |
+|---|---|
+| ML aus Blatten, übertragen | 0.00 |
+| Farbänderung (ohne Training) | 0.32 |
+| zum Vergleich: dasselbe Modell in Blatten (räumliche CV) | 0.85 |
+
+Das Modell hat die Merkmale des einen Ereignisses gelernt (mittelgrauer Schutt auf grünen Wiesen), nicht
+„Ablagerung“ allgemein. Der fast weisse Schutt in Fontana liegt ausserhalb von allem, was es in Blatten gesehen hat.
+
+```bash
+cd pipeline
+python build_fontana_data.py    # einmal: Orthofotos und Oberflächenmodell in den Cache
+python transfer_fontana.py      # -> results/fontana/
+```
+
 ## Aufbau
 
 ```
