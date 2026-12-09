@@ -4,6 +4,8 @@ Webkarte zu Landschaftsveränderungen nach alpinen Naturereignissen.
 **Fall 1: Blatten (VS), Gletscherabbruch und Felssturz vom 28. Mai 2025.**
 **Fall 2: Fontana (Val Bavona TI), Murgang vom 30. Juni 2024** (Viewer: `?fall=fontana`). Hier wird getestet, ob
 das ML-Modell aus Blatten auch an einem Ereignis funktioniert, das es nie gesehen hat.
+**Fall 3: Sorte / Lostallo (Misox GR), Unwetter vom 21. Juni 2024** (Viewer: `?fall=misox`). Test für das Modell
+aus Blatten und Fontana an einem dritten, ungesehenen Ereignis.
 
 Der Viewer vergleicht die swisstopo-Befliegungen vom 19.05.2025 (vorher) und 30.05.2025 (nachher):
 
@@ -80,6 +82,22 @@ python transfer_fontana.py      # -> results/fontana/
 Ein Ereignis allein reicht in keiner Richtung. Ein Modell, das beide Arten von Schutt gesehen hat, kommt mit beiden
 zurecht. Blatten wird dabei kaum schlechter (0.85 allein, 0.83 gemeinsam). Ob es damit auch ein *drittes*, unbekanntes Ereignis erkennt, ist
 offen: Dafür braucht es ein weiteres Ereignis als Test.
+
+## Drittes Ereignis: Misox 2024
+
+`pipeline/drittes_ereignis.py` lernt an Blatten und Fontana und wendet das Modell ohne weiteres Training auf Misox an
+([results/misox/RESULTATE.md](results/misox/RESULTATE.md)):
+
+| Methode | IoU Misox |
+|---|---|
+| ML aus Blatten + Fontana | 0.20 |
+| ML nur aus Blatten | 0.10 |
+| ML nur aus Fontana | 0.04 |
+| Farbänderung (Otsu), ohne Training | 0.21 |
+
+Das zweite Ereignis hilft (0.20 statt 0.10), aber das Modell ist am neuen Ereignis nicht besser als die einfache
+Farbmethode. Die hohen Werte der Kreuzvalidierung (0.83 / 0.70) übertragen sich nicht. In Misox ist die Ablagerung
+oft feiner Schlamm auf flachen Wiesen, und viele Felder haben sich zwischen 2022 und 2024 auch ohne Unwetter verändert.
 
 ## Aufbau
 
