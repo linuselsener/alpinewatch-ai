@@ -123,6 +123,8 @@ export const CASES: Record<CaseId, Case> = {
       file: 'misox_referenz.geojson',
       quelle: 'SWISSIMAGE 2022 und Rapid Mapping 22.06.2024 © swisstopo, gezeichnet im AlpineWatch-Viewer',
       eventHint: 'frischer Schutt, Sand und Schlamm vom 21.06.2024',
+      draft: 'misox/referenz_entwurf.geojson',
+      draftNote: 'Ein Entwurf ist schon eingezeichnet. Prüfe ihn mit „Vergleich“ und korrigiere die Punkte, wo nötig.',
     },
     footer: 'SWISSIMAGE 2022 und Rapid Mapping Misox 2024',
   },

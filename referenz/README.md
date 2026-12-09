@@ -122,3 +122,8 @@ anzuschauen (es gibt noch keine).
   wurde.
 
 Datei: `misox_referenz.geojson`. Im Viewer: `?fall=misox`.
+
+## Versionen der Referenz Misox
+
+- **Entwurf** (09.12.2026): von Claude (KI-Assistent) aus den Orthofotos 2022 und 22.06.2024 digitalisiert, ohne
+  Methodenergebnisse (auf Misox ist noch keine Methode gelaufen), 24.5 ha Ablagerung, 8.3 ha unsicher.
