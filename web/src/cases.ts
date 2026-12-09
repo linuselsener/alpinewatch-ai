@@ -1,7 +1,7 @@
 // The events ("Fälle") the viewer can show. Selected with ?fall=<id> in the URL; default Blatten.
 import { OBSERVATIONS, type Observation } from './observations';
 
-export type CaseId = 'blatten' | 'fontana' | 'misox';
+export type CaseId = 'blatten' | 'fontana' | 'misox' | 'roseg' | 'lavizzara';
 
 interface OrthoInfo {
   file: string;
@@ -127,6 +127,63 @@ export const CASES: Record<CaseId, Case> = {
       draftNote: 'Ein Entwurf ist schon eingezeichnet. Prüfe ihn mit „Vergleich“ und korrigiere die Punkte, wo nötig.',
     },
     footer: 'SWISSIMAGE 2022 und Rapid Mapping Misox 2024',
+  },
+  roseg: {
+    id: 'roseg',
+    nav: 'Val Roseg 2024',
+    eyebrow: 'AlpineWatch AI · Fall 4',
+    title: 'Val Roseg, 14. April 2024',
+    lead:
+      'Vom Piz Scerscen (GR) ist eine Fels-Eis-Lawine über den Tschiervagletscher bis weit ins Val Roseg hinunter gestürzt, ein ähnliches Ereignis wie Blatten, aber ohne Siedlung. Vorher: SWISSIMAGE 2022, nachher: SWISSIMAGE 2025, das erste schneefreie Bild nach dem Sturz.',
+    dir: 'roseg/',
+    bounds: [9.8479, 46.3932, 9.8912, 46.444], // start view: evaluation area (data: 9.8375, 46.3887, 9.9053, 46.4502)
+    maxBounds: [9.76, 46.34, 9.98, 46.50],
+    ortho: {
+      pre: { file: 'ortho_vorher.pmtiles', label: '2022', note: 'SWISSIMAGE 2022, vor dem Felssturz', source: 'SWISSIMAGE' },
+      post: {
+        file: 'ortho_nachher.pmtiles',
+        label: '2025',
+        note: 'SWISSIMAGE 2025, gut ein Jahr nach dem Felssturz (der Gletscher ist inzwischen weiter geschmolzen)',
+        source: 'SWISSIMAGE',
+      },
+    },
+    hasDh: false,
+    hasMethods: false,
+    observations: [],
+    aoi: { label: 'Untersuchungsgebiet', note: '8.16 km², gelb: Gletschervorfeld und Talboden bis ans Ende der Sturzbahn' },
+    ref: {
+      store: 'alpinewatch.referenz.roseg.v1',
+      file: 'roseg_referenz.geojson',
+      quelle: 'SWISSIMAGE 2022/2025 © swisstopo, gezeichnet im AlpineWatch-Viewer',
+      eventHint: 'Fels- und Eisschutt des Sturzes vom 14.04.2024',
+    },
+    footer: 'SWISSIMAGE 2022 und 2025',
+  },
+  lavizzara: {
+    id: 'lavizzara',
+    nav: 'Lavizzara 2024',
+    eyebrow: 'AlpineWatch AI · Fall 5',
+    title: 'Val Lavizzara, 30. Juni 2024',
+    lead:
+      'Im gleichen Unwetter wie Fontana gingen auch in der Val Lavizzara (TI) Murgänge nieder. Im Val Peccia und in der Maggia zwischen Peccia und Prato-Sornico liegt frischer Schutt. Vorher: SWISSIMAGE 2021, nachher: SWISSIMAGE 2024.',
+    dir: 'lavizzara/',
+    bounds: [8.599, 46.3759, 8.6682, 46.4171], // start view: evaluation area (data: 8.5863, 46.3741, 8.6744, 46.4199)
+    maxBounds: [8.50, 46.33, 8.76, 46.47],
+    ortho: {
+      pre: { file: 'ortho_vorher.pmtiles', label: '2021', note: 'SWISSIMAGE 2021, vor den Murgängen', source: 'SWISSIMAGE' },
+      post: { file: 'ortho_nachher.pmtiles', label: '2024', note: 'SWISSIMAGE 2024, nach den Murgängen', source: 'SWISSIMAGE' },
+    },
+    hasDh: false,
+    hasMethods: false,
+    observations: [],
+    aoi: { label: 'Untersuchungsgebiet Talboden', note: '6.90 km², gelb: Talboden, den swisstopo am 30.06.2024 beflogen hat' },
+    ref: {
+      store: 'alpinewatch.referenz.lavizzara.v1',
+      file: 'lavizzara_referenz.geojson',
+      quelle: 'SWISSIMAGE 2021/2024 © swisstopo, gezeichnet im AlpineWatch-Viewer',
+      eventHint: 'frischer Schutt der Murgänge vom 30.06.2024',
+    },
+    footer: 'SWISSIMAGE 2021 und 2024',
   },
 };
 
