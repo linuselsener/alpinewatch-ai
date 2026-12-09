@@ -95,10 +95,18 @@ def main():
         cm.write_tif(m & em, tf, os.path.join(OUT, f'detektion_{name}.tif'))
         cm.to_geojson(m & em, tf, os.path.join(OUT, f'detektion_{name}.geojson'), {'methode': name, 'label': LABELS[name]})
 
+    med = lambda X, y, v: [(float(np.median(X[..., i][y & v])), float(np.median(X[..., i][~y & v]))) for i in range(len(T.FEATURES))]
+    mb, mf, mm = med(Xb, yb, vb), med(Xf, yf, ef), med(Xm, ym, em)
+    fp = masks['ml_beide'] & ~ym & em
+    meta_fp = {'fehlalarm_ha': float(fp.sum() * T.RES ** 2 / 1e4),
+               'anteil_vorher_gruen': float((fp & (Xm[..., 1] < -0.5)).sum() / max(fp.sum(), 1)),
+               'anteil_flach_unter_10_grad': float((fp & (Xm[..., 11] < 10)).sum() / max(fp.sum(), 1))}
     meta = {'raster_m': T.RES, 'bewertete_flaeche_km2': float(em.sum() * T.RES ** 2 / 1e6),
             'referenz_ha': float((ym & em).sum() * T.RES ** 2 / 1e4), 'unsicher_ha': unsicher_ha,
             'merkmale': T.FEATURES, 'schwelle': 0.5, 'pixel_pro_ereignis': Z.PER_EVENT_PX,
-            'otsu_schwelle_misox': round(t_ort, 3)}
+            'otsu_schwelle_misox': round(t_ort, 3), 'fehlalarme_ml_beide': meta_fp,
+            'median_merkmale': {n: {'blatten': [round(b[0], 2), round(b[1], 2)], 'fontana': [round(f[0], 2), round(f[1], 2)],
+                                    'misox': [round(m[0], 2), round(m[1], 2)]} for n, b, f, m in zip(T.FEATURES, mb, mf, mm)}}
     json.dump({'meta': meta, 'methoden': {k: {'label': LABELS[k], 'scores': v['scores']} for k, v in results.items()}},
               open(os.path.join(OUT, 'metrics.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
 
@@ -129,7 +137,36 @@ def write_md(meta, results):
         s = r['scores']
         L.append(f"| {LABELS[k]} | {s['iou']:.2f} | {s['precision']:.2f} | {s['recall']:.2f} | {s['f1']:.2f} | "
                  f"{s['area_det_m2']/1e4:.1f} | {s['area_ref_m2']/1e4:.1f} |")
+    fa = meta['fehlalarme_ml_beide']
+    md = meta['median_merkmale']
     L += ['\n![Vergleich](vergleich.png)\n',
+          '## Was der Test zeigt\n',
+          '- Das Modell aus zwei Ereignissen ist am ungesehenen Ereignis doppelt so gut wie das Modell nur aus Blatten '
+          f"(IoU {results['ml_beide']['scores']['iou']:.2f} statt {results['ml_blatten']['scores']['iou']:.2f}). "
+          'Das zweite Ereignis hilft also.',
+          '- Es ist aber nicht besser als die einfache Farbmethode ohne Training '
+          f"(IoU {results['ortho_change']['scores']['iou']:.2f}). Beide finden etwa die Hälfte der Ablagerung und melden "
+          'mehr Fehlalarm als richtige Fläche.',
+          '- Die Werte in den beiden Kreuzvalidierungen (Blatten 0.83, Fontana 0.70) sagen also wenig darüber, '
+          'wie gut das Modell bei einem neuen Ereignis ist.\n',
+          '## Warum\n',
+          'Median der Merkmale, Ablagerung / Rest (normierte Werte, Neigung in Grad):\n',
+          '| Merkmal | Blatten | Fontana | Misox |', '|---|---|---|---|']
+    for n in ('L_nachher', 'dL', 'farbaenderung', 'a_vorher', 'neigung_vorher'):
+        L.append(f"| {n} | {md[n]['blatten'][0]:.2f} / {md[n]['blatten'][1]:.2f} | {md[n]['fontana'][0]:.2f} / "
+                 f"{md[n]['fontana'][1]:.2f} | {md[n]['misox'][0]:.2f} / {md[n]['misox'][1]:.2f} |")
+    L += ['',
+          '- **Schwächere Farbänderung:** In Misox ist viel Ablagerung feiner Schlamm und Sand. Er ist kaum heller als '
+          'der Boden vorher (dL 0.21 statt 1.0 bis 1.8), und die Farbänderung ist schwächer als bei Blatten und Fontana.',
+          f"- **Fehlalarme auf Wiesen und Feldern:** Von {fa['fehlalarm_ha']:.0f} ha Fehlalarm des Modells aus zwei "
+          f"Ereignissen waren {fa['anteil_vorher_gruen']:.0%} vorher grün und {fa['anteil_flach_unter_10_grad']:.0%} "
+          'flach (unter 10°). Zwischen 2022 und Juni 2024 wurden viele Felder gemäht, umgepflügt oder anders bebaut. Das '
+          'wertet das Modell als Ablagerung, weil es in Blatten gelernt hat: „vorher Wiese, jetzt anders = Ablagerung“.',
+          '- **Flacher Talboden:** Die Ablagerungen in Misox liegen fast flach (Median 3°). In Blatten und Fontana '
+          'lagen sie auf 28° bzw. 38° (gemessen am Oberflächenmodell vorher, mit Bäumen). '
+          'Diese Kombination hat das Modell nie gesehen.',
+          '- **Verpasst:** vor allem der graue Murgangschutt bei Sorte und der Seitenbach beim Hallenplatz.\n',
+
           'Daten: © swisstopo (SWISSIMAGE, swissSURFACE3D, Rapid Mapping), OGD-Bedingungen.']
     open(os.path.join(OUT, 'RESULTATE.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
