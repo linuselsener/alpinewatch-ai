@@ -127,3 +127,40 @@ Datei: `misox_referenz.geojson`. Im Viewer: `?fall=misox`.
 
 - **Entwurf** (09.12.2026): von Claude (KI-Assistent) aus den Orthofotos 2022 und 22.06.2024 digitalisiert, ohne
   Methodenergebnisse (auf Misox ist noch keine Methode gelaufen), 24.5 ha Ablagerung, 8.3 ha unsicher.
+
+# Fall 4: Val Roseg (GR), Fels-Eis-Lawine vom Piz Scerscen, 14.04.2024
+
+Wie Misox ein **ungesehenes** Ereignis für den Modelltest. Die Referenz zeichnen, ohne vorher Methodenergebnisse für
+Val Roseg anzuschauen (es gibt noch keine).
+
+- **Vorher / nachher:** SWISSIMAGE 2022 / SWISSIMAGE 2025. Das ist das erste schneefreie Bild nach dem Sturz, gut ein
+  Jahr danach. swisstopo ist am 07.06.2024 auch eine Rapid-Mapping-Befliegung geflogen (Orthofoto und
+  Oberflächenmodell, `ram-2024-06-07t10200000`), damals lag aber noch Schnee. Sie ist im Viewer nicht eingebaut.
+- **Ablagerung** ist der Fels- und Eisschutt des Sturzes: die graue, glatte Schuttdecke auf der Zunge des
+  Tschiervagletschers, im Gletschervorfeld und im Talboden des Val Roseg.
+- **Nicht** dazu: der Gletscherrückgang zwischen 2022 und 2025 (blankes Eis, das zu Moräne wird), das Kiesbett des
+  Bachs, wo es schon 2022 Kies war, Schneeflecken und Schatten.
+- **Unsicher:** Stellen, an denen man Sturzschutt nicht von alter Moräne oder Bachkies unterscheiden kann, und
+  Schutt auf dem Gletscher, der seit dem Sturz mit dem Eis gewandert sein kann.
+- **Untersuchungsgebiet:** Polygon entlang Gletschervorfeld und Talboden, von der Zunge des Tschiervagletschers bis
+  ans nördliche Ende der Sturzbahn, 8.16 km² (Eckpunkte in `pipeline/build_weitere_faelle.py`). Festgelegt, bevor eine
+  Methode auf diesen Fall angewendet wurde.
+
+Datei: `roseg_referenz.geojson`. Im Viewer: `?fall=roseg`.
+
+# Fall 5: Val Lavizzara (TI), Murgänge vom 30.06.2024
+
+Gleiches Unwetter wie Fontana, aber ein anderes Tal. Auch hier die Referenz ohne Methodenergebnisse zeichnen.
+
+- **Vorher / nachher:** SWISSIMAGE 2021 / SWISSIMAGE 2024 (nach dem Unwetter geflogen, der frische Schutt ist sichtbar).
+- **Ablagerung** ist frisches Material vom 30.06.2024: Murgangschutt im Val Peccia und an den Seitenbächen, neue Kies-
+  und Sandflächen der Maggia zwischen Peccia und Prato-Sornico, wo vorher Wiese oder Wald war.
+- **Nicht** dazu: Wasserflächen, Kiesbett, das schon 2021 Kies war, umgeknickter Wald ohne Schutt, Felder,
+  Baustellen und Kiesgruben.
+- **Unsicher:** Bachbett, das sich nur verlagert hat, nasse Flächen ohne sichtbaren Belag, Schatten am Talrand.
+- **Untersuchungsgebiet:** der Talboden, den swisstopo am 30.06.2024 mit Rapid Mapping beflogen hat
+  (`ram-2024-06-30t17000000`, 30 m innerhalb des Bildrandes), beschnitten auf das Rechteck LV95 2688600/1136800 bis
+  2694700/1141300 (Val Peccia und Maggia bis Prato-Sornico, ohne den Ast nach Fusio), 6.90 km². Festgelegt, bevor eine
+  Methode auf diesen Fall angewendet wurde.
+
+Datei: `lavizzara_referenz.geojson`. Im Viewer: `?fall=lavizzara`.

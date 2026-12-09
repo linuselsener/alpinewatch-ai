@@ -161,6 +161,6 @@ footer p { margin: 0; }
 .scores tbody th { text-align: left; font-weight: 500; }
 
 /* case switcher */
-.cases { display: flex; gap: 6px; margin: 0 0 10px; }
+.cases { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .cases a { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line, #ccd); color: inherit; text-decoration: none; }
 .cases a.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
