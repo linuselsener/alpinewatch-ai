@@ -100,3 +100,25 @@ Datei: `fontana_referenz.geojson`. Im Viewer (`?fall=fontana`) ist sie als Entwu
 
 - **Entwurf** (04.12.2026): von Claude (KI-Assistent) aus dem Orthofoto 2024 digitalisiert, ohne Methodenergebnisse,
   15.3 ha Ablagerung, 0.5 ha unsicher. Von Linus am 08.12.2026 geprüft und unverändert übernommen.
+
+# Fall 3: Sorte / Lostallo (Misox GR), Unwetter vom 21.06.2024
+
+Dieser Fall ist der Test an einem **ungesehenen** Ereignis: Das Modell, das an Blatten und Fontana gelernt hat, wird
+hier ohne weiteres Training angewendet. Deshalb die Referenz zeichnen, **ohne** vorher Methodenergebnisse für Misox
+anzuschauen (es gibt noch keine).
+
+- **Vorher / nachher:** SWISSIMAGE 2022 / Quick-Orthofoto von swisstopo (Rapid Mapping) vom 22.06.2024, einen Tag
+  nach dem Ereignis. Das Nachher-Bild deckt nur den Talboden ab. Zwischen 2022 und 2024 hat sich auch sonst einiges
+  verändert (Baustellen, Felder, Jahreszeit). Das ist kein Ereignis und gehört nicht in die Referenz.
+- **Ablagerung** ist frisches Material vom 21.06.2024: Murgangschutt (z. B. bei Sorte und an den Seitenbächen),
+  Sand, Kies und Schlamm, den die Moesa auf Wiesen, Strassen und Wald abgelagert hat, und neue Kiesbänke, wo vorher
+  Wiese oder Wald war.
+- **Nicht** dazu: Wasserflächen, das Bachbett der Moesa, wo es schon 2022 Kies war, umgeknickter Wald ohne Schutt,
+  frisch gemähte oder gepflügte Felder, Baustellen und Kiesgruben.
+- **Unsicher:** Stellen, die man nicht klar zuordnen kann, zum Beispiel nasse, dunkle Wiesen ohne sichtbaren Belag,
+  Schatten am Talrand oder ein Bachbett, das sich nur verlagert hat.
+- **Untersuchungsgebiet:** Rechteck LV95 2733700/1128700 bis 2736700/1132000, beschnitten auf die Fläche des
+  Nachher-Bildes (30 m innerhalb seines Randes), 3.73 km². Festgelegt, bevor eine Methode auf diesen Fall angewendet
+  wurde.
+
+Datei: `misox_referenz.geojson`. Im Viewer: `?fall=misox`.

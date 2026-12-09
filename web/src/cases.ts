@@ -1,7 +1,7 @@
 // The events ("Fälle") the viewer can show. Selected with ?fall=<id> in the URL; default Blatten.
 import { OBSERVATIONS, type Observation } from './observations';
 
-export type CaseId = 'blatten' | 'fontana';
+export type CaseId = 'blatten' | 'fontana' | 'misox';
 
 interface OrthoInfo {
   file: string;
@@ -94,6 +94,37 @@ export const CASES: Record<CaseId, Case> = {
       draftNote: 'Ein Entwurf ist schon eingezeichnet. Prüfe ihn mit „Vergleich“ und korrigiere die Punkte, wo nötig.',
     },
     footer: 'SWISSIMAGE 2021 und 2024',
+  },
+  misox: {
+    id: 'misox',
+    nav: 'Misox 2024',
+    eyebrow: 'AlpineWatch AI · Fall 3',
+    title: 'Sorte / Lostallo, 21. Juni 2024',
+    lead:
+      'Nach einem Unwetter gingen im Misox (GR) mehrere Murgänge nieder, bei Sorte wurden Häuser verschüttet, und die Moesa trat über die Ufer. Vorher: SWISSIMAGE 2022, nachher: Orthofoto von swisstopo vom 22.06.2024, einen Tag nach dem Ereignis.',
+    dir: 'misox/',
+    bounds: [9.1739, 46.2964, 9.2138, 46.3255], // start view: evaluation area (data: 9.1687, 46.2947, 9.2219, 46.3344)
+    maxBounds: [9.08, 46.25, 9.31, 46.38],
+    ortho: {
+      pre: { file: 'ortho_vorher.pmtiles', label: '2022', note: 'SWISSIMAGE 2022, vor dem Unwetter', source: 'SWISSIMAGE' },
+      post: {
+        file: 'ortho_nachher.pmtiles',
+        label: '22.06.2024',
+        note: 'Quick-Orthofoto, einen Tag nach dem Unwetter (deckt nur den Talboden ab)',
+        source: 'Rapid Mapping',
+      },
+    },
+    hasDh: false,
+    hasMethods: false,
+    observations: [],
+    aoi: { label: 'Untersuchungsgebiet Talboden', note: '3.73 km², gelb: Talboden zwischen Cabbiolo und Sorte' },
+    ref: {
+      store: 'alpinewatch.referenz.misox.v1',
+      file: 'misox_referenz.geojson',
+      quelle: 'SWISSIMAGE 2022 und Rapid Mapping 22.06.2024 © swisstopo, gezeichnet im AlpineWatch-Viewer',
+      eventHint: 'frischer Schutt, Sand und Schlamm vom 21.06.2024',
+    },
+    footer: 'SWISSIMAGE 2022 und Rapid Mapping Misox 2024',
   },
 };
 
