@@ -152,7 +152,7 @@ export const CASES: Record<CaseId, Case> = {
     observations: [],
     aoi: { label: 'Untersuchungsgebiet', note: '8.16 km², gelb: Gletschervorfeld und Talboden bis ans Ende der Sturzbahn' },
     ref: {
-      store: 'alpinewatch.referenz.roseg.v2', // v1 held an empty list saved before the draft existed
+      store: 'alpinewatch.referenz.roseg.v3', // v1 empty list; v2 first draft (replaced by the redrawn draft 2)
       file: 'roseg_referenz.geojson',
       quelle: 'SWISSIMAGE 2022/2025 © swisstopo, gezeichnet im AlpineWatch-Viewer',
       eventHint: 'Fels- und Eisschutt des Sturzes vom 14.04.2024',
