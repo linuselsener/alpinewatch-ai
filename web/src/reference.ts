@@ -44,6 +44,8 @@ export function loadStored(): { polys: RefPolygon[]; autor: string } {
 
 export function store(polys: RefPolygon[], autor: string) {
   try {
+    // Never create an empty entry on a first visit: it would count as "cleared" and hide a draft shipped later.
+    if (!polys.length && !autor && localStorage.getItem(STORE) == null) return;
     localStorage.setItem(STORE, JSON.stringify({ polys, autor }));
   } catch {
     /* ignore */
