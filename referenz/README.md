@@ -175,3 +175,29 @@ Datei: `lavizzara_referenz.geojson`. Im Viewer (`?fall=lavizzara`) ist sie als E
 
 - **Entwurf** (10.12.2026): von Claude (KI-Assistent) aus SWISSIMAGE 2021 und 2024 digitalisiert, ohne
   Methodenergebnisse (auf Val Lavizzara ist noch keine Methode gelaufen), 58.9 ha Ablagerung, 11.6 ha unsicher.
+
+# Fall 6: Brienz/Brinzauls (GR), Schuttstrom vom 15./16.06.2023
+
+Ein dritter Prozesstyp neben Fels-Eis-Lawine und Murgang: Aus der «Insel» der grossen Rutschung oberhalb des Dorfes
+ist in der Nacht ein Schuttstrom von rund 1.2 Millionen m³ abgegangen. Er blieb wenige Meter vor dem alten Schulhaus
+stehen. Auch hier die Referenz ohne Methodenergebnisse zeichnen.
+
+- **Vorher / nachher:** SWISSIMAGE 2022 / SWISSIMAGE 2025. Für dieses Ereignis gibt es keine Rapid-Mapping-Befliegung.
+  Das Nachher-Bild ist zwei Jahre alt: Die Rutschung hat sich seither weiter bewegt.
+- **Ablagerung** ist der frische Blockschutt des Schuttstroms: grobe, bläulich-graue Blöcke auf der alten Schutthalde
+  und die Zunge, die 2022 noch Wald, Wiese und Strasse war.
+- **Nicht** dazu: alter Schutt, der 2022 schon gleich aussah (die Schutthalden westlich und östlich), die
+  Abbruchkante und der Wald darüber, gefällte oder umgestürzte Bäume ohne Schutt.
+- **Unsicher:** die glatte Zone direkt unter der Abbruchkante (abgeglitten oder abgelagert?), der Westrand, wo sich
+  die Oberfläche verändert hat, aber nicht klar ist, ob es Schuttstrom-Material oder bewegter alter Schutt ist, und
+  helle Feinmaterial- oder Kiesflächen am Rand der Zunge.
+- **Untersuchungsgebiet:** Rechteck LV95 2764250/1170950 bis 2765700/1172300, vom alten Schulhaus bis über die ganze
+  «Insel», mit dem alten Schutt westlich und östlich und dem Wald auf beiden Seiten, 1.96 km². Festgelegt, bevor eine
+  Methode auf diesen Fall angewendet wurde.
+
+Datei: `brienz_referenz.geojson`. Im Viewer (`?fall=brienz`) ist sie als Entwurf geladen und kann dort korrigiert werden.
+
+## Versionen der Referenz Brienz/Brinzauls
+
+- **Entwurf** (10.12.2026): von Claude (KI-Assistent) aus SWISSIMAGE 2022 und 2025 digitalisiert, ohne
+  Methodenergebnisse (auf Brienz/Brinzauls ist noch keine Methode gelaufen), 21.2 ha Ablagerung, 10.4 ha unsicher.

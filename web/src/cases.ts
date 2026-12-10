@@ -1,7 +1,7 @@
 // The events ("Fälle") the viewer can show. Selected with ?fall=<id> in the URL; default Blatten.
 import { OBSERVATIONS, type Observation } from './observations';
 
-export type CaseId = 'blatten' | 'fontana' | 'misox' | 'roseg' | 'lavizzara';
+export type CaseId = 'blatten' | 'fontana' | 'misox' | 'roseg' | 'lavizzara' | 'brienz';
 
 interface OrthoInfo {
   file: string;
@@ -188,6 +188,39 @@ export const CASES: Record<CaseId, Case> = {
       draftNote: 'Ein Entwurf ist schon eingezeichnet. Prüfe ihn mit „Vergleich“ und korrigiere die Punkte, wo nötig.',
     },
     footer: 'SWISSIMAGE 2021 und 2024',
+  },
+  brienz: {
+    id: 'brienz',
+    nav: 'Brienz/Brinzauls 2023',
+    eyebrow: 'AlpineWatch AI · Fall 6',
+    title: 'Brienz/Brinzauls, 15./16. Juni 2023',
+    lead:
+      'Aus der «Insel» der Rutschung oberhalb von Brienz/Brinzauls (GR) ist nachts ein Schuttstrom von rund 1.2 Millionen m³ abgegangen. Er hat Wald, Wiesen und die Strasse nach Lenzerheide verschüttet und ist wenige Meter vor dem alten Schulhaus stehen geblieben. Vorher: SWISSIMAGE 2022, nachher: SWISSIMAGE 2025.',
+    dir: 'brienz/',
+    bounds: [9.5853, 46.6692, 9.6047, 46.6817], // start view: evaluation area (data: 9.5764, 46.6604, 9.6194, 46.69)
+    maxBounds: [9.52, 46.63, 9.68, 46.72],
+    ortho: {
+      pre: { file: 'ortho_vorher.pmtiles', label: '2022', note: 'SWISSIMAGE 2022, vor dem Schuttstrom', source: 'SWISSIMAGE' },
+      post: {
+        file: 'ortho_nachher.pmtiles',
+        label: '2025',
+        note: 'SWISSIMAGE 2025, zwei Jahre nach dem Schuttstrom (die Rutschung hat sich seither weiter bewegt)',
+        source: 'SWISSIMAGE',
+      },
+    },
+    hasDh: false,
+    hasMethods: false,
+    observations: [],
+    aoi: { label: 'Untersuchungsgebiet', note: '1.96 km², gelb: vom alten Schulhaus bis über die ganze «Insel», mit dem alten Schutt daneben' },
+    ref: {
+      store: 'alpinewatch.referenz.brienz.v1',
+      file: 'brienz_referenz.geojson',
+      quelle: 'SWISSIMAGE 2022/2025 © swisstopo, gezeichnet im AlpineWatch-Viewer',
+      eventHint: 'Schutt des Schuttstroms vom 15./16.06.2023',
+      draft: 'brienz/referenz_entwurf.geojson',
+      draftNote: 'Ein Entwurf ist schon eingezeichnet. Prüfe ihn mit „Vergleich“ und korrigiere die Punkte, wo nötig.',
+    },
+    footer: 'SWISSIMAGE 2022 und 2025',
   },
 };
 

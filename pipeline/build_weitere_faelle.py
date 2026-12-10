@@ -1,4 +1,4 @@
-"""Build the web-map data for cases 4 and 5 (more unseen events for the ML test).
+"""Build the web-map data for cases 4, 5 and 6 (more unseen events for the ML test).
 
   roseg       Val Roseg GR: rock-ice avalanche from Piz Scerscen, 14 April 2024.
               before SWISSIMAGE 2022, after SWISSIMAGE 2025 (first snow-free image after the event).
@@ -7,6 +7,9 @@
   lavizzara   Val Lavizzara TI (Val Peccia, Peccia - Prato-Sornico): debris flows of 29/30 June 2024
               (same storm as Fontana, different valley).
               before SWISSIMAGE 2021, after SWISSIMAGE 2024.
+  brienz      Brienz/Brinzauls GR: debris stream (Schuttstrom) from the "Insel" of the Brienz landslide,
+              night of 15/16 June 2023, about 1.2 million m3; it stopped a few metres before the old school house.
+              before SWISSIMAGE 2022, after SWISSIMAGE 2025 (no Rapid Mapping flight for this event).
 
 For each case it writes web/public/data/<fall>/ortho_vorher.pmtiles, ortho_nachher.pmtiles and aoi.geojson
 and caches the mosaics (plus the pre-event surface model swissSURFACE3D for the slope feature) as GeoTIFF in
@@ -18,8 +21,10 @@ Evaluation areas (AOI), fixed before any method was run on these cases:
   lavizzara   the valley-floor corridor flown by swisstopo Rapid Mapping on 30.06.2024
               (ram-2024-06-30t17000000, footprint minus 30 m), cut to the box AOI_BOX: Val Peccia and the
               Maggia from Peccia to Prato-Sornico, without the Fusio branch.
+  brienz      box LV95 2764250/1170950 - 2765700/1172300: the whole "Insel" and the debris stream down to the
+              first houses, the old debris west and east of it and the forest on both sides.
 
-Usage:  python build_weitere_faelle.py roseg|lavizzara [--only dsm aoi ortho_vorher ortho_nachher]
+Usage:  python build_weitere_faelle.py roseg|lavizzara|brienz [--only dsm aoi ortho_vorher ortho_nachher]
 Data: (c) swisstopo, OGD terms (attribution required).
 """
 import argparse, json, os, urllib.request
@@ -59,6 +64,16 @@ FAELLE = {
         'aoi_ram': 'ram-2024-06-30t17000000',
         'aoi_box': (2688600, 1136800, 2694700, 1141300),
         'aoi_edge_m': 30,
+    },
+    'brienz': {
+        'name': 'Brienz/Brinzauls',
+        'bounds': (2763600, 1170000, 2766800, 1173200),
+        'vorher': ('2022', 'SWISSIMAGE 2022, vor dem Schuttstrom'),
+        'nachher': ('2025', 'SWISSIMAGE 2025, zwei Jahre nach dem Schuttstrom'),
+        'dsm_jahre': None,  # swissSURFACE3D 2020 here
+        # box from the old school house at the village edge up over the whole "Insel", with the unchanged
+        # old debris west and east of it (false-alarm test) and the forest on both sides
+        'aoi_poly': [(2764250, 1170950), (2765700, 1170950), (2765700, 1172300), (2764250, 1172300)],
     },
 }
 os.environ.setdefault('GDAL_DISABLE_READDIR_ON_OPEN', 'EMPTY_DIR')
