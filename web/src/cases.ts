@@ -152,7 +152,7 @@ export const CASES: Record<CaseId, Case> = {
     observations: [],
     aoi: { label: 'Untersuchungsgebiet', note: '8.16 km², gelb: Gletschervorfeld und Talboden bis ans Ende der Sturzbahn' },
     ref: {
-      store: 'alpinewatch.referenz.roseg.v1',
+      store: 'alpinewatch.referenz.roseg.v2', // v1 held an empty list saved before the draft existed
       file: 'roseg_referenz.geojson',
       quelle: 'SWISSIMAGE 2022/2025 © swisstopo, gezeichnet im AlpineWatch-Viewer',
       eventHint: 'Fels- und Eisschutt des Sturzes vom 14.04.2024',
@@ -180,7 +180,7 @@ export const CASES: Record<CaseId, Case> = {
     observations: [],
     aoi: { label: 'Untersuchungsgebiet Talboden', note: '6.90 km², gelb: Talboden, den swisstopo am 30.06.2024 beflogen hat' },
     ref: {
-      store: 'alpinewatch.referenz.lavizzara.v1',
+      store: 'alpinewatch.referenz.lavizzara.v2', // v1 held an empty list saved before the draft existed
       file: 'lavizzara_referenz.geojson',
       quelle: 'SWISSIMAGE 2021/2024 © swisstopo, gezeichnet im AlpineWatch-Viewer',
       eventHint: 'frischer Schutt der Murgänge vom 30.06.2024',
