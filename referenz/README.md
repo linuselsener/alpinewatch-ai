@@ -146,7 +146,13 @@ Val Roseg anzuschauen (es gibt noch keine).
   ans nördliche Ende der Sturzbahn, 8.16 km² (Eckpunkte in `pipeline/build_weitere_faelle.py`). Festgelegt, bevor eine
   Methode auf diesen Fall angewendet wurde.
 
-Datei: `roseg_referenz.geojson`. Im Viewer: `?fall=roseg`.
+Datei: `roseg_referenz.geojson`. Im Viewer (`?fall=roseg`) ist sie als Entwurf geladen und kann dort korrigiert werden.
+
+## Versionen der Referenz Val Roseg
+
+- **Entwurf** (10.12.2026): von Claude (KI-Assistent) aus SWISSIMAGE 2022 und 2025 digitalisiert, das Rapid-Mapping-Bild
+  vom 07.06.2024 als Hilfe für den Rand der Ablagerung, ohne Methodenergebnisse (auf Val Roseg ist noch keine Methode
+  gelaufen), 165.7 ha Ablagerung, 22.4 ha unsicher.
 
 # Fall 5: Val Lavizzara (TI), Murgänge vom 30.06.2024
 
@@ -163,4 +169,9 @@ Gleiches Unwetter wie Fontana, aber ein anderes Tal. Auch hier die Referenz ohne
   2694700/1141300 (Val Peccia und Maggia bis Prato-Sornico, ohne den Ast nach Fusio), 6.90 km². Festgelegt, bevor eine
   Methode auf diesen Fall angewendet wurde.
 
-Datei: `lavizzara_referenz.geojson`. Im Viewer: `?fall=lavizzara`.
+Datei: `lavizzara_referenz.geojson`. Im Viewer (`?fall=lavizzara`) ist sie als Entwurf geladen und kann dort korrigiert werden.
+
+## Versionen der Referenz Val Lavizzara
+
+- **Entwurf** (10.12.2026): von Claude (KI-Assistent) aus SWISSIMAGE 2021 und 2024 digitalisiert, ohne
+  Methodenergebnisse (auf Val Lavizzara ist noch keine Methode gelaufen), 58.9 ha Ablagerung, 11.6 ha unsicher.
