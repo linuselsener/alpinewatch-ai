@@ -6,6 +6,9 @@ Webkarte zu Landschaftsveränderungen nach alpinen Naturereignissen.
 das ML-Modell aus Blatten auch an einem Ereignis funktioniert, das es nie gesehen hat.
 **Fall 3: Sorte / Lostallo (Misox GR), Unwetter vom 21. Juni 2024** (Viewer: `?fall=misox`). Test für das Modell
 aus Blatten und Fontana an einem dritten, ungesehenen Ereignis.
+**Fall 4 bis 6: weitere ungesehene Ereignisse** für den Modelltest: Val Roseg GR, Fels-Eis-Lawine vom 14.04.2024
+(`?fall=roseg`), Val Lavizzara TI, Murgänge vom 30.06.2024 (`?fall=lavizzara`), und Brienz/Brinzauls GR, Schuttstrom
+vom 15./16.06.2023 (`?fall=brienz`). Daten: `pipeline/build_weitere_faelle.py <fall>`.
 
 Der Viewer vergleicht die swisstopo-Befliegungen vom 19.05.2025 (vorher) und 30.05.2025 (nachher):
 
