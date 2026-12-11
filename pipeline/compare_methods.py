@@ -233,13 +233,13 @@ def write_tif(mask, transform, path):
         d.write(mask.astype(np.uint8), 1)
 
 
-def figure(o30, ref_mask, results, evalmask, path, gebiet_label, titel='Blatten 2025'):
+def figure(o30, ref_mask, results, evalmask, path, gebiet_label, titel='Blatten 2025', figsize=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     grey = np.moveaxis(o30, 0, -1).mean(-1) / 255
     n = len(results)
-    fig, axes = plt.subplots(1, n, figsize=(6 * n, 5.6), constrained_layout=True)
+    fig, axes = plt.subplots(1, n, figsize=figsize or (6 * n, 5.6), constrained_layout=True)
     axes = np.atleast_1d(axes)
     for ax, (name, r) in zip(axes, results.items()):
         d = r['mask'] & evalmask; rf = ref_mask & evalmask

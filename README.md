@@ -102,6 +102,31 @@ Das zweite Ereignis hilft (0.20 statt 0.10), aber das Modell ist am neuen Ereign
 Farbmethode. Die hohen Werte der Kreuzvalidierung (0.83 / 0.70) übertragen sich nicht. In Misox ist die Ablagerung
 oft feiner Schlamm auf flachen Wiesen, und viele Felder haben sich zwischen 2022 und 2024 auch ohne Unwetter verändert.
 
+## Drei weitere ungesehene Ereignisse
+
+`pipeline/neue_ereignisse.py` wendet dasselbe Modell, wieder ohne weiteres Training, auf Val Roseg 2024
+(Fels-Eis-Lawine), Val Lavizzara 2024 (Murgänge) und Brienz/Brinzauls 2023 (Schuttstrom) an
+([results/neue_ereignisse/RESULTATE.md](results/neue_ereignisse/RESULTATE.md)):
+
+| Ereignis | ML aus Blatten + Fontana | ML nur aus Blatten | ML nur aus Fontana | Farbänderung (Otsu) |
+|---|---|---|---|---|
+| Misox 2024 | 0.20 | 0.10 | 0.04 | 0.21 |
+| Val Roseg 2024 | 0.13 | 0.15 | 0.00 | 0.07 |
+| Val Lavizzara 2024 | 0.48 | 0.00 | 0.48 | 0.21 |
+| Brienz/Brinzauls 2023 | 0.40 | 0.00 | 0.44 | 0.22 |
+| Mittel | 0.30 | 0.06 | 0.24 | 0.18 |
+
+Das Modell aus beiden Ereignissen ist an drei von vier ungesehenen Ereignissen besser als die Farbmethode und nie
+weit hinter dem besseren der beiden Einzelmodelle. Gut ist es aber nur, wo das neue Ereignis einem gelernten gleicht:
+Lavizzara lag im selben Unwetter wie Fontana. Grauen Sturzschutt auf grauem Gletscherschutt (Val Roseg) findet es
+nicht, und Weiden, die im Bild nachher braun sind, oder alten Schutt hält es für Ablagerung.
+
+```bash
+cd pipeline
+python build_weitere_faelle.py roseg   # einmal je Fall (auch lavizzara, brienz): Bilder in den Cache
+python neue_ereignisse.py              # -> results/roseg/, results/lavizzara/, results/brienz/, results/neue_ereignisse/
+```
+
 ## Aufbau
 
 ```
