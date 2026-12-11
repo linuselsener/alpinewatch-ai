@@ -8,7 +8,7 @@
     "klasse": "ablagerung",
     "name": "Murgang- und Hochwasserschutt Fiume Peccia, Fächer bei Piano di Peccia bis unterhalb Peccia (2021 Wald, Wiese, schmales Bachbett)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 153431,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -805,7 +805,7 @@
        46.411076
       ],
       [
-       8.6310688,
+       8.6310689,
        46.4110333
       ],
       [
@@ -821,7 +821,7 @@
        46.410941
       ],
       [
-       8.6310762,
+       8.631076,
        46.4108947
       ],
       [
@@ -831,6 +831,14 @@
       [
        8.6310762,
        46.4108947
+      ],
+      [
+       8.6310762,
+       46.4108947
+      ],
+      [
+       8.6312496,
+       46.4108607
       ],
       [
        8.6312704,
@@ -845,8 +853,8 @@
        46.4108566
       ],
       [
-       8.6313918,
-       46.4108385
+       8.6317149,
+       46.4107903
       ],
       [
        8.631789,
@@ -857,7 +865,7 @@
        46.4107792
       ],
       [
-       8.6317891,
+       8.631789,
        46.4107792
       ],
       [
@@ -2635,46 +2643,46 @@
      ],
      [
       [
-       8.6352806,
-       46.4098696
-      ],
-      [
-       8.635112,
-       46.4098714
-      ],
-      [
        8.6351087,
        46.4097278
       ],
       [
-       8.635277,
-       46.4097259
+       8.6352774,
+       46.409726
       ],
       [
        8.6352806,
        46.4098696
+      ],
+      [
+       8.6351124,
+       46.4098715
+      ],
+      [
+       8.6351087,
+       46.4097278
       ]
      ],
      [
-      [
-       8.6349552,
-       46.4098641
-      ],
-      [
-       8.6345395,
-       46.4098683
-      ],
       [
        8.6345362,
        46.4097067
       ],
       [
-       8.6349513,
-       46.4097023
+       8.6349519,
+       46.4097025
       ],
       [
        8.6349552,
        46.4098641
+      ],
+      [
+       8.6345401,
+       46.4098686
+      ],
+      [
+       8.6345362,
+       46.4097067
       ]
      ],
      [
@@ -2851,19 +2859,7 @@
      ],
      [
       [
-       8.6152996,
-       46.4109245
-      ],
-      [
-       8.6151455,
-       46.411016
-      ],
-      [
-       8.6148858,
-       46.4110367
-      ],
-      [
-       8.6146249,
+       8.614625,
        46.4110033
       ],
       [
@@ -2887,75 +2883,75 @@
        46.410585
       ],
       [
-       8.6152677,
-       46.4106549
+       8.6152678,
+       46.410655
       ],
       [
        8.6153357,
-       46.410789
+       46.4107891
       ],
       [
-       8.6152996,
-       46.4109245
+       8.6152997,
+       46.4109244
+      ],
+      [
+       8.6151455,
+       46.411016
+      ],
+      [
+       8.6148859,
+       46.4110367
+      ],
+      [
+       8.614625,
+       46.4110033
       ]
      ],
      [
-      [
-       8.6138825,
-       46.4109391
-      ],
-      [
-       8.6138754,
-       46.4106155
-      ],
-      [
-       8.6144211,
-       46.4106098
-      ],
-      [
-       8.6144284,
-       46.4109331
-      ],
-      [
-       8.6138825,
-       46.4109391
-      ]
-     ],
-     [
-      [
-       8.614079,
-       46.4110092
-      ],
-      [
-       8.6144297,
-       46.4110056
-      ],
       [
        8.6144348,
        46.4112392
       ],
       [
-       8.6140845,
-       46.411243
+       8.6140841,
+       46.4112428
       ],
       [
        8.614079,
        46.4110092
+      ],
+      [
+       8.6144293,
+       46.4110055
+      ],
+      [
+       8.6144348,
+       46.4112392
       ]
      ],
      [
       [
-       8.6137105,
-       46.4108331
+       8.6144211,
+       46.4106098
       ],
       [
-       8.6135815,
-       46.4108703
+       8.6144282,
+       46.4109334
       ],
       [
-       8.6133861,
-       46.4108543
+       8.6138825,
+       46.4109391
       ],
+      [
+       8.6138752,
+       46.4106158
+      ],
+      [
+       8.6144211,
+       46.4106098
+      ]
+     ],
+     [
       [
        8.61319,
        46.4108113
@@ -2981,20 +2977,32 @@
        46.4104492
       ],
       [
-       8.6135735,
-       46.4104926
+       8.6135734,
+       46.4104925
       ],
       [
-       8.6136794,
-       46.4105814
+       8.6136793,
+       46.4105813
       ],
       [
        8.6137343,
-       46.4107157
+       46.4107158
       ],
       [
        8.6137105,
        46.4108331
+      ],
+      [
+       8.6135815,
+       46.4108703
+      ],
+      [
+       8.6133862,
+       46.4108544
+      ],
+      [
+       8.61319,
+       46.4108113
       ]
      ]
     ]
@@ -3006,7 +3014,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Fiume Peccia und Maggia zwischen Peccia, Sornico und Prato (2021 Wald, Wiese, Ufer)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 50200,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -3992,7 +4000,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Fiume Peccia und Maggia zwischen Peccia, Sornico und Prato (2021 Wald, Wiese, Ufer)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 25444,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -4529,103 +4537,99 @@
      ],
      [
       [
-       8.6510654,
-       46.3991579
-      ],
-      [
-       8.6509618,
-       46.399159
-      ],
-      [
        8.6509602,
        46.3990873
       ],
       [
-       8.6510633,
-       46.399086
+       8.6510638,
+       46.3990862
       ],
       [
        8.6510654,
        46.3991579
+      ],
+      [
+       8.6509622,
+       46.3991591
+      ],
+      [
+       8.6509602,
+       46.3990873
       ]
      ],
      [
       [
-       8.6503972,
-       46.399507
-      ],
-      [
-       8.6502403,
-       46.3994725
+       8.6502404,
+       46.3994726
       ],
       [
        8.6502118,
-       46.399356
+       46.3993561
       ],
       [
        8.6502611,
-       46.3992387
+       46.3992386
       ],
       [
-       8.6503898,
+       8.65039,
        46.3991833
       ],
       [
-       8.6505208,
-       46.399218
+       8.6505207,
+       46.3992178
       ],
       [
-       8.6505757,
+       8.6505758,
        46.3993522
       ],
       [
-       8.6505524,
-       46.3994691
+       8.6505523,
+       46.3994693
       ],
       [
-       8.6503972,
+       8.6503974,
        46.399507
+      ],
+      [
+       8.6502404,
+       46.3994726
       ]
      ],
      [
-      [
-       8.6500023,
-       46.3992953
-      ],
-      [
-       8.6501326,
-       46.399312
-      ],
       [
        8.6501603,
        46.3993836
       ],
       [
-       8.6501104,
-       46.399474
+       8.6501102,
+       46.3994741
       ],
       [
        8.6499422,
        46.3995118
       ],
       [
-       8.6498247,
+       8.6498246,
        46.3994772
       ],
       [
-       8.6498734,
-       46.3993508
+       8.6498737,
+       46.3993506
       ],
       [
        8.6500023,
        46.3992953
+      ],
+      [
+       8.6501323,
+       46.3993119
+      ],
+      [
+       8.6501603,
+       46.3993836
       ]
      ],
      [
-      [
-       8.6492859,
-       46.3998248
-      ],
       [
        8.6494009,
        46.3997336
@@ -4639,15 +4643,15 @@
        46.399605
       ],
       [
-       8.649761,
-       46.3995634
+       8.6497611,
+       46.3995633
       ],
       [
        8.6500359,
        46.3996368
       ],
       [
-       8.6501276,
+       8.6501277,
        46.3996861
       ],
       [
@@ -4659,7 +4663,7 @@
        46.399919
       ],
       [
-       8.6494475,
+       8.6494476,
        46.4000749
       ],
       [
@@ -4668,7 +4672,7 @@
       ],
       [
        8.6490444,
-       46.4000523
+       46.4000524
       ],
       [
        8.6490817,
@@ -4681,6 +4685,10 @@
       [
        8.6492859,
        46.3998248
+      ],
+      [
+       8.6494009,
+       46.3997336
       ]
      ]
     ]
@@ -4692,7 +4700,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 19544,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -5567,6 +5575,14 @@
      ],
      [
       [
+       8.6628374,
+       46.3871919
+      ],
+      [
+       8.6629151,
+       46.3871822
+      ],
+      [
        8.6629291,
        46.3872269
       ],
@@ -5575,7 +5591,7 @@
        46.3873357
       ],
       [
-       8.662737,
+       8.6627373,
        46.3873368
       ],
       [
@@ -5589,28 +5605,12 @@
       [
        8.6628374,
        46.3871919
-      ],
-      [
-       8.6629152,
-       46.3871822
-      ],
-      [
-       8.6629291,
-       46.3872269
       ]
      ],
      [
       [
-       8.6611429,
-       46.389891
-      ],
-      [
-       8.6611579,
-       46.3899719
-      ],
-      [
-       8.6611334,
-       46.3900441
+       8.6611331,
+       46.3900442
       ],
       [
        8.6610554,
@@ -5621,20 +5621,28 @@
        46.3899826
       ],
       [
-       8.660975,
-       46.3899291
+       8.6609749,
+       46.389929
       ],
       [
        8.6610001,
        46.3898927
       ],
       [
-       8.6610899,
-       46.3898558
+       8.6610898,
+       46.3898559
       ],
       [
-       8.6611429,
-       46.389891
+       8.6611431,
+       46.3898913
+      ],
+      [
+       8.6611579,
+       46.3899719
+      ],
+      [
+       8.6611331,
+       46.3900442
       ]
      ]
     ]
@@ -5646,7 +5654,7 @@
     "klasse": "ablagerung",
     "name": "Murgangschutt Fiume Peccia und Ri di Rünee oberhalb Ruinee (2021 Wald, Waldstrasse, schmales Bachbett)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 17732,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -6181,6 +6189,14 @@
      ],
      [
       [
+       8.6050672,
+       46.4153306
+      ],
+      [
+       8.605223,
+       46.415329
+      ],
+      [
        8.6052892,
        46.4153823
       ],
@@ -6189,7 +6205,7 @@
        46.4154635
       ],
       [
-       8.6051621,
+       8.6051619,
        46.4155185
       ],
       [
@@ -6198,19 +6214,11 @@
       ],
       [
        8.6049905,
-       46.4154033
+       46.4154035
       ],
       [
-       8.6050668,
-       46.4153307
-      ],
-      [
-       8.6052227,
-       46.415329
-      ],
-      [
-       8.6052892,
-       46.4153823
+       8.6050672,
+       46.4153306
       ]
      ]
     ]
@@ -6222,8 +6230,8 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von der Mündung des Riale Valle di Prato bis Broglio (2021 Wald, Ufer, Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
-    "flaeche_m2": 11322,
+    "erstellt": "2026-12-11T04:00:00Z",
+    "flaeche_m2": 11323,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
    "geometry": {
@@ -6589,32 +6597,32 @@
      ],
      [
       [
-       8.6648169,
-       46.3838865
-      ],
-      [
-       8.6647129,
-       46.3838786
-      ],
-      [
        8.6646978,
        46.383789
       ],
       [
-       8.6647484,
-       46.3837346
+       8.6647483,
+       46.3837347
       ],
       [
-       8.6648398,
-       46.3837515
+       8.6648397,
+       46.3837514
       ],
       [
        8.6648545,
-       46.3838231
+       46.3838232
       ],
       [
-       8.6648169,
-       46.3838865
+       8.6648171,
+       46.3838864
+      ],
+      [
+       8.6647133,
+       46.3838788
+      ],
+      [
+       8.6646978,
+       46.383789
       ]
      ]
     ]
@@ -6626,7 +6634,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von der Mündung des Riale Valle di Prato bis Broglio (2021 Wald, Ufer, Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 9873,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -7073,20 +7081,12 @@
      ],
      [
       [
-       8.6632413,
-       46.3803139
-      ],
-      [
-       8.6631372,
-       46.3803059
-      ],
-      [
        8.6631228,
        46.3802432
       ],
       [
-       8.6631736,
-       46.3801888
+       8.6631734,
+       46.3801889
       ],
       [
        8.6632644,
@@ -7094,11 +7094,19 @@
       ],
       [
        8.6632916,
-       46.3802413
+       46.3802415
       ],
       [
-       8.6632413,
-       46.3803139
+       8.6632415,
+       46.3803137
+      ],
+      [
+       8.6631377,
+       46.3803061
+      ],
+      [
+       8.6631228,
+       46.3802432
       ]
      ]
     ]
@@ -7110,7 +7118,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 7386,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -7456,7 +7464,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 689,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -7650,7 +7658,7 @@
     "klasse": "ablagerung",
     "name": "Murgangschutt Ri Crös, Seitenbach von Westen (2021 Wald und Lagerplatz)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 6950,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -8004,7 +8012,7 @@
     "klasse": "ablagerung",
     "name": "Grauer Sand und Silt auf der Wiese östlich der Maggia unterhalb Prato (2021 Wiese, 2024 noch kahl)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 5468,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -8164,9 +8172,143 @@
    "type": "Feature",
    "properties": {
     "klasse": "ablagerung",
+    "name": "Murgang aus dem Seitenbach unter Montói di Mezagn am Westrand von Piano di Peccia (2021 Wald, 2024 Blockrinne und Schuttfächer)",
+    "autor": "Claude",
+    "erstellt": "2026-12-11T04:00:00Z",
+    "flaeche_m2": 4909,
+    "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.6067777,
+       46.4102029
+      ],
+      [
+       8.6069609,
+       46.410255
+      ],
+      [
+       8.6071313,
+       46.4103162
+      ],
+      [
+       8.6074073,
+       46.4104483
+      ],
+      [
+       8.6075132,
+       46.4105372
+      ],
+      [
+       8.6074655,
+       46.4107356
+      ],
+      [
+       8.6075455,
+       46.4108247
+      ],
+      [
+       8.6077283,
+       46.4108588
+      ],
+      [
+       8.6079888,
+       46.4108741
+      ],
+      [
+       8.6085747,
+       46.4109041
+      ],
+      [
+       8.6088476,
+       46.4108923
+      ],
+      [
+       8.6088309,
+       46.4107215
+      ],
+      [
+       8.6086617,
+       46.4107143
+      ],
+      [
+       8.6085052,
+       46.4106979
+      ],
+      [
+       8.6083101,
+       46.4106909
+      ],
+      [
+       8.6082182,
+       46.4106559
+      ],
+      [
+       8.6080879,
+       46.4106392
+      ],
+      [
+       8.6080586,
+       46.4104956
+      ],
+      [
+       8.6079791,
+       46.4104244
+      ],
+      [
+       8.6078865,
+       46.4103534
+      ],
+      [
+       8.607652,
+       46.4103378
+      ],
+      [
+       8.6074561,
+       46.4102949
+      ],
+      [
+       8.6072978,
+       46.4101975
+      ],
+      [
+       8.6071269,
+       46.4101093
+      ],
+      [
+       8.6069044,
+       46.4100486
+      ],
+      [
+       8.6068524,
+       46.4100459
+      ],
+      [
+       8.6068533,
+       46.4100942
+      ],
+      [
+       8.6067108,
+       46.4101904
+      ],
+      [
+       8.6067777,
+       46.4102029
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 4487,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -8356,7 +8498,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von der Mündung des Riale Valle di Prato bis Broglio (2021 Wald, Ufer, Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 4060,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -8798,7 +8940,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von der Mündung des Riale Valle di Prato bis Broglio (2021 Wald, Ufer, Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 4024,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -9152,7 +9294,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 4021,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -9350,7 +9492,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 3416,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -9612,7 +9754,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Fiume Peccia und Maggia zwischen Peccia, Sornico und Prato (2021 Wald, Wiese, Ufer)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 3052,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -9818,7 +9960,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Fiume Peccia und Maggia zwischen Peccia, Sornico und Prato (2021 Wald, Wiese, Ufer)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 2700,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -10020,7 +10162,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 2652,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -10274,7 +10416,7 @@
     "klasse": "ablagerung",
     "name": "Sand und Blöcke am Gerinne in Ruinee unterhalb der Strassenbrücke (2021 Grasböschungen)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 2181,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -10460,7 +10602,7 @@
     "klasse": "ablagerung",
     "name": "Ri Scudau, unterster Abschnitt: 2021 schmaler Bach im Wald, 2024 offenes Blockgerinne",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 1707,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -10646,7 +10788,7 @@
     "klasse": "ablagerung",
     "name": "Sand- und Schlammflecken auf der Wiese von Piano di Peccia (2021 Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 913,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -10716,7 +10858,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von der Mündung des Riale Valle di Prato bis Broglio (2021 Wald, Ufer, Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 786,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -10846,7 +10988,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Fiume Peccia und Maggia zwischen Peccia, Sornico und Prato (2021 Wald, Wiese, Ufer)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 782,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -10904,7 +11046,7 @@
     "klasse": "ablagerung",
     "name": "Sand und Blöcke am Gerinne in Ruinee unterhalb der Strassenbrücke (2021 Grasböschungen)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 589,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11026,7 +11168,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von der Mündung des Riale Valle di Prato bis Broglio (2021 Wald, Ufer, Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 456,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11096,7 +11238,7 @@
     "klasse": "ablagerung",
     "name": "Sand- und Schlammflecken auf der Wiese von Piano di Peccia (2021 Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 360,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11150,7 +11292,7 @@
     "klasse": "ablagerung",
     "name": "Sand- und Schlammflecken auf der Wiese von Piano di Peccia (2021 Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 221,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11204,7 +11346,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 153,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11274,7 +11416,7 @@
     "klasse": "ablagerung",
     "name": "Sand- und Schlammflecken auf der Wiese von Piano di Peccia (2021 Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 143,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11324,7 +11466,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 95,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11414,7 +11556,7 @@
     "klasse": "ablagerung",
     "name": "Hochwasserschutt Maggia von der Mündung des Riale Valle di Prato bis Broglio (2021 Wald, Ufer, Wiese)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 72,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11464,7 +11606,7 @@
     "klasse": "ablagerung",
     "name": "Murgang- und Hochwasserschutt Fiume Peccia, Fächer bei Piano di Peccia bis unterhalb Peccia (2021 Wald, Wiese, schmales Bachbett)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 42,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -11510,7 +11652,7 @@
     "klasse": "unsicher",
     "name": "Bachbett Maggia von unterhalb Prato bis Broglio (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 40896,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -13188,7 +13330,7 @@
     "klasse": "unsicher",
     "name": "Bachbett Fiume Peccia und Maggia von unterhalb Peccia bis unterhalb Prato (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 32775,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -14126,7 +14268,7 @@
     "klasse": "unsicher",
     "name": "Altes Blockgerinne der Fiume Peccia durch Ruinee und am Ausgleichsbecken (2021 schon Blöcke, der Murgang lief hindurch)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 5391,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -14306,9 +14448,75 @@
    "type": "Feature",
    "properties": {
     "klasse": "unsicher",
+    "name": "Seitenbach unter Costa südlich der Fiume Peccia: 2024 offenes Blockbett, 2021 im tiefen Schatten, am Unwettertag weisses Wasser",
+    "autor": "Claude",
+    "erstellt": "2026-12-11T04:00:00Z",
+    "flaeche_m2": 5269,
+    "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.6269872,
+       46.4062645
+      ],
+      [
+       8.6271363,
+       46.4073824
+      ],
+      [
+       8.6271721,
+       46.4078318
+      ],
+      [
+       8.627195,
+       46.4082814
+      ],
+      [
+       8.6272933,
+       46.4086132
+      ],
+      [
+       8.6274753,
+       46.4086113
+      ],
+      [
+       8.627481,
+       46.4082784
+      ],
+      [
+       8.6274712,
+       46.4078287
+      ],
+      [
+       8.6273215,
+       46.4069306
+      ],
+      [
+       8.6272746,
+       46.4065712
+      ],
+      [
+       8.6272447,
+       46.4062539
+      ],
+      [
+       8.6269872,
+       46.4062645
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "klasse": "unsicher",
     "name": "Bachbett Fiume Peccia zwischen Piano di Peccia und unterhalb Peccia (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 4753,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -14492,9 +14700,87 @@
    "type": "Feature",
    "properties": {
     "klasse": "unsicher",
+    "name": "Ri Scudau oberhalb des alten offenen Bettes: 2024 breites Blockbett, 2021 teils im tiefen Schatten (Breite nicht vergleichbar)",
+    "autor": "Claude",
+    "erstellt": "2026-12-11T04:00:00Z",
+    "flaeche_m2": 3759,
+    "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.6582589,
+       46.3975154
+      ],
+      [
+       8.6582906,
+       46.397767
+      ],
+      [
+       8.6586319,
+       46.3979073
+      ],
+      [
+       8.6589217,
+       46.3980751
+      ],
+      [
+       8.6590803,
+       46.3981903
+      ],
+      [
+       8.6592129,
+       46.3981889
+      ],
+      [
+       8.6593383,
+       46.3980977
+      ],
+      [
+       8.6594427,
+       46.3981145
+      ],
+      [
+       8.6595707,
+       46.3979973
+      ],
+      [
+       8.6595306,
+       46.3979785
+      ],
+      [
+       8.6593327,
+       46.3978458
+      ],
+      [
+       8.659121,
+       46.3976861
+      ],
+      [
+       8.658911,
+       46.3975984
+      ],
+      [
+       8.6585462,
+       46.3975663
+      ],
+      [
+       8.6582589,
+       46.3975154
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "klasse": "unsicher",
     "name": "Bachbett Fiume Peccia zwischen Piano di Peccia und unterhalb Peccia (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 3600,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -14664,7 +14950,7 @@
     "klasse": "unsicher",
     "name": "Bachbett Fiume Peccia zwischen Piano di Peccia und unterhalb Peccia (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 3523,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -14672,10 +14958,6 @@
     "type": "Polygon",
     "coordinates": [
      [
-      [
-       8.6308317,
-       46.4110142
-      ],
       [
        8.6308333,
        46.4110862
@@ -14749,7 +15031,7 @@
        46.4107675
       ],
       [
-       8.6317891,
+       8.631789,
        46.4107792
       ],
       [
@@ -14767,6 +15049,10 @@
       [
        8.6308317,
        46.4110142
+      ],
+      [
+       8.6308333,
+       46.4110862
       ]
      ]
     ]
@@ -14778,7 +15064,7 @@
     "klasse": "unsicher",
     "name": "Bachbett Maggia von unterhalb Prato bis Broglio (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 3234,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -14934,9 +15220,133 @@
    "type": "Feature",
    "properties": {
     "klasse": "unsicher",
+    "name": "Ri del Draion im Wald südlich der Fiume Peccia: 2024 offenes Blockbett, 2021 im tiefen Schatten (Breite nicht vergleichbar)",
+    "autor": "Claude",
+    "erstellt": "2026-12-11T04:00:00Z",
+    "flaeche_m2": 2780,
+    "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.6194743,
+       46.4079122
+      ],
+      [
+       8.6195081,
+       46.4082717
+      ],
+      [
+       8.619555,
+       46.4086311
+      ],
+      [
+       8.6195888,
+       46.4089906
+      ],
+      [
+       8.6196356,
+       46.40935
+      ],
+      [
+       8.6196685,
+       46.4096645
+      ],
+      [
+       8.6198375,
+       46.4096628
+      ],
+      [
+       8.6197708,
+       46.4089887
+      ],
+      [
+       8.61975,
+       46.4086291
+      ],
+      [
+       8.6197032,
+       46.4082697
+      ],
+      [
+       8.6196693,
+       46.4079102
+      ],
+      [
+       8.6194743,
+       46.4079122
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "klasse": "unsicher",
+    "name": "Dorfrand Piano di Peccia über der Wiese: am Unwettertag Schutt und Schlamm, 2024 kahler oder geräumter Boden",
+    "autor": "Claude",
+    "erstellt": "2026-12-11T04:00:00Z",
+    "flaeche_m2": 2658,
+    "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.6088278,
+       46.4105776
+      ],
+      [
+       8.6088476,
+       46.4108923
+      ],
+      [
+       8.6091111,
+       46.4108635
+      ],
+      [
+       8.6094325,
+       46.4108772
+      ],
+      [
+       8.609668,
+       46.4109378
+      ],
+      [
+       8.6097198,
+       46.4109282
+      ],
+      [
+       8.6097109,
+       46.4105145
+      ],
+      [
+       8.6090867,
+       46.4105209
+      ],
+      [
+       8.6090871,
+       46.4105586
+      ],
+      [
+       8.6088278,
+       46.4105776
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "klasse": "unsicher",
     "name": "Bachbett Fiume Peccia zwischen Piano di Peccia und unterhalb Peccia (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 2494,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15046,7 +15456,7 @@
     "klasse": "unsicher",
     "name": "Bach aus der Schlucht südlich von Piano di Peccia beim Fächer: 2024 dunkles Wasser, 2021 tiefer Schatten",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 2300,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15126,55 +15536,9 @@
    "type": "Feature",
    "properties": {
     "klasse": "unsicher",
-    "name": "Dorfrand Piano di Peccia über der Wiese: am Unwettertag Schutt und Schlamm, 2024 kahler oder geräumter Boden",
-    "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
-    "flaeche_m2": 1983,
-    "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       8.6090941,
-       46.4108627
-      ],
-      [
-       8.6094325,
-       46.4108772
-      ],
-      [
-       8.609668,
-       46.4109378
-      ],
-      [
-       8.6097198,
-       46.4109282
-      ],
-      [
-       8.6097109,
-       46.4105145
-      ],
-      [
-       8.6090867,
-       46.4105209
-      ],
-      [
-       8.6090941,
-       46.4108627
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "klasse": "unsicher",
     "name": "Kahler Streifen im Wald westlich der Strasse unterhalb Prato: Schlamm und umgestürzte Bäume, Ablagerung oder Erosion nicht unterscheidbar",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 1914,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15256,7 +15620,7 @@
     "klasse": "unsicher",
     "name": "Südlicher Teil der Eisbahnhalle in Sornico: am Unwettertag zerstört, 2024 Hallenboden",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 1807,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15306,7 +15670,7 @@
     "klasse": "unsicher",
     "name": "Bachbett Fiume Peccia zwischen Piano di Peccia und unterhalb Peccia (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 1695,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15412,7 +15776,7 @@
     "klasse": "unsicher",
     "name": "Dorfrand Piano di Peccia über der Wiese: am Unwettertag Schutt und Schlamm, 2024 kahler oder geräumter Boden",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 1612,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15466,7 +15830,7 @@
     "klasse": "unsicher",
     "name": "Kaskade am Südwesthang oberhalb Ruinee: am Unwettertag weisses Wasser, 2021 und 2024 im Schatten",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 1256,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15544,7 +15908,7 @@
     "klasse": "unsicher",
     "name": "Altes Blockgerinne der Fiume Peccia durch Ruinee und am Ausgleichsbecken (2021 schon Blöcke, der Murgang lief hindurch)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 1237,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15594,7 +15958,7 @@
     "klasse": "unsicher",
     "name": "Bearbeiteter Boden an der Mündung des Ri Scudau bei der Strasse",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 984,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15640,7 +16004,7 @@
     "klasse": "unsicher",
     "name": "Rasen beim Schulhaus Sornico: am Unwettertag mit Schutt bedeckt, 2024 kahler, umgestalteter Boden",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 761,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15694,7 +16058,7 @@
     "klasse": "unsicher",
     "name": "Bachbett Maggia von unterhalb Prato bis Broglio (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 570,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15764,7 +16128,7 @@
     "klasse": "unsicher",
     "name": "Wiese beim Spielplatz in Broglio: am Unwettertag überflutet, 2024 graue Fläche, als Parkplatz genutzt",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 512,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15830,7 +16194,7 @@
     "klasse": "unsicher",
     "name": "Schmaler Arm am Waldrand: 2024 im Baumschatten, am Unwettertag Wasser",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 346,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -15884,7 +16248,7 @@
     "klasse": "unsicher",
     "name": "Bachbett Fiume Peccia zwischen Piano di Peccia und unterhalb Peccia (2021 schon offener Blockschutt)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
+    "erstellt": "2026-12-11T04:00:00Z",
     "flaeche_m2": 275,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },

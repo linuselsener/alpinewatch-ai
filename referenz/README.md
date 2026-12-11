@@ -168,16 +168,17 @@ Gleiches Unwetter wie Fontana, aber ein anderes Tal. Auch hier die Referenz ohne
 - **Ablagerung** ist frisches Material vom 30.06.2024: Murgangschutt, Kies, Sand und Schlamm, wo 2021 Wiese, Wald,
   Strasse oder ein schmales, bewachsenes Bachbett war, an der Fiume Peccia (von Ruinee über Piano di Peccia und Peccia
   bis Sornico), an ihren Seitenbächen und an der Maggia von Sornico über Prato bis Broglio.
-- **Nicht** dazu: was 2024 grün ist, Häuser, Strassen ohne Belag, Brücken, stehengebliebene Bäume, Seitenbäche,
+- **Nicht** dazu: was 2024 grün ist, Häuser, Strassen ohne Schutt darauf, Brücken, stehengebliebene Bäume, Seitenbäche,
   deren offenes Blockbett 2024 gleich breit ist wie 2021, umgeknickter Wald ohne Schutt, Felder, Baustellen und
   Kiesgruben.
 - **Unsicher:** Bachbett, das 2021 schon offener Blockschutt oder Kies war (der Murgang lief hindurch, neuer und alter
-  Schutt sehen gleich aus), Wasser und tiefer Schatten, wo das Bett nicht zu sehen ist, geräumter oder umgestalteter
-  Boden in den Dörfern.
+  Schutt sehen gleich aus), Wasser und tiefer Schatten, wo das Bett in einem der beiden Jahre auch aufgehellt nicht
+  zu sehen ist (dann lässt sich seine Breite nicht vergleichen), geräumter oder umgestalteter Boden in den Dörfern.
 - Bach- und Ortsnamen nach swissNAMES3D (swisstopo).
 - **Untersuchungsgebiet:** der Talboden, den swisstopo am 30.06.2024 mit Rapid Mapping beflogen hat
   (`ram-2024-06-30t17000000`, 30 m innerhalb des Bildrandes), beschnitten auf das Rechteck LV95 2688600/1136800 bis
-  2694700/1141300 (Fiume Peccia ab Ruinee und Maggia ab Sornico bis Broglio, ohne den Ast nach Fusio), 6.90 km².
+  2694700/1141300 (Fiume Peccia ab Ruinee und Maggia vom Nordrand des Rechtecks durch Peccia, beide bis Sornico, dann
+  die Maggia bis Broglio; der obere Ast der Maggia nach Mogno und Fusio liegt ausserhalb), 6.90 km².
   Festgelegt, bevor eine Methode auf diesen Fall angewendet wurde.
 
 Datei: `lavizzara_referenz.geojson`. Im Viewer (`?fall=lavizzara`) ist sie als Entwurf geladen und kann dort korrigiert werden.
@@ -186,14 +187,17 @@ Datei: `lavizzara_referenz.geojson`. Im Viewer (`?fall=lavizzara`) ist sie als E
 
 - **Entwurf** (10.12.2026): von Claude (KI-Assistent) aus SWISSIMAGE 2021 und 2024 digitalisiert, ohne
   Methodenergebnisse (auf Val Lavizzara ist noch keine Methode gelaufen), 58.9 ha Ablagerung, 11.6 ha unsicher.
-- **Entwurf 2** (10.12.2026): von Claude genauer neu gezeichnet, Kachel für Kachel (300 m) bei 0.2 bis 0.25 m pro
-  Pixel, mit Helligkeits- und Grünprofilen über die Ränder und dem Rapid-Mapping-Bild vom 30.06.2024 als Hilfe für
-  Ufer im Schatten, wieder ohne Methodenergebnisse. 34.5 ha Ablagerung, 11.4 ha unsicher. Grösste Änderungen: Die
-  Streifen entlang Fiume Peccia und Maggia waren im ersten Entwurf zu breit; 29 ha davon sind nicht mehr dabei (gut
-  60 % davon sind 2024 grün: Wiese, Wald, Ufergehölz), 4 ha sind jetzt unsicher (vor allem Bachbett, das 2021 schon
-  offener Blockschutt war). 9 ha sind neu dabei, knapp die Hälfte am Fächer der Fiume Peccia bei Piano di Peccia, der Rest
-  verteilt an den Ufern bis Broglio (darunter der unterste Abschnitt des Ri Scudau). Regeltext präzisiert und Bach-
-  und Ortsnamen nach swissNAMES3D korrigiert, bevor eine Methode lief.
+- **Entwurf 2** (10./11.12.2026): von Claude genauer neu gezeichnet, Kachel für Kachel (300 m) bei 0.2 bis 0.25 m
+  pro Pixel, mit Helligkeits- und Grünprofilen über die Ränder und dem Rapid-Mapping-Bild vom 30.06.2024 als Hilfe für
+  Ufer im Schatten, wieder ohne Methodenergebnisse; danach das ganze Gebiet zur Kontrolle nochmals in 800-m-Kacheln
+  abgesucht, Schatten auf ihren eigenen Helligkeitsbereich gestreckt. 35.0 ha Ablagerung, 12.6 ha unsicher.
+  Grösste Änderungen: Die Streifen entlang Fiume Peccia und Maggia waren im ersten Entwurf zu breit; 29 ha davon sind
+  nicht mehr dabei (gut 60 % davon sind 2024 grün: Wiese, Wald, Ufergehölz), 4.5 ha sind jetzt unsicher (vor allem
+  Bachbett, das 2021 schon offener Blockschutt war). 9.4 ha sind neu dabei: knapp die Hälfte zwischen dem Fächer bei
+  Piano di Peccia und Peccia (darunter ein Murgang aus einem Seitenbach am Westrand von Piano di Peccia), der Rest an
+  den Ufern von Peccia bis Broglio (darunter der unterste Abschnitt des Ri Scudau). Drei Seitenbäche, deren Bett 2021
+  im tiefen Schatten lag, sind unsicher (Ri del Draion, ein Seitenbach unter Costa, der obere Ri Scudau). Regeltext
+  präzisiert und Bach- und Ortsnamen nach swissNAMES3D korrigiert, bevor eine Methode lief.
 
 # Fall 6: Brienz/Brinzauls (GR), Schuttstrom vom 15./16.06.2023
 
