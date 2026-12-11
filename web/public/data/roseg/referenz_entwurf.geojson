@@ -8,7 +8,7 @@
     "klasse": "ablagerung",
     "name": "Sturzschutt auf der Gletscherzunge, im Tschierva-Vorfeld und im Talboden des Val Roseg",
     "autor": "Claude",
-    "erstellt": "2026-12-10T18:00:00Z",
+    "erstellt": "2026-12-11T05:00:00Z",
     "flaeche_m2": 1391764,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -1110,7 +1110,7 @@
     "klasse": "unsicher",
     "name": "Innenflanke der südwestlichen Seitenmoräne (Rinnen): Sturzschutt oder alte Moräne?",
     "autor": "Claude",
-    "erstellt": "2026-12-10T18:00:00Z",
+    "erstellt": "2026-12-11T05:00:00Z",
     "flaeche_m2": 95995,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -1432,7 +1432,7 @@
     "klasse": "unsicher",
     "name": "Eis der Gletscherzunge mit Schuttresten (Schutt kann mit dem Eis gewandert sein)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T18:00:00Z",
+    "erstellt": "2026-12-11T05:00:00Z",
     "flaeche_m2": 78250,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -1542,7 +1542,7 @@
     "klasse": "unsicher",
     "name": "Neues Kiesbett vor der Sturzfront, 2022 Wiese: vom Bach verfrachteter Sturzschutt?",
     "autor": "Claude",
-    "erstellt": "2026-12-10T18:00:00Z",
+    "erstellt": "2026-12-11T05:00:00Z",
     "flaeche_m2": 62927,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -1806,9 +1806,381 @@
    "type": "Feature",
    "properties": {
     "klasse": "unsicher",
+    "name": "Neues Kiesbett vor der Sturzfront, 2022 Wiese: vom Bach verfrachteter Sturzschutt?",
+    "autor": "Claude",
+    "erstellt": "2026-12-11T05:00:00Z",
+    "flaeche_m2": 23368,
+    "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       9.8595315,
+       46.4193529
+      ],
+      [
+       9.8596305,
+       46.4195308
+      ],
+      [
+       9.8597405,
+       46.4196634
+      ],
+      [
+       9.8599046,
+       46.4198399
+      ],
+      [
+       9.8601726,
+       46.4200142
+      ],
+      [
+       9.8605045,
+       46.4201601
+      ],
+      [
+       9.8608347,
+       46.4202701
+      ],
+      [
+       9.8611658,
+       46.420398
+      ],
+      [
+       9.8614339,
+       46.4205723
+      ],
+      [
+       9.8615999,
+       46.4207937
+      ],
+      [
+       9.861779,
+       46.4210149
+      ],
+      [
+       9.8618263,
+       46.421104
+      ],
+      [
+       9.861822,
+       46.421104
+      ],
+      [
+       9.861698,
+       46.4212416
+      ],
+      [
+       9.861604,
+       46.4214686
+      ],
+      [
+       9.8615941,
+       46.4218288
+      ],
+      [
+       9.8616362,
+       46.4221879
+      ],
+      [
+       9.8618433,
+       46.4224535
+      ],
+      [
+       9.8619503,
+       46.4228112
+      ],
+      [
+       9.8618714,
+       46.4230829
+      ],
+      [
+       9.8618404,
+       46.4232636
+      ],
+      [
+       9.8618345,
+       46.4237137
+      ],
+      [
+       9.8618806,
+       46.4241627
+      ],
+      [
+       9.8620637,
+       46.4244738
+      ],
+      [
+       9.8623217,
+       46.4244233
+      ],
+      [
+       9.8624267,
+       46.424151
+      ],
+      [
+       9.8624456,
+       46.4237006
+      ],
+      [
+       9.8623735,
+       46.4232522
+      ],
+      [
+       9.8623144,
+       46.4228034
+      ],
+      [
+       9.8623073,
+       46.4223536
+      ],
+      [
+       9.8623132,
+       46.4219035
+      ],
+      [
+       9.8622801,
+       46.4214542
+      ],
+      [
+       9.8622461,
+       46.4212749
+      ],
+      [
+       9.86213,
+       46.4210074
+      ],
+      [
+       9.8617979,
+       46.4205645
+      ],
+      [
+       9.8616208,
+       46.4203883
+      ],
+      [
+       9.8613926,
+       46.4202311
+      ],
+      [
+       9.8610875,
+       46.4201027
+      ],
+      [
+       9.8607565,
+       46.4199747
+      ],
+      [
+       9.8603608,
+       46.4198572
+      ],
+      [
+       9.8600286,
+       46.4197023
+      ],
+      [
+       9.8597995,
+       46.4195272
+      ],
+      [
+       9.8597135,
+       46.4193489
+      ],
+      [
+       9.8596764,
+       46.4188098
+      ],
+      [
+       9.8596563,
+       46.4183602
+      ],
+      [
+       9.8594873,
+       46.4183638
+      ],
+      [
+       9.8595315,
+       46.4193529
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "klasse": "unsicher",
+    "name": "Frischer Schutt des Bachs aus dem Vallun dal Murtel auf der Wiese bis an die Ablagerung (2022 schmaler Bach): Murgang nach dem Sturz oder umgelagerter Sturzschutt?",
+    "autor": "Claude",
+    "erstellt": "2026-12-11T05:00:00Z",
+    "flaeche_m2": 17276,
+    "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       9.8487954,
+       46.4116051
+      ],
+      [
+       9.8488332,
+       46.4117149
+      ],
+      [
+       9.8490644,
+       46.411647
+      ],
+      [
+       9.849322,
+       46.4115875
+      ],
+      [
+       9.8495792,
+       46.411519
+      ],
+      [
+       9.8499672,
+       46.4114658
+      ],
+      [
+       9.8504872,
+       46.4114547
+      ],
+      [
+       9.8510064,
+       46.4114257
+      ],
+      [
+       9.8515271,
+       46.4114326
+      ],
+      [
+       9.8520471,
+       46.4114215
+      ],
+      [
+       9.8530886,
+       46.4114353
+      ],
+      [
+       9.853479,
+       46.411436
+      ],
+      [
+       9.8537658,
+       46.4114479
+      ],
+      [
+       9.853921,
+       46.4114266
+      ],
+      [
+       9.8539686,
+       46.4113266
+      ],
+      [
+       9.853991,
+       46.4112451
+      ],
+      [
+       9.8538594,
+       46.4112119
+      ],
+      [
+       9.8535994,
+       46.4112175
+      ],
+      [
+       9.8534021,
+       46.4111677
+      ],
+      [
+       9.8532698,
+       46.4108285
+      ],
+      [
+       9.8530602,
+       46.4107969
+      ],
+      [
+       9.8528006,
+       46.4108115
+      ],
+      [
+       9.8525387,
+       46.4107721
+      ],
+      [
+       9.8523412,
+       46.4107223
+      ],
+      [
+       9.8520809,
+       46.4107188
+      ],
+      [
+       9.8518229,
+       46.4107693
+      ],
+      [
+       9.8516327,
+       46.4108813
+      ],
+      [
+       9.8515086,
+       46.411019
+      ],
+      [
+       9.8512515,
+       46.4110874
+      ],
+      [
+       9.850994,
+       46.4111469
+      ],
+      [
+       9.8507355,
+       46.4111884
+      ],
+      [
+       9.849958,
+       46.411259
+      ],
+      [
+       9.8495696,
+       46.4113032
+      ],
+      [
+       9.8493108,
+       46.4113357
+      ],
+      [
+       9.8490528,
+       46.4113862
+      ],
+      [
+       9.848828,
+       46.4114035
+      ],
+      [
+       9.8487954,
+       46.4116051
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "klasse": "unsicher",
     "name": "Eis der Gletscherzunge mit Schuttresten (Schutt kann mit dem Eis gewandert sein)",
     "autor": "Claude",
-    "erstellt": "2026-12-10T18:00:00Z",
+    "erstellt": "2026-12-11T05:00:00Z",
     "flaeche_m2": 14457,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
@@ -1884,135 +2256,9 @@
    "type": "Feature",
    "properties": {
     "klasse": "unsicher",
-    "name": "Neues Kiesbett vor der Sturzfront, 2022 Wiese: vom Bach verfrachteter Sturzschutt?",
-    "autor": "Claude",
-    "erstellt": "2026-12-10T18:00:00Z",
-    "flaeche_m2": 8157,
-    "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       9.8594873,
-       46.4183638
-      ],
-      [
-       9.8595315,
-       46.4193529
-      ],
-      [
-       9.8596305,
-       46.4195308
-      ],
-      [
-       9.8597405,
-       46.4196634
-      ],
-      [
-       9.8599046,
-       46.4198399
-      ],
-      [
-       9.8601726,
-       46.4200142
-      ],
-      [
-       9.8605045,
-       46.4201601
-      ],
-      [
-       9.8608347,
-       46.4202701
-      ],
-      [
-       9.8611658,
-       46.420398
-      ],
-      [
-       9.8614339,
-       46.4205723
-      ],
-      [
-       9.8615999,
-       46.4207937
-      ],
-      [
-       9.861779,
-       46.4210149
-      ],
-      [
-       9.861921,
-       46.4212818
-      ],
-      [
-       9.8622461,
-       46.4212749
-      ],
-      [
-       9.86213,
-       46.4210074
-      ],
-      [
-       9.8617979,
-       46.4205645
-      ],
-      [
-       9.8616208,
-       46.4203883
-      ],
-      [
-       9.8613926,
-       46.4202311
-      ],
-      [
-       9.8610875,
-       46.4201027
-      ],
-      [
-       9.8607565,
-       46.4199747
-      ],
-      [
-       9.8603608,
-       46.4198572
-      ],
-      [
-       9.8600286,
-       46.4197023
-      ],
-      [
-       9.8597995,
-       46.4195272
-      ],
-      [
-       9.8597135,
-       46.4193489
-      ],
-      [
-       9.8596764,
-       46.4188098
-      ],
-      [
-       9.8596563,
-       46.4183602
-      ],
-      [
-       9.8594873,
-       46.4183638
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "klasse": "unsicher",
     "name": "Glatte Fläche am Felskopf: im Juni 2024 Schneeflecken, 2025 glatt wie die Ablagerung",
     "autor": "Claude",
-    "erstellt": "2026-12-10T18:00:00Z",
+    "erstellt": "2026-12-11T05:00:00Z",
     "flaeche_m2": 5541,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, Rapid Mapping 07.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },

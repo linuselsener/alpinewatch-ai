@@ -140,8 +140,9 @@ Val Roseg anzuschauen (es gibt noch keine).
   Tschiervagletschers, im Gletschervorfeld und im Talboden des Val Roseg.
 - **Nicht** dazu: der Gletscherrückgang zwischen 2022 und 2025 (blankes Eis, das zu Moräne wird), das Kiesbett des
   Bachs, wo es schon 2022 Kies war, Schneeflecken und Schatten.
-- **Unsicher:** Stellen, an denen man Sturzschutt nicht von alter Moräne oder Bachkies unterscheiden kann, und
-  Schutt auf dem Gletscher, der seit dem Sturz mit dem Eis gewandert sein kann.
+- **Unsicher:** Stellen, an denen man Sturzschutt nicht von alter Moräne oder Bachkies unterscheiden kann, Schutt
+  auf dem Gletscher, der seit dem Sturz mit dem Eis gewandert sein kann, und frisches Kies- oder Schuttbett von Bächen,
+  wo 2022 Wiese war (vom Bach verfrachteter Sturzschutt oder ein eigener Murgang).
 - **Untersuchungsgebiet:** Polygon entlang Gletschervorfeld und Talboden, von der Zunge des Tschiervagletschers bis
   ans nördliche Ende der Sturzbahn, 8.16 km² (Eckpunkte in `pipeline/build_weitere_faelle.py`). Festgelegt, bevor eine
   Methode auf diesen Fall angewendet wurde.
@@ -153,12 +154,15 @@ Datei: `roseg_referenz.geojson`. Im Viewer (`?fall=roseg`) ist sie als Entwurf g
 - **Entwurf** (10.12.2026): von Claude (KI-Assistent) aus SWISSIMAGE 2022 und 2025 digitalisiert, das Rapid-Mapping-Bild
   vom 07.06.2024 als Hilfe für den Rand der Ablagerung, ohne Methodenergebnisse (auf Val Roseg ist noch keine Methode
   gelaufen), 165.7 ha Ablagerung, 22.4 ha unsicher.
-- **Entwurf 2** (10.12.2026): von Claude genauer neu gezeichnet, in Kacheln von 450 m bei 0.5 m pro Pixel, alle Ränder
-  bei 0.15 bis 0.33 m pro Pixel nachgeprüft, das Rapid-Mapping-Bild vom 07.06.2024 wieder als Hilfe, wieder ohne
-  Methodenergebnisse. 139.2 ha Ablagerung, 26.5 ha unsicher. Grösste Änderungen: die Innenflanken der Seitenmoränen
-  sind nicht mehr Ablagerung (die südwestliche ist jetzt unsicher), der Westrand im Talboden liegt bis 60 m weiter
-  östlich am stehenden Wald, der Ostrand 15 bis 50 m weiter östlich, und das neue Kiesbett vor der Front ist nur noch
-  dort unsicher, wo 2022 Wiese war.
+- **Entwurf 2** (10./11.12.2026): von Claude genauer neu gezeichnet, in Kacheln von 450 m bei 0.5 m pro Pixel, alle
+  Ränder bei 0.15 bis 0.33 m pro Pixel nachgeprüft, das Rapid-Mapping-Bild vom 07.06.2024 wieder als Hilfe, wieder
+  ohne Methodenergebnisse. Grösste Änderungen: die Innenflanken der Seitenmoränen sind nicht mehr Ablagerung (die
+  südwestliche ist jetzt unsicher), der Westrand im Talboden liegt bis 60 m weiter östlich am stehenden Wald, der
+  Ostrand 15 bis 50 m weiter östlich, und das neue Kiesbett vor der Front ist nur noch dort unsicher, wo 2022 Wiese
+  war. Danach das ganze Gebiet zur Kontrolle nochmals in 800-m-Kacheln abgesucht (eine Liste der Stellen, die 2022
+  grün und 2025 grau sind, diente nur als Suchhilfe) und zwei fehlende Stellen als unsicher ergänzt: frischer Schutt
+  des Bachs aus dem Vallun dal Murtel auf der Wiese bis an die Ablagerung und neues Kiesbett auf der Wiese 200 bis
+  550 m vor der Sturzfront. 139.2 ha Ablagerung, 29.8 ha unsicher.
 
 # Fall 5: Val Lavizzara (TI), Murgänge vom 30.06.2024
 
