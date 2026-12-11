@@ -4693,45 +4693,7 @@
     "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
     "autor": "Claude",
     "erstellt": "2026-12-10T22:00:00Z",
-    "flaeche_m2": 20,
-    "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       8.6642007,
-       46.3855758
-      ],
-      [
-       8.6641928,
-       46.3856118
-      ],
-      [
-       8.6640771,
-       46.385667
-      ],
-      [
-       8.6642444,
-       46.3856112
-      ],
-      [
-       8.6642007,
-       46.3855758
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "klasse": "ablagerung",
-    "name": "Hochwasserschutt Maggia von Prato bis zur Mündung des Riale Valle di Prato (2021 Ufergehölz, Wiese, Waldrand)",
-    "autor": "Claude",
-    "erstellt": "2026-12-10T22:00:00Z",
-    "flaeche_m2": 19524,
+    "flaeche_m2": 19544,
     "quelle": "SWISSIMAGE 2021/2024 © swisstopo, Rapid Mapping 30.06.2024 als Hilfe, aus den Orthofotos digitalisiert"
    },
    "geometry": {
