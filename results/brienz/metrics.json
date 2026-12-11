@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "fall": "brienz",
+    "titel": "Brienz/Brinzauls 2023",
+    "prozess": "Schuttstrom aus der «Insel», 15./16.06.2023",
+    "bilder": "SWISSIMAGE 2022 / SWISSIMAGE 2025",
+    "raster_m": 2.0,
+    "bewertete_flaeche_km2": 1.88778,
+    "referenz_ha": 21.5928,
+    "unsicher_ha": 6.972,
+    "merkmale": [
+      "L_vorher",
+      "a_vorher",
+      "b_vorher",
+      "L_nachher",
+      "a_nachher",
+      "b_nachher",
+      "dL",
+      "da",
+      "db",
+      "farbaenderung",
+      "textur_nachher",
+      "neigung_vorher"
+    ],
+    "schwelle": 0.5,
+    "pixel_pro_ereignis": 150000,
+    "otsu_schwelle": 1.949,
+    "median_merkmale_ablagerung_rest": {
+      "brienz": {
+        "L_vorher": [
+          2.37,
+          -0.25
+        ],
+        "a_vorher": [
+          1.77,
+          0.28
+        ],
+        "b_vorher": [
+          -1.56,
+          -0.26
+        ],
+        "L_nachher": [
+          2.51,
+          -0.22
+        ],
+        "a_nachher": [
+          1.37,
+          0.25
+        ],
+        "b_nachher": [
+          -1.65,
+          -0.22
+        ],
+        "dL": [
+          0.25,
+          0.0
+        ],
+        "da": [
+          -0.4,
+          -0.1
+        ],
+        "db": [
+          -0.08,
+          0.08
+        ],
+        "farbaenderung": [
+          0.73,
+          0.47
+        ],
+        "textur_nachher": [
+          0.04,
+          0.12
+        ],
+        "neigung_vorher": [
+          34.18,
+          48.48
+        ]
+      },
+      "blatten": {
+        "L_vorher": [
+          -0.62,
+          0.03
+        ],
+        "a_vorher": [
+          -2.36,
+          -0.02
+        ],
+        "b_vorher": [
+          1.63,
+          0.09
+        ],
+        "L_nachher": [
+          0.47,
+          -0.05
+        ],
+        "a_nachher": [
+          -0.43,
+          0.0
+        ],
+        "b_nachher": [
+          0.82,
+          -0.07
+        ],
+        "dL": [
+          1.0,
+          -0.01
+        ],
+        "da": [
+          2.09,
+          -0.25
+        ],
+        "db": [
+          -0.92,
+          -0.09
+        ],
+        "farbaenderung": [
+          2.8,
+          1.33
+        ],
+        "textur_nachher": [
+          0.03,
+          0.05
+        ],
+        "neigung_vorher": [
+          27.7,
+          37.44
+        ]
+      },
+      "fontana": {
+        "L_vorher": [
+          0.13,
+          0.47
+        ],
+        "a_vorher": [
+          0.35,
+          -0.3
+        ],
+        "b_vorher": [
+          -0.55,
+          0.11
+        ],
+        "L_nachher": [
+          2.13,
+          0.08
+        ],
+        "a_nachher": [
+          0.63,
+          -0.07
+        ],
+        "b_nachher": [
+          -0.48,
+          -0.13
+        ],
+        "dL": [
+          1.79,
+          -0.37
+        ],
+        "da": [
+          0.19,
+          0.27
+        ],
+        "db": [
+          0.11,
+          -0.16
+        ],
+        "farbaenderung": [
+          2.29,
+          1.39
+        ],
+        "textur_nachher": [
+          0.1,
+          0.11
+        ],
+        "neigung_vorher": [
+          37.52,
+          47.42
+        ]
+      }
+    }
+  },
+  "methoden": {
+    "ml_beide": {
+      "label": "ML aus Blatten + Fontana",
+      "scores": {
+        "tp_m2": 195156.0,
+        "fp_m2": 273328.0,
+        "fn_m2": 20772.0,
+        "tn_m2": 1398524.0,
+        "iou": 0.3989,
+        "precision": 0.4166,
+        "recall": 0.9038,
+        "f1": 0.5703,
+        "area_ref_m2": 215928.0,
+        "area_det_m2": 468484.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.12750546478455782,
+        "recall_vorher_gruen": 0.5487432805462734,
+        "recall_vorher_nicht_gruen": 0.9556890804475678,
+        "treffer_vorher_hell_kahl_anteil": 0.856094611490295,
+        "fehlalarm_ha": 27.332800000000002,
+        "fehlalarm_vorher_gruen_anteil": 0.05313762219750629,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.8411432418193526,
+        "fehlalarm_flach_anteil": 0.026298074108763097,
+        "farbaenderung_median": {
+          "treffer": 0.7,
+          "verpasst": 4.27,
+          "fehlalarm": 0.55
+        }
+      }
+    },
+    "ml_blatten": {
+      "label": "ML nur aus Blatten",
+      "scores": {
+        "tp_m2": 0.0,
+        "fp_m2": 51344.0,
+        "fn_m2": 215928.0,
+        "tn_m2": 1620508.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "area_ref_m2": 215928.0,
+        "area_det_m2": 51344.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.12750546478455782,
+        "recall_vorher_gruen": 0.0,
+        "recall_vorher_nicht_gruen": 0.0,
+        "treffer_vorher_hell_kahl_anteil": 0.0,
+        "fehlalarm_ha": 5.1344,
+        "fehlalarm_vorher_gruen_anteil": 0.4164069803677158,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.0013244001246494235,
+        "fehlalarm_flach_anteil": 0.10517295107510127,
+        "farbaenderung_median": {
+          "treffer": null,
+          "verpasst": 0.73,
+          "fehlalarm": 1.05
+        }
+      }
+    },
+    "ml_fontana": {
+      "label": "ML nur aus Fontana",
+      "scores": {
+        "tp_m2": 209400.0,
+        "fp_m2": 260412.0,
+        "fn_m2": 6528.0,
+        "tn_m2": 1411440.0,
+        "iou": 0.4396,
+        "precision": 0.4457,
+        "recall": 0.9698,
+        "f1": 0.6107,
+        "area_ref_m2": 215928.0,
+        "area_det_m2": 469812.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.12750546478455782,
+        "recall_vorher_gruen": 0.8746186255993026,
+        "recall_vorher_nicht_gruen": 0.9836726894413894,
+        "treffer_vorher_hell_kahl_anteil": 0.8130850047755492,
+        "fehlalarm_ha": 26.0412,
+        "fehlalarm_vorher_gruen_anteil": 0.0030106139502019875,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.97056971260925,
+        "fehlalarm_flach_anteil": 0.014791945071655684,
+        "farbaenderung_median": {
+          "treffer": 0.72,
+          "verpasst": 3.27,
+          "fehlalarm": 0.52
+        }
+      }
+    },
+    "ortho_change": {
+      "label": "Farbänderung (Otsu), ohne Training",
+      "scores": {
+        "tp_m2": 53140.0,
+        "fp_m2": 27556.0,
+        "fn_m2": 162788.0,
+        "tn_m2": 1644296.0,
+        "iou": 0.2182,
+        "precision": 0.6585,
+        "recall": 0.2461,
+        "f1": 0.3583,
+        "area_ref_m2": 215928.0,
+        "area_det_m2": 80696.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.12750546478455782,
+        "recall_vorher_gruen": 1.0,
+        "recall_vorher_nicht_gruen": 0.13592645279092974,
+        "treffer_vorher_hell_kahl_anteil": 0.17967632668423034,
+        "fehlalarm_ha": 2.7556000000000003,
+        "fehlalarm_vorher_gruen_anteil": 0.19698069385977646,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.5542168674698795,
+        "fehlalarm_flach_anteil": 0.24778632602699957,
+        "farbaenderung_median": {
+          "treffer": 3.97,
+          "verpasst": 0.65,
+          "fehlalarm": 2.61
+        }
+      }
+    }
+  }
+}

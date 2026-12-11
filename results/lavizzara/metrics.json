@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "fall": "lavizzara",
+    "titel": "Val Lavizzara 2024",
+    "prozess": "Murgänge und Hochwasser, 30.06.2024",
+    "bilder": "SWISSIMAGE 2021 / SWISSIMAGE 2024",
+    "raster_m": 2.0,
+    "bewertete_flaeche_km2": 6.775204,
+    "referenz_ha": 35.0124,
+    "unsicher_ha": 12.6372,
+    "merkmale": [
+      "L_vorher",
+      "a_vorher",
+      "b_vorher",
+      "L_nachher",
+      "a_nachher",
+      "b_nachher",
+      "dL",
+      "da",
+      "db",
+      "farbaenderung",
+      "textur_nachher",
+      "neigung_vorher"
+    ],
+    "schwelle": 0.5,
+    "pixel_pro_ereignis": 150000,
+    "otsu_schwelle": 1.276,
+    "median_merkmale_ablagerung_rest": {
+      "lavizzara": {
+        "L_vorher": [
+          0.12,
+          0.06
+        ],
+        "a_vorher": [
+          -0.19,
+          -0.43
+        ],
+        "b_vorher": [
+          -0.08,
+          0.08
+        ],
+        "L_nachher": [
+          1.47,
+          -0.04
+        ],
+        "a_nachher": [
+          0.65,
+          -0.29
+        ],
+        "b_nachher": [
+          -0.51,
+          0.06
+        ],
+        "dL": [
+          1.24,
+          -0.06
+        ],
+        "da": [
+          0.72,
+          0.13
+        ],
+        "db": [
+          -0.36,
+          -0.05
+        ],
+        "farbaenderung": [
+          1.79,
+          0.48
+        ],
+        "textur_nachher": [
+          0.15,
+          0.09
+        ],
+        "neigung_vorher": [
+          42.46,
+          48.3
+        ]
+      },
+      "blatten": {
+        "L_vorher": [
+          -0.62,
+          0.03
+        ],
+        "a_vorher": [
+          -2.36,
+          -0.02
+        ],
+        "b_vorher": [
+          1.63,
+          0.09
+        ],
+        "L_nachher": [
+          0.47,
+          -0.05
+        ],
+        "a_nachher": [
+          -0.43,
+          0.0
+        ],
+        "b_nachher": [
+          0.82,
+          -0.07
+        ],
+        "dL": [
+          1.0,
+          -0.01
+        ],
+        "da": [
+          2.09,
+          -0.25
+        ],
+        "db": [
+          -0.92,
+          -0.09
+        ],
+        "farbaenderung": [
+          2.8,
+          1.33
+        ],
+        "textur_nachher": [
+          0.03,
+          0.05
+        ],
+        "neigung_vorher": [
+          27.7,
+          37.44
+        ]
+      },
+      "fontana": {
+        "L_vorher": [
+          0.13,
+          0.47
+        ],
+        "a_vorher": [
+          0.35,
+          -0.3
+        ],
+        "b_vorher": [
+          -0.55,
+          0.11
+        ],
+        "L_nachher": [
+          2.13,
+          0.08
+        ],
+        "a_nachher": [
+          0.63,
+          -0.07
+        ],
+        "b_nachher": [
+          -0.48,
+          -0.13
+        ],
+        "dL": [
+          1.79,
+          -0.37
+        ],
+        "da": [
+          0.19,
+          0.27
+        ],
+        "db": [
+          0.11,
+          -0.16
+        ],
+        "farbaenderung": [
+          2.29,
+          1.39
+        ],
+        "textur_nachher": [
+          0.1,
+          0.11
+        ],
+        "neigung_vorher": [
+          37.52,
+          47.42
+        ]
+      }
+    }
+  },
+  "methoden": {
+    "ml_beide": {
+      "label": "ML aus Blatten + Fontana",
+      "scores": {
+        "tp_m2": 225532.0,
+        "fp_m2": 120748.0,
+        "fn_m2": 124592.0,
+        "tn_m2": 6304332.0,
+        "iou": 0.479,
+        "precision": 0.6513,
+        "recall": 0.6441,
+        "f1": 0.6477,
+        "area_ref_m2": 350124.0,
+        "area_det_m2": 346280.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.3050576367229896,
+        "recall_vorher_gruen": 0.6958654782413303,
+        "recall_vorher_nicht_gruen": 0.6214470071840734,
+        "treffer_vorher_hell_kahl_anteil": 0.11304825922707198,
+        "fehlalarm_ha": 12.0748,
+        "fehlalarm_vorher_gruen_anteil": 0.5720674462516977,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.2631265114121973,
+        "fehlalarm_flach_anteil": 0.4101765660714877,
+        "farbaenderung_median": {
+          "treffer": 2.01,
+          "verpasst": 1.07,
+          "fehlalarm": 1.63
+        }
+      }
+    },
+    "ml_blatten": {
+      "label": "ML nur aus Blatten",
+      "scores": {
+        "tp_m2": 1940.0,
+        "fp_m2": 87080.0,
+        "fn_m2": 348184.0,
+        "tn_m2": 6338000.0,
+        "iou": 0.0044,
+        "precision": 0.0218,
+        "recall": 0.0055,
+        "f1": 0.0088,
+        "area_ref_m2": 350124.0,
+        "area_det_m2": 89020.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.3050576367229896,
+        "recall_vorher_gruen": 0.011272563852894914,
+        "recall_vorher_nicht_gruen": 0.003024873004652386,
+        "treffer_vorher_hell_kahl_anteil": 0.0,
+        "fehlalarm_ha": 8.708,
+        "fehlalarm_vorher_gruen_anteil": 0.7141019751952228,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.0033532384014699126,
+        "fehlalarm_flach_anteil": 0.46371152962792833,
+        "farbaenderung_median": {
+          "treffer": 2.35,
+          "verpasst": 1.79,
+          "fehlalarm": 1.54
+        }
+      }
+    },
+    "ml_fontana": {
+      "label": "ML nur aus Fontana",
+      "scores": {
+        "tp_m2": 204104.0,
+        "fp_m2": 73604.0,
+        "fn_m2": 146020.0,
+        "tn_m2": 6351476.0,
+        "iou": 0.4817,
+        "precision": 0.735,
+        "recall": 0.5829,
+        "f1": 0.6502,
+        "area_ref_m2": 350124.0,
+        "area_det_m2": 277708.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.3050576367229896,
+        "recall_vorher_gruen": 0.5752003595236312,
+        "recall_vorher_nicht_gruen": 0.5863486166137862,
+        "treffer_vorher_hell_kahl_anteil": 0.12640614588641086,
+        "fehlalarm_ha": 7.3604,
+        "fehlalarm_vorher_gruen_anteil": 0.1861855333949242,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.6511059181566219,
+        "fehlalarm_flach_anteil": 0.3944350850497256,
+        "farbaenderung_median": {
+          "treffer": 2.01,
+          "verpasst": 1.19,
+          "fehlalarm": 0.72
+        }
+      }
+    },
+    "ortho_change": {
+      "label": "Farbänderung (Otsu), ohne Training",
+      "scores": {
+        "tp_m2": 247356.0,
+        "fp_m2": 826636.0,
+        "fn_m2": 102768.0,
+        "tn_m2": 5598444.0,
+        "iou": 0.2102,
+        "precision": 0.2303,
+        "recall": 0.7065,
+        "f1": 0.3474,
+        "area_ref_m2": 350124.0,
+        "area_det_m2": 1073992.0
+      },
+      "diagnose": {
+        "referenz_vorher_gruen_anteil": 0.3050576367229896,
+        "recall_vorher_gruen": 0.8507602426784511,
+        "recall_vorher_nicht_gruen": 0.6431471830870145,
+        "treffer_vorher_hell_kahl_anteil": 0.06141755203027216,
+        "fehlalarm_ha": 82.6636,
+        "fehlalarm_vorher_gruen_anteil": 0.5385248162431833,
+        "fehlalarm_vorher_hell_kahl_anteil": 0.030693074097910084,
+        "fehlalarm_flach_anteil": 0.22867622508576932,
+        "farbaenderung_median": {
+          "treffer": 2.05,
+          "verpasst": 0.87,
+          "fehlalarm": 2.01
+        }
+      }
+    }
+  }
+}
