@@ -152,7 +152,7 @@ export const CASES: Record<CaseId, Case> = {
     observations: [],
     aoi: { label: 'Untersuchungsgebiet', note: '8.16 km², gelb: Gletschervorfeld und Talboden bis ans Ende der Sturzbahn' },
     ref: {
-      store: 'alpinewatch.referenz.roseg.v2', // v1 held an empty list saved before the draft existed
+      store: 'alpinewatch.referenz.roseg.v3', // v1 empty list; v2 first draft (replaced by the redrawn draft 2)
       file: 'roseg_referenz.geojson',
       quelle: 'SWISSIMAGE 2022/2025 © swisstopo, gezeichnet im AlpineWatch-Viewer',
       eventHint: 'Fels- und Eisschutt des Sturzes vom 14.04.2024',
@@ -180,7 +180,7 @@ export const CASES: Record<CaseId, Case> = {
     observations: [],
     aoi: { label: 'Untersuchungsgebiet Talboden', note: '6.90 km², gelb: Talboden, den swisstopo am 30.06.2024 beflogen hat' },
     ref: {
-      store: 'alpinewatch.referenz.lavizzara.v2', // v1 held an empty list saved before the draft existed
+      store: 'alpinewatch.referenz.lavizzara.v3', // v1 empty list saved before the draft existed; v2 first draft (replaced by the redrawn draft 2)
       file: 'lavizzara_referenz.geojson',
       quelle: 'SWISSIMAGE 2021/2024 © swisstopo, gezeichnet im AlpineWatch-Viewer',
       eventHint: 'frischer Schutt der Murgänge vom 30.06.2024',
@@ -213,7 +213,7 @@ export const CASES: Record<CaseId, Case> = {
     observations: [],
     aoi: { label: 'Untersuchungsgebiet', note: '1.96 km², gelb: vom alten Schulhaus bis über die ganze «Insel», mit dem alten Schutt daneben' },
     ref: {
-      store: 'alpinewatch.referenz.brienz.v1',
+      store: 'alpinewatch.referenz.brienz.v2', // v1 first draft (replaced by the redrawn draft 2)
       file: 'brienz_referenz.geojson',
       quelle: 'SWISSIMAGE 2022/2025 © swisstopo, gezeichnet im AlpineWatch-Viewer',
       eventHint: 'Schutt des Schuttstroms vom 15./16.06.2023',
