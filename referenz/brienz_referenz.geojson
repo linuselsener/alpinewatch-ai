@@ -8,8 +8,8 @@
     "klasse": "ablagerung",
     "name": "Schuttstrom vom 15./16.06.2023: frischer Blockschutt auf der alten Schutthalde, östlich davon feinerer frischer Schutt bis an den Waldrand, unten die Zunge über Wald, Wiese und Strasse",
     "autor": "Claude",
-    "erstellt": "2026-12-11T02:00:00Z",
-    "flaeche_m2": 215294,
+    "erstellt": "2026-12-11T05:30:00Z",
+    "flaeche_m2": 215798,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, aus den Orthofotos digitalisiert"
    },
    "geometry": {
@@ -329,8 +329,40 @@
        46.6715629
       ],
       [
-       9.5925014,
-       46.6721666
+       9.5925106,
+       46.6720431
+      ],
+      [
+       9.5924946,
+       46.6716673
+      ],
+      [
+       9.5924178,
+       46.6717093
+      ],
+      [
+       9.5923423,
+       46.6717827
+      ],
+      [
+       9.5923067,
+       46.6718734
+      ],
+      [
+       9.5923233,
+       46.671963
+      ],
+      [
+       9.5923919,
+       46.6720427
+      ],
+      [
+       9.5924728,
+       46.6721042
+      ],
+      [
+       9.5925062,
+       46.672104
       ],
       [
        9.5924914,
@@ -494,7 +526,7 @@
     "klasse": "unsicher",
     "name": "Oberer Rand unter dem Wald: glatte, weitergerutschte Fläche ohne frische Blöcke und westlich davon eine frisch freigelegte, bläuliche Fläche mit Rissen (abgeglitten oder abgelagert?)",
     "autor": "Claude",
-    "erstellt": "2026-12-11T02:00:00Z",
+    "erstellt": "2026-12-11T05:30:00Z",
     "flaeche_m2": 41640,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, aus den Orthofotos digitalisiert"
    },
@@ -728,7 +760,7 @@
     "klasse": "unsicher",
     "name": "Westrand neben dem Blockschutt: gelbe Feinanteile und Streifen, deren Büsche und Bäume von 2022 weg sind (Feinmaterial des Schuttstroms oder umgelagerte alte Halde?)",
     "autor": "Claude",
-    "erstellt": "2026-12-11T02:00:00Z",
+    "erstellt": "2026-12-11T05:30:00Z",
     "flaeche_m2": 26877,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, aus den Orthofotos digitalisiert"
    },
@@ -930,7 +962,7 @@
     "klasse": "unsicher",
     "name": "Helle Feinmaterial- oder Kiesfläche westlich der Zunge (Schutt oder Bauplatz?)",
     "autor": "Claude",
-    "erstellt": "2026-12-11T02:00:00Z",
+    "erstellt": "2026-12-11T05:30:00Z",
     "flaeche_m2": 1212,
     "quelle": "SWISSIMAGE 2022/2025 © swisstopo, aus den Orthofotos digitalisiert"
    },

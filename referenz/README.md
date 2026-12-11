@@ -233,8 +233,9 @@ Datei: `brienz_referenz.geojson`. Im Viewer (`?fall=brienz`) ist sie als Entwurf
 - **Entwurf 2** (11.12.2026): von Claude genauer neu gezeichnet, an Ausschnitten mit 3 bis 6 Pixeln pro Meter und
   5- bis 10-m-Gitter; als Lesehilfe Blockigkeit, Blau- und Gelbton und Pflanzenanteil in 2.5-m-Zellen für beide Jahre
   und eine Phasenkorrelation 2022 gegen 2025 in Fenstern von 32 bis 48 m (gleiches Muster = unverändert, verschobenes
-  Muster = alter Schutt weitergerutscht, kein Muster = neue Oberfläche); wieder ohne Methodenergebnisse. 21.5 ha
-  Ablagerung, 7.0 ha unsicher. Grösste Änderungen: Der Blockschutt reicht oben bis etwa N 1171795 (der erste Entwurf
+  Muster = alter Schutt weitergerutscht, kein Muster = neue Oberfläche); wieder ohne Methodenergebnisse; danach das
+  ganze Gebiet zur Kontrolle nochmals in 500-m-Kacheln abgesucht (nur ein kleiner Überlauf von 10 bis 15 m am
+  Westrand der Zunge kam dazu). 21.6 ha Ablagerung, 7.0 ha unsicher. Grösste Änderungen: Der Blockschutt reicht oben bis etwa N 1171795 (der erste Entwurf
   hatte dort ein 90 m breites Stück abgeschnitten), die unveränderte Fläche in der Nordostecke ist nicht mehr dabei,
   der Westrand liegt unterhalb N 1171340 10 bis 15 m weiter westlich; das Westband ist nur noch dort unsicher, wo
   gelbe Feinanteile liegen oder die Büsche von 2022 fehlen (der Rest ist alter Schutt, der rund 7 m weitergerutscht
