@@ -240,3 +240,33 @@ Datei: `brienz_referenz.geojson`. Im Viewer (`?fall=brienz`) ist sie als Entwurf
   der Westrand liegt unterhalb N 1171340 10 bis 15 m weiter westlich; das Westband ist nur noch dort unsicher, wo
   gelbe Feinanteile liegen oder die Büsche von 2022 fehlen (der Rest ist alter Schutt, der rund 7 m weitergerutscht
   ist), und die glatte Zone oben reicht bis an den Waldrand von 2022. Regeltext präzisiert, bevor eine Methode lief.
+
+# Fall 7: Illgraben (VS), Murgänge 2020 bis 2023
+
+Ein Fall mit neuem Schutt auf altem Schutt: Im Illgraben bei Leuk/Susten gehen jedes Jahr mehrere Murgänge ab (die
+WSL misst sie an ihrer Beobachtungsstation). Jeder Murgang legt frischen Schutt auf den Schutt der früheren. Mit diesem
+Fall lässt sich prüfen, ob eine Methode frischen von altem Schutt trennen kann. Auch hier die Referenz ohne
+Methodenergebnisse zeichnen.
+
+- **Vorher / nachher:** SWISSIMAGE 2020 / SWISSIMAGE 2023. Zwischen den beiden Flügen liegen mehrere Murgänge; welcher
+  wie viel abgelagert hat, lässt sich aus den Bildern nicht trennen. Im Bild 2023 ist der untere Teil (bis etwa
+  N 1127700) belaubt, der obere im Vorfrühling aufgenommen.
+- **Ablagerung** ist das Murgangbett von 2023 zwischen seinen Ufern: frischer, grau-bläulicher Kies und Blöcke, neue
+  Loben und Stellen, an denen das Bett seit 2020 über den Waldrand hinaus breiter geworden ist. Mehrere Murgänge pro
+  Jahr arbeiten das ganze Bett um, deshalb zählt das ganze Bett von 2023, auch wo es 2020 schon Schutt war.
+- **Nicht** dazu: Ufer, alte Seitenloben und Terrassen ausserhalb des Betts von 2023, Wege und Sperren (deren
+  Schatten zählen zum Bett).
+- **Unsicher:** ein dunkler, nass wirkender Streifen im Bett 2023 unterhalb der Brücke bei Susten und eine alte, helle
+  Seitenlobe westlich des Betts bei N 1126870, die 2023 grauer ist.
+- **Untersuchungsgebiet:** das Murganggerinne über den Schuttkegel, vom Kegelhals (N 1126500) bis vor die Strasse an
+  der Rhone (N 1128800), Mittellinie von Hand aus SWISSIMAGE 2023 abgelesen, je 80 m beidseits, 0.39 km². Eine erste
+  Mittellinie aus einer groben Übersicht lag bis 150 m neben dem Gerinne und wurde ersetzt, bevor eine Methode lief.
+
+Datei: `illgraben_referenz.geojson`. Im Viewer (`?fall=illgraben`) ist sie als Entwurf geladen und kann dort korrigiert werden.
+
+## Versionen der Referenz Illgraben
+
+- **Entwurf** (16.12.2026): von Claude (KI-Assistent) aus SWISSIMAGE 2020 und 2023 digitalisiert, an Ausschnitten mit
+  2 bis 3 Pixeln pro Meter und 10- bis 20-m-Gitter, ohne Methodenergebnisse und bewusst ohne Musterkorrelation als
+  Lesehilfe (genau diesen Vergleich soll der Fall testen); danach das ganze Gebiet mit eingezeichnetem Entwurf
+  nochmals geprüft (oberhalb N 1128350 das Bett um 5 bis 10 m verbreitert). 6.2 ha Ablagerung, 0.2 ha unsicher.

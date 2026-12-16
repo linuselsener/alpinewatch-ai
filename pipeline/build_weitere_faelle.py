@@ -1,4 +1,4 @@
-"""Build the web-map data for cases 4, 5 and 6 (more unseen events for the ML test).
+"""Build the web-map data for cases 4 to 7 (more unseen events for the ML test).
 
   roseg       Val Roseg GR: rock-ice avalanche from Piz Scerscen, 14 April 2024.
               before SWISSIMAGE 2022, after SWISSIMAGE 2025 (first snow-free image after the event).
@@ -10,6 +10,9 @@
   brienz      Brienz/Brinzauls GR: debris stream (Schuttstrom) from the "Insel" of the Brienz landslide,
               night of 15/16 June 2023, about 1.2 million m3; it stopped a few metres before the old school house.
               before SWISSIMAGE 2022, after SWISSIMAGE 2025 (no Rapid Mapping flight for this event).
+  illgraben   Illgraben VS (Leuk/Susten): several debris flows a year on the old debris of the channel and fan
+              (WSL debris-flow observation station; events recorded 2020-2023). New debris on old debris.
+              before SWISSIMAGE 2020, after SWISSIMAGE 2023.
 
 For each case it writes web/public/data/<fall>/ortho_vorher.pmtiles, ortho_nachher.pmtiles and aoi.geojson
 and caches the mosaics (plus the pre-event surface model swissSURFACE3D for the slope feature) as GeoTIFF in
@@ -23,8 +26,9 @@ Evaluation areas (AOI), fixed before any method was run on these cases:
               Maggia from Peccia to Prato-Sornico, without the Fusio branch.
   brienz      box LV95 2764250/1170950 - 2765700/1172300: the whole "Insel" and the debris stream down to the
               first houses, the old debris west and east of it and the forest on both sides.
+  illgraben   debris-flow channel across the fan (centre line AOI_LINIE, +/- 80 m), fan apex to the Rhone.
 
-Usage:  python build_weitere_faelle.py roseg|lavizzara|brienz [--only dsm aoi ortho_vorher ortho_nachher]
+Usage:  python build_weitere_faelle.py roseg|lavizzara|brienz|illgraben [--only dsm aoi ortho_vorher ortho_nachher]
 Data: (c) swisstopo, OGD terms (attribution required).
 """
 import argparse, json, os, urllib.request
@@ -74,6 +78,25 @@ FAELLE = {
         # box from the old school house at the village edge up over the whole "Insel", with the unchanged
         # old debris west and east of it (false-alarm test) and the forest on both sides
         'aoi_poly': [(2764250, 1170950), (2765700, 1170950), (2765700, 1172300), (2764250, 1172300)],
+    },
+    'illgraben': {
+        'name': 'Illgraben',
+        'bounds': (2614000, 1125900, 2616000, 1129300),
+        'vorher': ('2020', 'SWISSIMAGE 2020, vor den Murgängen 2020-2023'),
+        'nachher': ('2023', 'SWISSIMAGE 2023, nach mehreren Murgängen'),
+        'dsm_jahre': None,  # one swissSURFACE3D version per tile
+        # debris-flow channel across the fan, from the fan apex below the catchment to just before the
+        # Rhone (the Rhone bars change with the river, not with the debris flows): hand-placed centre line
+        # read off SWISSIMAGE 2023 at 1 m/px with a 50 m grid (a first line from a 2 m overview was up to 150 m off
+        # the channel and was replaced before any method ran), buffered 80 m to each side (bank and overbank deposits)
+        'aoi_linie': [(2614840, 1126500), (2614835, 1126700), (2614835, 1126800), (2614850, 1126850),
+                      (2614900, 1126880), (2614970, 1126910), (2615030, 1126960), (2615060, 1127020),
+                      (2615070, 1127100), (2615095, 1127250), (2615090, 1127350), (2615070, 1127450),
+                      (2615070, 1127600), (2615085, 1127700), (2615090, 1127750), (2615050, 1127900),
+                      (2615050, 1128050), (2615030, 1128150), (2615005, 1128250), (2615010, 1128300),
+                      (2615040, 1128350), (2615070, 1128400), (2615060, 1128450), (2615045, 1128500),
+                      (2615030, 1128600), (2615010, 1128700), (2614990, 1128800)],
+        'aoi_puffer_m': 80,
     },
 }
 os.environ.setdefault('GDAL_DISABLE_READDIR_ON_OPEN', 'EMPTY_DIR')
@@ -140,6 +163,9 @@ def aoi_geometry(fall):
     cfg = FAELLE[fall]
     if 'aoi_poly' in cfg:
         return Polygon(cfg['aoi_poly'])
+    if 'aoi_linie' in cfg:
+        from shapely.geometry import LineString
+        return LineString(cfg['aoi_linie']).buffer(cfg['aoi_puffer_m'], cap_style='flat').simplify(2)
     # Rapid Mapping footprint minus a margin, on a 2 m grid
     from rasterio import features
     from rasterio.transform import from_origin
