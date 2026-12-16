@@ -1,7 +1,7 @@
 // The events ("Fälle") the viewer can show. Selected with ?fall=<id> in the URL; default Blatten.
 import { OBSERVATIONS, type Observation } from './observations';
 
-export type CaseId = 'blatten' | 'fontana' | 'misox' | 'roseg' | 'lavizzara' | 'brienz';
+export type CaseId = 'blatten' | 'fontana' | 'misox' | 'roseg' | 'lavizzara' | 'brienz' | 'illgraben';
 
 interface OrthoInfo {
   file: string;
@@ -221,6 +221,34 @@ export const CASES: Record<CaseId, Case> = {
       draftNote: 'Ein Entwurf ist schon eingezeichnet. Prüfe ihn mit „Vergleich“ und korrigiere die Punkte, wo nötig.',
     },
     footer: 'SWISSIMAGE 2022 und 2025',
+  },
+  illgraben: {
+    id: 'illgraben',
+    nav: 'Illgraben 2020–2023',
+    eyebrow: 'AlpineWatch AI · Fall 7',
+    title: 'Illgraben, Murgänge 2020–2023',
+    lead:
+      'Im Illgraben bei Leuk/Susten (VS) gehen jedes Jahr mehrere Murgänge ab; die WSL misst sie an ihrer Beobachtungsstation. Der neue Schutt legt sich im Gerinne auf alten Schutt, deshalb ist dieser Fall ein Test, ob eine Methode frischen von altem Schutt trennen kann. Vorher: SWISSIMAGE 2020, nachher: SWISSIMAGE 2023.',
+    dir: 'illgraben/',
+    bounds: [7.6294, 46.2889, 7.6373, 46.3113], // start view: evaluation area (data: 7.6203, 46.2844, 7.6464, 46.3149)
+    maxBounds: [7.57, 46.26, 7.70, 46.34],
+    ortho: {
+      pre: { file: 'ortho_vorher.pmtiles', label: '2020', note: 'SWISSIMAGE 2020, vor den Murgängen 2020–2023', source: 'SWISSIMAGE' },
+      post: { file: 'ortho_nachher.pmtiles', label: '2023', note: 'SWISSIMAGE 2023, nach mehreren Murgängen', source: 'SWISSIMAGE' },
+    },
+    hasDh: false,
+    hasMethods: false,
+    observations: [],
+    aoi: { label: 'Untersuchungsgebiet', note: 'gelb: das Murganggerinne über den Schuttkegel, vom Kegelhals bis vor die Rhone, je 80 m beidseits' },
+    ref: {
+      store: 'alpinewatch.referenz.illgraben.v1',
+      file: 'illgraben_referenz.geojson',
+      quelle: 'SWISSIMAGE 2020/2023 © swisstopo, gezeichnet im AlpineWatch-Viewer',
+      eventHint: 'neuer Schutt der Murgänge 2020–2023',
+      draft: 'illgraben/referenz_entwurf.geojson',
+      draftNote: 'Ein Entwurf ist schon eingezeichnet. Prüfe ihn mit „Vergleich“ und korrigiere die Punkte, wo nötig.',
+    },
+    footer: 'SWISSIMAGE 2020 und 2023',
   },
 };
 
