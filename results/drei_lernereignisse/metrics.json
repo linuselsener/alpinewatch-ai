@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "lernen": [
+      "blatten",
+      "fontana",
+      "brienz"
+    ],
+    "merkmale": [
+      "L_vorher",
+      "a_vorher",
+      "b_vorher",
+      "L_nachher",
+      "a_nachher",
+      "b_nachher",
+      "dL",
+      "da",
+      "db",
+      "farbaenderung",
+      "textur_nachher",
+      "neigung_vorher",
+      "muster_aehnlich",
+      "textur_vorher_fein",
+      "textur_nachher_fein"
+    ],
+    "schwelle": 0.5,
+    "pixel_pro_ereignis": 150000
+  },
+  "ereignisse": {
+    "misox": {
+      "titel": "Misox 2024",
+      "referenz_ha": 24.4288,
+      "methoden": {
+        "ml_beide": {
+          "scores": {
+            "tp_m2": 110216.0,
+            "fp_m2": 315704.0,
+            "fn_m2": 134072.0,
+            "tn_m2": 3085936.0,
+            "iou": 0.1968,
+            "precision": 0.2588,
+            "recall": 0.4512,
+            "f1": 0.3289,
+            "area_ref_m2": 244288.0,
+            "area_det_m2": 425920.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.5512509824469478,
+            "recall_vorher_gruen": 0.7074199489098794,
+            "recall_vorher_nicht_gruen": 0.13639349047653798,
+            "treffer_vorher_hell_kahl_anteil": 0.020468897437758583,
+            "fehlalarm_ha": 31.570400000000003,
+            "fehlalarm_vorher_gruen_anteil": 0.8886045156222284,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.06555507690748295,
+            "fehlalarm_flach_anteil": 0.947038998555609,
+            "farbaenderung_median": {
+              "treffer": 2.57,
+              "verpasst": 0.87,
+              "fehlalarm": 1.47
+            },
+            "muster_median": {
+              "treffer": 0.38,
+              "verpasst": 0.59,
+              "fehlalarm": 0.39
+            }
+          }
+        },
+        "ml_beide_muster": {
+          "scores": {
+            "tp_m2": 99160.0,
+            "fp_m2": 239540.0,
+            "fn_m2": 145128.0,
+            "tn_m2": 3162100.0,
+            "iou": 0.2049,
+            "precision": 0.2928,
+            "recall": 0.4059,
+            "f1": 0.3402,
+            "area_ref_m2": 244288.0,
+            "area_det_m2": 338700.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.5512509824469478,
+            "recall_vorher_gruen": 0.6287649260381394,
+            "recall_vorher_nicht_gruen": 0.1321608406918193,
+            "treffer_vorher_hell_kahl_anteil": 0.012424364663170633,
+            "fehlalarm_ha": 23.954,
+            "fehlalarm_vorher_gruen_anteil": 0.9027302329464808,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.05121482842114052,
+            "fehlalarm_flach_anteil": 0.9606913250396594,
+            "farbaenderung_median": {
+              "treffer": 2.66,
+              "verpasst": 0.92,
+              "fehlalarm": 1.68
+            },
+            "muster_median": {
+              "treffer": 0.37,
+              "verpasst": 0.58,
+              "fehlalarm": 0.37
+            }
+          }
+        },
+        "ml_drei": {
+          "scores": {
+            "tp_m2": 13236.0,
+            "fp_m2": 15452.0,
+            "fn_m2": 231052.0,
+            "tn_m2": 3386188.0,
+            "iou": 0.051,
+            "precision": 0.4614,
+            "recall": 0.0542,
+            "f1": 0.097,
+            "area_ref_m2": 244288.0,
+            "area_det_m2": 28688.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.5512509824469478,
+            "recall_vorher_gruen": 0.0856353591160221,
+            "recall_vorher_nicht_gruen": 0.015544041450777202,
+            "treffer_vorher_hell_kahl_anteil": 0.0042308854638863705,
+            "fehlalarm_ha": 1.5452000000000001,
+            "fehlalarm_vorher_gruen_anteil": 0.5977219777375097,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.11157131762878592,
+            "fehlalarm_flach_anteil": 0.8723789800673052,
+            "farbaenderung_median": {
+              "treffer": 2.82,
+              "verpasst": 1.55,
+              "fehlalarm": 1.99
+            },
+            "muster_median": {
+              "treffer": 0.35,
+              "verpasst": 0.48,
+              "fehlalarm": 0.38
+            }
+          }
+        },
+        "ml_drei_muster": {
+          "scores": {
+            "tp_m2": 11316.0,
+            "fp_m2": 7564.0,
+            "fn_m2": 232972.0,
+            "tn_m2": 3394076.0,
+            "iou": 0.0449,
+            "precision": 0.5994,
+            "recall": 0.0463,
+            "f1": 0.086,
+            "area_ref_m2": 244288.0,
+            "area_det_m2": 18880.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.5512509824469478,
+            "recall_vorher_gruen": 0.07114002257470445,
+            "recall_vorher_nicht_gruen": 0.015835948332481937,
+            "treffer_vorher_hell_kahl_anteil": 0.006362672322375398,
+            "fehlalarm_ha": 0.7564000000000001,
+            "fehlalarm_vorher_gruen_anteil": 0.686409307244844,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.024854574299312534,
+            "fehlalarm_flach_anteil": 0.8355367530407192,
+            "farbaenderung_median": {
+              "treffer": 3.11,
+              "verpasst": 1.57,
+              "fehlalarm": 2.13
+            },
+            "muster_median": {
+              "treffer": 0.33,
+              "verpasst": 0.47,
+              "fehlalarm": 0.36
+            }
+          }
+        }
+      }
+    },
+    "roseg": {
+      "titel": "Val Roseg 2024",
+      "referenz_ha": 139.1668,
+      "methoden": {
+        "ml_beide": {
+          "scores": {
+            "tp_m2": 415236.0,
+            "fp_m2": 1695012.0,
+            "fn_m2": 976432.0,
+            "tn_m2": 4781588.0,
+            "iou": 0.1345,
+            "precision": 0.1968,
+            "recall": 0.2984,
+            "f1": 0.2371,
+            "area_ref_m2": 1391668.0,
+            "area_det_m2": 2110248.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.31890652080812376,
+            "recall_vorher_gruen": 0.9094030805836706,
+            "recall_vorher_nicht_gruen": 0.01227190628112287,
+            "treffer_vorher_hell_kahl_anteil": 0.0,
+            "fehlalarm_ha": 169.5012,
+            "fehlalarm_vorher_gruen_anteil": 0.9559719931186328,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.030727806056830276,
+            "fehlalarm_flach_anteil": 0.3001913850757399,
+            "farbaenderung_median": {
+              "treffer": 2.76,
+              "verpasst": 0.77,
+              "fehlalarm": 3.0
+            },
+            "muster_median": {
+              "treffer": 0.32,
+              "verpasst": 0.32,
+              "fehlalarm": 0.62
+            }
+          }
+        },
+        "ml_beide_muster": {
+          "scores": {
+            "tp_m2": 427608.0,
+            "fp_m2": 1859776.0,
+            "fn_m2": 964060.0,
+            "tn_m2": 4616824.0,
+            "iou": 0.1315,
+            "precision": 0.1869,
+            "recall": 0.3073,
+            "f1": 0.2325,
+            "area_ref_m2": 1391668.0,
+            "area_det_m2": 2287384.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.31890652080812376,
+            "recall_vorher_gruen": 0.921660522924121,
+            "recall_vorher_nicht_gruen": 0.019585253456221197,
+            "treffer_vorher_hell_kahl_anteil": 9.354361938972143e-06,
+            "fehlalarm_ha": 185.9776,
+            "fehlalarm_vorher_gruen_anteil": 0.9873748236346743,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.0008022471523452286,
+            "fehlalarm_flach_anteil": 0.2592226160569875,
+            "farbaenderung_median": {
+              "treffer": 2.69,
+              "verpasst": 0.76,
+              "fehlalarm": 3.0
+            },
+            "muster_median": {
+              "treffer": 0.32,
+              "verpasst": 0.32,
+              "fehlalarm": 0.62
+            }
+          }
+        },
+        "ml_drei": {
+          "scores": {
+            "tp_m2": 382232.0,
+            "fp_m2": 1016860.0,
+            "fn_m2": 1009436.0,
+            "tn_m2": 5459740.0,
+            "iou": 0.1587,
+            "precision": 0.2732,
+            "recall": 0.2747,
+            "f1": 0.2739,
+            "area_ref_m2": 1391668.0,
+            "area_det_m2": 1399092.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.31890652080812376,
+            "recall_vorher_gruen": 0.8505673573495084,
+            "recall_vorher_nicht_gruen": 0.00500075960905454,
+            "treffer_vorher_hell_kahl_anteil": 0.0,
+            "fehlalarm_ha": 101.686,
+            "fehlalarm_vorher_gruen_anteil": 0.990091064650001,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.0017308184017465532,
+            "fehlalarm_flach_anteil": 0.3207167161654505,
+            "farbaenderung_median": {
+              "treffer": 2.86,
+              "verpasst": 0.78,
+              "fehlalarm": 2.7
+            },
+            "muster_median": {
+              "treffer": 0.32,
+              "verpasst": 0.32,
+              "fehlalarm": 0.66
+            }
+          }
+        },
+        "ml_drei_muster": {
+          "scores": {
+            "tp_m2": 400312.0,
+            "fp_m2": 1102620.0,
+            "fn_m2": 991356.0,
+            "tn_m2": 5373980.0,
+            "iou": 0.1605,
+            "precision": 0.2664,
+            "recall": 0.2876,
+            "f1": 0.2766,
+            "area_ref_m2": 1391668.0,
+            "area_det_m2": 1502932.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.31890652080812376,
+            "recall_vorher_gruen": 0.8761727938856994,
+            "recall_vorher_nicht_gruen": 0.012086224067790889,
+            "treffer_vorher_hell_kahl_anteil": 2.9976618237774535e-05,
+            "fehlalarm_ha": 110.262,
+            "fehlalarm_vorher_gruen_anteil": 0.9923164825597214,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.0008779089804284341,
+            "fehlalarm_flach_anteil": 0.32400645734704614,
+            "farbaenderung_median": {
+              "treffer": 2.8,
+              "verpasst": 0.77,
+              "fehlalarm": 3.03
+            },
+            "muster_median": {
+              "treffer": 0.32,
+              "verpasst": 0.32,
+              "fehlalarm": 0.62
+            }
+          }
+        }
+      }
+    },
+    "lavizzara": {
+      "titel": "Val Lavizzara 2024",
+      "referenz_ha": 35.0124,
+      "methoden": {
+        "ml_beide": {
+          "scores": {
+            "tp_m2": 225532.0,
+            "fp_m2": 120748.0,
+            "fn_m2": 124592.0,
+            "tn_m2": 6304332.0,
+            "iou": 0.479,
+            "precision": 0.6513,
+            "recall": 0.6441,
+            "f1": 0.6477,
+            "area_ref_m2": 350124.0,
+            "area_det_m2": 346280.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.3050576367229896,
+            "recall_vorher_gruen": 0.6958654782413303,
+            "recall_vorher_nicht_gruen": 0.6214470071840734,
+            "treffer_vorher_hell_kahl_anteil": 0.11304825922707198,
+            "fehlalarm_ha": 12.0748,
+            "fehlalarm_vorher_gruen_anteil": 0.5720674462516977,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.2631265114121973,
+            "fehlalarm_flach_anteil": 0.4101765660714877,
+            "farbaenderung_median": {
+              "treffer": 2.01,
+              "verpasst": 1.07,
+              "fehlalarm": 1.63
+            },
+            "muster_median": {
+              "treffer": 0.4,
+              "verpasst": 0.5,
+              "fehlalarm": 0.55
+            }
+          }
+        },
+        "ml_beide_muster": {
+          "scores": {
+            "tp_m2": 216036.0,
+            "fp_m2": 73096.0,
+            "fn_m2": 134088.0,
+            "tn_m2": 6351984.0,
+            "iou": 0.5105,
+            "precision": 0.7472,
+            "recall": 0.617,
+            "f1": 0.6759,
+            "area_ref_m2": 350124.0,
+            "area_det_m2": 289132.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.3050576367229896,
+            "recall_vorher_gruen": 0.6802486705115721,
+            "recall_vorher_nicht_gruen": 0.5892748524552434,
+            "treffer_vorher_hell_kahl_anteil": 0.11237016052880075,
+            "fehlalarm_ha": 7.3096000000000005,
+            "fehlalarm_vorher_gruen_anteil": 0.6914195031191858,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.11322096968370363,
+            "fehlalarm_flach_anteil": 0.38141621976578743,
+            "farbaenderung_median": {
+              "treffer": 2.01,
+              "verpasst": 1.11,
+              "fehlalarm": 1.96
+            },
+            "muster_median": {
+              "treffer": 0.4,
+              "verpasst": 0.49,
+              "fehlalarm": 0.47
+            }
+          }
+        },
+        "ml_drei": {
+          "scores": {
+            "tp_m2": 179776.0,
+            "fp_m2": 36204.0,
+            "fn_m2": 170348.0,
+            "tn_m2": 6388876.0,
+            "iou": 0.4653,
+            "precision": 0.8324,
+            "recall": 0.5135,
+            "f1": 0.6351,
+            "area_ref_m2": 350124.0,
+            "area_det_m2": 215980.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.3050576367229896,
+            "recall_vorher_gruen": 0.5188749906374054,
+            "recall_vorher_nicht_gruen": 0.5110884610958589,
+            "treffer_vorher_hell_kahl_anteil": 0.1283374866500534,
+            "fehlalarm_ha": 3.6204,
+            "fehlalarm_vorher_gruen_anteil": 0.349022207490885,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.4525466799248702,
+            "fehlalarm_flach_anteil": 0.38338305159650865,
+            "farbaenderung_median": {
+              "treffer": 2.07,
+              "verpasst": 1.25,
+              "fehlalarm": 1.55
+            },
+            "muster_median": {
+              "treffer": 0.39,
+              "verpasst": 0.48,
+              "fehlalarm": 0.6
+            }
+          }
+        },
+        "ml_drei_muster": {
+          "scores": {
+            "tp_m2": 171128.0,
+            "fp_m2": 24224.0,
+            "fn_m2": 178996.0,
+            "tn_m2": 6400856.0,
+            "iou": 0.4571,
+            "precision": 0.876,
+            "recall": 0.4888,
+            "f1": 0.6274,
+            "area_ref_m2": 350124.0,
+            "area_det_m2": 195352.0
+          },
+          "diagnose": {
+            "referenz_vorher_gruen_anteil": 0.3050576367229896,
+            "recall_vorher_gruen": 0.511459815744139,
+            "recall_vorher_nicht_gruen": 0.4788012296766345,
+            "treffer_vorher_hell_kahl_anteil": 0.1186947781777383,
+            "fehlalarm_ha": 2.4224,
+            "fehlalarm_vorher_gruen_anteil": 0.7064068692206077,
+            "fehlalarm_vorher_hell_kahl_anteil": 0.07793923381770146,
+            "fehlalarm_flach_anteil": 0.42800528401585203,
+            "farbaenderung_median": {
+              "treffer": 2.08,
+              "verpasst": 1.28,
+              "fehlalarm": 2.38
+            },
+            "muster_median": {
+              "treffer": 0.39,
+              "verpasst": 0.48,
+              "fehlalarm": 0.45
+            }
+          }
+        }
+      }
+    }
+  }
+}
